@@ -4,8 +4,9 @@
 `Agent`/`AgentSwarm` accept only the keys of `[secondary_model.models]`. An alias
 that exists in `[models]` and authenticates is still rejected at spawn with
 `Invalid model ... Available models: <pool>`, which costs a seat. This checks the
-value before any spawn: a brief's `Model:` lines, the operator's
-`~/.agents/pstack-models.md`, or one alias named directly.
+value before any spawn: `--brief` a brief's `Model:` lines, `--all` every alias
+in the operator's `~/.agents/pstack-models.md`, or `--file` one alias named
+directly (`--file` takes an alias, never a path).
 
 Exit 1 names every unspawnable alias, the line that carried it, and the pool.
 """
