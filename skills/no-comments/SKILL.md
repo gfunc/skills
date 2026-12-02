@@ -1,7 +1,6 @@
 ---
 name: no-comments
-description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
-disable-model-invocation: true
+description: "Review a diff for comments and workaround code before it ships. Use before any code review or PR, spawning Comment Sicko, fixing accepted findings, and offering encodings for claimed constraints."
 ---
 
 # No comments
