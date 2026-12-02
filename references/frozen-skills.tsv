@@ -1,7 +1,7 @@
 # Matt Pocock frozen skills: source https://github.com/mattpocock/skills @ 49dd158 (v1.3.1)
-# 25 frozen files: 16 byte-identical, 9 changed.
-# The 9 changed files sit inside seven adapted families that hold 21 frozen files in total;
-#   the other 12 files in those families are byte-identical companions:
+# 25 frozen files: 15 byte-identical, 10 changed.
+# The 10 changed files sit inside eight adapted families that hold 23 frozen files in total;
+#   the other 13 files in those families are byte-identical companions:
 #   skills/learn/ 6 files (SKILL.md and agents/openai.yaml changed, adapted from productivity/teach
 #     with teach renamed to learn to avoid pstack's teach; the four *-FORMAT.md files are byte-identical)
 #   skills/to-spec/ 2 files (SKILL.md changed: tracker-doc resolution, spec confirmation, harness section;
@@ -17,13 +17,20 @@
 #     only the mapping; the two *-FORMAT.md files and agents/openai.yaml byte-identical)
 #   skills/grilling/ 2 files (SKILL.md changed 2026-11-17: frontier-fork classification with principle
 #     citations and glossed-vocabulary rounds; agents/openai.yaml byte-identical)
+#   skills/to-questionnaire/ 2 files (SKILL.md changed 2026-12-02: the unslop writing rule in step 3;
+#     agents/openai.yaml byte-identical)
 #   skills/handoff/ 2 files (SKILL.md changed 2026-11-17: invoke-a-skill wording;
 #     agents/openai.yaml byte-identical)
-# The other two families are 4 byte-identical files: skills/research/ 2, skills/to-questionnaire/ 2.
+# The remaining family is skills/research/: 2 byte-identical files.
 # Do not edit these files. Amend this manifest only when provenance changes.
 # 2026-11-17: five SKILL.md adaptations approved by the operator through the reflect run on nano
 #   session_1db2f0e0 (change list A7/A8/A12/A13/A18/A22/A23, B1/B2/B17); hashes re-frozen to the
 #   adapted content, ai-platform#88/#89/#90 track the enforcement backlog.
+# 2026-12-02: four SKILL.md adaptations requested by the operator in the skills repo, after the
+#   operator rejected a wayfinder grilling round in uco-token-gateway session_a663705b as unreadable
+#   ("use unslop and reask again"). grilling, wayfinder, to-questionnaire, and domain-modeling now
+#   name unslop as the writer of the prose a human reads, and grilling's round template drops the
+#   dash and colon connectors it used to teach. Hashes re-frozen to the adapted content.
 # Gfunc addition: skills/playwright-cli is not a Matt Pocock port.
 # Gfunc addition: skills/improve-codebase-architecture and skills/grill-with-docs are adapted from
 #   the same source, not frozen: their SKILL.md files are rewritten for this pack and carry no hash here.
@@ -32,9 +39,9 @@
 #   carries a hash here. Adapted provenance is credited in README.md and LICENSE.
 skills/domain-modeling/ADR-FORMAT.md	944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0
 skills/domain-modeling/GLOSSARY-FORMAT.md	21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801
-skills/domain-modeling/SKILL.md	dd54713197fe25d397bd23f5df925475fbb65f1b53433fbadb4349e77ac9e59c
+skills/domain-modeling/SKILL.md	bcad7843f9c589eaa24bf30fc8ee5e3a27abbf082172346616e19c7c19a21e4a
 skills/domain-modeling/agents/openai.yaml	f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b
-skills/grilling/SKILL.md	702edd0ce9c68e7b621478b694cce472be3ced7453c7f96d7af7b7cb5e4287ad
+skills/grilling/SKILL.md	45c5798bead565753ba3a288e342f2d08153070663d4d6b43c0a956dc084085f
 skills/grilling/agents/openai.yaml	1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
 skills/handoff/SKILL.md	fcf5f041795f7f20228fc31da43c605331cfeb1a4cf0966a4e20e47a31b91c95
 skills/handoff/agents/openai.yaml	5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28
@@ -46,11 +53,11 @@ skills/learn/SKILL.md	8286dbac91d3bfb729bc50029c3d8ed86e7486a4299d9b19c383a6e3a6
 skills/learn/agents/openai.yaml	58bbc5f1f1015a3429dddf18f4c7f4be82ec1be1c9cf791461ffe8b5d28932f4
 skills/research/SKILL.md	985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf0739928e4
 skills/research/agents/openai.yaml	9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
-skills/to-questionnaire/SKILL.md	b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b
+skills/to-questionnaire/SKILL.md	315fd13408530753f0aab1c1878c91226068a2c2e3f893e40ed421b0bd874833
 skills/to-questionnaire/agents/openai.yaml	9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2
 skills/to-spec/SKILL.md	9fbdd770b07bd3997a4593cd4295a28e4a809ffbda605d7cbad015534e436c19
 skills/to-spec/agents/openai.yaml	1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb
-skills/wayfinder/SKILL.md	03e672633d71dd7d865b71fa20b4a588a23a0d96aa6fa8652619d37f3483f4bd
+skills/wayfinder/SKILL.md	b7f325be8536f47add80ef520e2e916047b95590585bb3741076aac8b711de1a
 skills/wayfinder/agents/openai.yaml	88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
 skills/writing-for-agents/SKILL-MECHANICS.md	2820af2e4a8907cf459a3d9b5734faec314f6d2d17f8b570fc46ff962650736b
 skills/writing-for-agents/SKILL.md	c7f33493d51ef413e47d7fb7afe74bd5f741e8b2ebc48482ec492aa4f6e80e5d
