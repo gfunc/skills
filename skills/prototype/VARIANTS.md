@@ -15,7 +15,7 @@ Record a screenshot for each runnable variant, plus per-ID disclosure where a `m
 
 ### Sub-shape A: existing page
 
-Use the existing route and app shell in a throwaway branch or isolated worktree when navigation, hierarchy, or app context could affect the answer. Keep the route parameters and the data shape. Use synthetic or read-only data and stub mutations. Swap only the relevant rendering behind `?variant=`.
+Use the existing route and app shell in a throwaway branch or isolated worktree. Keep the route parameters and the data shape. Use synthetic or read-only data and stub mutations. Swap only the relevant rendering behind `?variant=`.
 
 ### Sub-shape B: standalone
 
