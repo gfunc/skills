@@ -25,7 +25,7 @@ Word each question so "yes" accepts your recommended answer.
 
 Word every question and option in the glossary's vocabulary, or inline the term's definition in the question itself. A user reply asking what a term means marks the round failed and the question premature: define the term, then re-ask.
 
-Read [`unslop`](../unslop/SKILL.md) and write every question, option, and recommendation through it before the round goes out. A question the user cannot parse also fails the round. Rewrite it and re-ask. "Should a valid abstain bypass provider retry while invalid and unavailable enter the bounded recovery policy?" failed this way. "What should happen when the decision model cannot give a usable answer?" is the same question, and the operator can answer it.
+Write every question, option, and recommendation through the [`unslop`](../unslop/SKILL.md) skill before the round goes out. A question the user cannot parse also fails the round. Rewrite it and re-ask. "Should a valid abstain bypass provider retry while invalid and unavailable enter the bounded recovery policy?" failed this way. "What should happen when the decision model cannot give a usable answer?" is the same question, and the operator can answer it.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 

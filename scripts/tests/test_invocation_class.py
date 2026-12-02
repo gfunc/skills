@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / "skills"
 FLAG = re.compile(r"^disable-model-invocation:[ \t]*true[ \t]*$", re.M)
-FRONT_DOORS = ("poteto-mode", "start-dev", "wayfinder", "grill-with-docs", "to-spec")
+FRONT_DOORS = ("poteto-mode", "start-dev", "wayfinder", "to-spec")
+CROSS_ROUTED = ("grill-with-docs", "statechart", "ketchup", "maintain-verification-skill", "create-verification-skill")
 
 
 def frontmatter(name):
@@ -29,6 +30,13 @@ class InvocationClassCase(unittest.TestCase):
             self.assertFalse(
                 FLAG.search(frontmatter(name)),
                 f"{name} is routed by poteto-mode but a host that honors the flag refuses the call",
+            )
+
+    def test_cross_routed_workflows_are_model_invocable(self):
+        for name in CROSS_ROUTED:
+            self.assertFalse(
+                FLAG.search(frontmatter(name)),
+                f"{name} is routed by another workflow but a host that honors the flag refuses the call",
             )
 
     def test_front_doors_stay_user_only(self):
