@@ -76,7 +76,7 @@ test("shape data: exact row tuples, bands, ladder, and machine mapping", () => {
 	for (const row of ROWS)
 		assert.ok(row.question?.length, `row ${row.id} has no question`);
 	assert.deepEqual(BANDS, ["blocker", "high", "medium", "nit"]);
-	assert.deepEqual(TIER_LADDER, [360, 390, 768, 1024, 1440, 1920]);
+	assert.deepEqual(TIER_LADDER, [320, 360, 390, 768, 1024, 1440, 1920]);
 	assert.deepEqual(MACHINE_TO_BAND, { high: "high", medium: "medium", low: "nit" });
 });
 
@@ -316,7 +316,7 @@ test("parseReport: missing variant, band, and evidence each name file and field"
 	const noEvidence = report({ findings: [finding({ evidence: [] })] });
 	assert.match(parseReport(JSON.stringify(noEvidence), "r3.json").error, /r3\.json: finding 0 carries no non-empty evidence/);
 	assert.match(parseReport("{oops", "r4.json").error, /r4\.json: not valid JSON/);
-	assert.match(parseReport(JSON.stringify(report({ tiers: [320] })), "r5.json").error, /r5\.json: field "tiers".*outside/);
+	assert.match(parseReport(JSON.stringify(report({ tiers: [240] })), "r5.json").error, /r5\.json: field "tiers".*outside/);
 	const notes = report();
 	notes.notes = "looks fine overall";
 	assert.match(parseReport(JSON.stringify(notes), "r6.json").error, /unknown field "notes"/);
