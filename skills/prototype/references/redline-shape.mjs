@@ -15,7 +15,7 @@ export const BANDS = ["blocker", "high", "medium", "nit"];
 export const MACHINE_TO_BAND = { high: "high", medium: "medium", low: "nit" };
 
 // One audit ladder, shared by audit-variant.mjs and every tier-named field.
-export const TIER_LADDER = [360, 390, 768, 1024, 1440, 1920];
+export const TIER_LADDER = [320, 360, 390, 768, 1024, 1440, 1920];
 
 // The twelve mandatory rows. Each declares its band and the design-laws.md
 // anchor it cites; a finding names the row it came from.

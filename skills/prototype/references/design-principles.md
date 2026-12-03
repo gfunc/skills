@@ -3,6 +3,8 @@
 > Adapted from the-vibey-project/vibey, plugin `ui-ux-design-principles` (v0.1.0, author Adam Matthew Steinberger), MIT license. The MIT notice, included as required for copies: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY."
 >
 > Trimmed to §4–§6, §9, §15–§16, and the §17 currency snapshot, per the adopting survey. Prose is tightened; section numbering, claim markers, tables, and cross-references are intact. Pointers written `§N → <upstream skill>` name sections of the upstream five-skill set that this file does not include.
+>
+> **Changed files, 0.9.4.** The §15 visual-default rows and §6.7 browser surfaces are new adaptations, paraphrased, from two Apache-2.0 sources: `pbakaus/impeccable` `skill/reference/craft-floor.md` at `7907e0f3fede01e602ed9e1b2ad1a125d95796bc` (© 2025 Paul Bakaus), and `anthropics/skills` `skills/frontend-design/SKILL.md` at `41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f` (Anthropic). Apache-2.0 terms are carried in `LICENSE-Apache-2.0.txt`; this notice marks the modified file per §4(b). The §4.6.1 empty-state row was strengthened to require a control, not only a named action. Impeccable's absolute ban on a heading kicker is deliberately not carried: a locked section label is an operator decision under `design-context.md`.
 
 **How to read this.** Reference, not tutorial. Three markers: **[DURABLE]** — grounded in perception, cognition, motor control, or replicated research; does not expire, trust it. **[PLATFORM]** — a convention of Apple, Google, Microsoft, GNOME/KDE, or the web; verify against the current HIG, these change. **[CONTESTED]** — competent practitioners disagree, or the evidence is thinner than usually asserted; both cases given. **⚠️ GOTCHA** boxes mark mistakes that survive design review and get caught in production, in court, or in the analytics. The framing that organizes everything below: an interface is a *proposal about how a person should think*; good design makes the proposal match how they already think.
 
@@ -61,7 +63,7 @@ Applies to each surface that fetches, transforms, or accepts data, not automatic
 | State | Required design |
 | --- | --- |
 | Loading | Progress that preserves context and a recovery path for waits relevant to the flow. |
-| Empty | A reason and next action, distinct from error. |
+| Empty | A reason and a control that performs the next action, distinct from error. |
 | Error | A plain cause when known, a recovery action, and preserved user input. |
 | Populated | Real content and the primary action for the declared flow. |
 | Edge | Relevant long or missing content, high volume, partial data, and RTL only when the content or locales require it. |
@@ -140,6 +142,10 @@ Provide density *options* in data-heavy desktop and web apps (comfortable / comp
 
 ---
 
+### 6.7 Browser surfaces carry the design too
+
+The parts you did not draw still ship with browser defaults that belong to no design system. Theme text selection, the caret, underline offset, and the numerals in tabular data from the palette. Style scrollbars only when the product's design context calls for it. Focus indicators are already owned by §4.5 and §9.4; do not restate them here.
+
 ## §9. Accessibility
 
 ### 9.1 The frame
@@ -207,6 +213,14 @@ Beyond contrast, the failures on the overwhelming majority of sites are: missing
 | Shipping WCAG 2.0 in 2026 | Below every current legal baseline | Build to 2.2 AA (§9.2 above) |
 | Quoting "5 users is enough" as universal | Misreads the finding (§12.2 → `ui-ux-writing-forms-research-and-ethics`) | 5 per segment per round, 3 rounds |
 | Quoting "7±2" as a menu-length rule | Miller said no such thing (§1.2 → `ui-ux-cognition-heuristics-and-navigation`) | Categorize; don't make people recall |
+| Cream `#F4F1EA` with a serif display and a terracotta `#D97757` accent, or near-black with one acid accent | The commonest generated palettes; they read as a tell whatever the subject | Derive the palette from the product's design context |
+| Same-size cards of icon plus heading plus text as the page structure | The card becomes the lazy container and the hierarchy disappears | Let the content's own structure set the layout |
+| The hero-metric template: big number, small label, supporting stats, accent | A default treatment rather than a choice | Use it only when the number is the subject |
+| Section numbers `01 / 02 / 03` on content that is not a sequence | The numbers claim an order the reader does not need | Number real sequences only |
+| Gradient text, decorative glass, a one-sided bar on a rounded box | Emphasis and state signals spent on decoration | Weight or size for emphasis; a full border, tint, or leading label for state |
+| Hard offset shadow `4px 4px 0` outside a neobrutalist world | A costume, not a depth system | Offset plus soft blur (§6.3) |
+| Monospace as a "technical" costume, or light/dark picked by category | Mono is for code, data, and measurement; the scene sets the mode | Pick the mode from who uses it, where, under what light |
+| An unrequested kicker or eyebrow above a heading | Adds a label the heading already carries | Delete it, unless the operator locked it as content |
 
 ---
 
