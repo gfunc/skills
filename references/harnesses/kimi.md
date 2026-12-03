@@ -92,7 +92,7 @@ Append-only JSONL, protocol 1.5, first line `metadata`. Correlate across trails 
 ## UI Driver
 
 - **UI driver:** Playwright, or `playwright-cli` (`skills/playwright-cli`) when the repo selects it.
-- **Static-file pass:** `playwright-cli` refuses `file:` URLs, in both `open` and `run-code`. Drive a single-file artifact through the installed Playwright library instead. An HTTP server is a different runtime and does not substitute.
+- **Static-file pass:** `playwright-cli` refuses `file:` URLs unless the caller sets `PLAYWRIGHT_MCP_ALLOW_UNRESTRICTED_FILE_ACCESS=1` for that invocation, in both `open` and `run-code`. With the opt-in it opens the file. Without it, drive the artifact through the installed Playwright library. An HTTP server is a different runtime and does not substitute.
 
 ## Store
 
