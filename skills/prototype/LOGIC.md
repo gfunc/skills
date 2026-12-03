@@ -11,7 +11,7 @@ Because it's one file with nothing to install, you can hand it to a non-develope
 - "I want to feel out what the API should look like before writing it."
 - Anything where someone wants to **press buttons and watch state change**.
 
-If the question is "what should this look like," this is the wrong branch. Use [VARIANTS.md](VARIANTS.md).
+If the question is "what should this look like," this is the wrong branch. Use [VARIANTS.md](VARIANTS.md). When the artifact renders a page in an app the repo ships, this branch owns the state model only. [VARIANTS](VARIANTS.md) sub-shape A renders that page from the incumbent route and components. The shareable single-file page below is for a question with no incumbent page.
 
 ## Process
 
@@ -69,5 +69,5 @@ Once the prototype has answered its question, capture the answer and prototype t
 - **Don't wire it to the real database.** Use in-memory state unless the question is specifically about persistence.
 - **Don't generalise.** No "what if we wanted to support X later." The prototype answers one question.
 - **Don't blur the logic and the page together.** If the pure module references the DOM, `document`, or button handlers, it's no longer liftable. Keep the page as a thin shell over a pure module.
-- **Don't reach for a framework, bundler, or server.** One file the recipient double-clicks; a React app or a dev server defeats "shareable".
+- **Don't reach for a framework, bundler, or server for the shareable page.** One file the recipient double-clicks; a React app or a dev server defeats "shareable".
 - **Don't ship the HTML shell into production.** The page is optimised for being clicked through by hand. The logic module behind it is the bit worth keeping.

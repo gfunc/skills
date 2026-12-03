@@ -1,7 +1,6 @@
 ---
 name: grill-with-docs
 description: A relentless interview that sharpens a plan or design and writes the glossary and ADRs while it runs. Use when a discussion should leave documentation behind.
-disable-model-invocation: true
 ---
 
 # Grill with docs

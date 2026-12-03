@@ -18,7 +18,7 @@ Every map and ticket is an issue, so it has a **name**: its title. In everything
 
 ## Write it plainly
 
-Read [`unslop`](../unslop/SKILL.md) and write everything the human reads through it: narration, the map body, ticket bodies, and resolution comments. When the operator says a question or a ticket is unreadable, rewrite it and re-ask before you close the ticket.
+Write everything the human reads through the [`unslop`](../unslop/SKILL.md) skill: narration, the map body, ticket bodies, and resolution comments. When the operator says a question or a ticket is unreadable, rewrite it and re-ask before you close the ticket.
 
 ## The Map
 

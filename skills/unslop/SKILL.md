@@ -1,7 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: Cut AI tells from prose an agent writes. Use for replies, interview questions and options, recommendations, and documents, and when the operator calls the text unreadable or asks for plain language.
 ---
 
 # Unslop

@@ -41,7 +41,7 @@ Create files lazily: only when you have something to write. If no `GLOSSARY.md` 
 
 ## During the session
 
-Read [`unslop`](../unslop/SKILL.md) and write every glossary entry and ADR through it.
+Write every glossary entry and ADR through the [`unslop`](../unslop/SKILL.md) skill.
 
 ### Challenge against the glossary
 

@@ -61,7 +61,7 @@ The two-axis discriminator at the router's top: input (design doc, existing page
 _Avoid_: decision tree
 
 **Completion gate**:
-The triple hard gate closing every scenario branch: runnable with one command, verification executed with evidence, capture done into the owning spec or the real code. Missing any means the prototype is not finished.
+The four-condition hard gate closing every scenario branch: runnable with one command, verification executed with evidence, capture done into the owning spec or the real code, and an interface a person can operate. Missing any means the prototype is not finished.
 _Avoid_: definition of done
 
 ### Execution

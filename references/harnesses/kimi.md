@@ -92,6 +92,7 @@ Append-only JSONL, protocol 1.5, first line `metadata`. Correlate across trails 
 ## UI Driver
 
 - **UI driver:** Playwright, or `playwright-cli` (`skills/playwright-cli`) when the repo selects it.
+- **Static-file pass:** `playwright-cli` refuses `file:` URLs unless `PLAYWRIGHT_MCP_ALLOW_UNRESTRICTED_FILE_ACCESS=1` is set when the browser session starts. Setting it on a later command does not change an existing session. With the opt-in the CLI opens the file; without it, drive the artifact through the installed Playwright library. An HTTP server is a different runtime and does not substitute.
 
 ## Store
 
@@ -109,6 +110,7 @@ None is required by the pack. A missing runtime stops only the step or lane that
 - **Version floor:** Kimi Code 2.3.0; older installs reinstall. 2.3.0 requires qualified plugin skill names; the 2.2 bare-skill-name behavior is dropped.
 - **Structured question:** `AskUserQuestion`; with no such tool, ask in chat with numbered options.
 - **Skill folders:** project `.kimi-code/skills/` and `.agents/skills/`; user `$KIMI_CODE_HOME/skills/` (default `~/.kimi-code/skills/`) and `~/.agents/skills/`.
+- **Skill invocation:** `disable-model-invocation: true` removes a skill from the model listing and makes the Skill tool refuse it, whatever activated the calling skill. A workflow another skill routes to omits the flag. Shared reference reached by file pointer keeps it.
 - **HAS:** local subagents with background runs and a per-spawn model parameter when a pool is configured; `AgentSwarm` template fan-out with swarm-mode auto-approval; tower mode (`/tower on`); CronCreate; the wire.jsonl trail format; a plugin manifest (`kimi.plugin.json`) carrying skills, agents, hooks, and commands.
 - **LACKS:** per-agent `model:` frontmatter; `deslop`, the cursor-team-kit control skills, and a built-in skill-authoring tool; a built-in PR tool.
 
