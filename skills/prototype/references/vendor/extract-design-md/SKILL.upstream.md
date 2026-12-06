@@ -117,11 +117,11 @@ Also check for:
 
 Consult the appropriate reference for extraction patterns:
 
-- **React / Next.js / Tailwind** → [references/react-tailwind.md](references/react-tailwind.md)
-- **Vue / Nuxt** → [references/vue.md](references/vue.md)
-- **Svelte / SvelteKit** → [references/svelte.md](references/svelte.md)
-- **Angular** → [references/angular.md](references/angular.md)
-- **Plain CSS / SASS / Less** → [references/plain-css.md](references/plain-css.md)
+- **React / Next.js / Tailwind** → [references/react-tailwind.md](references/react-tailwind.upstream.md)
+- **Vue / Nuxt** → [references/vue.md](references/vue.upstream.md)
+- **Svelte / SvelteKit** → [references/svelte.md](references/svelte.upstream.md)
+- **Angular** → [references/angular.md](references/angular.upstream.md)
+- **Plain CSS / SASS / Less** → [references/plain-css.md](references/plain-css.upstream.md)
 
 These references contain framework-specific patterns for locating colors,
 typography, spacing, and component styles. Read the one that matches before
@@ -377,11 +377,11 @@ Assemble everything into the standard DESIGN.md format. Place it at
 if it doesn't exist).
 
 > [!IMPORTANT]
-> You **MUST** include the YAML frontmatter at the top of the file with `name` and `colors` mapping, exactly as shown in the example at [examples/DESIGN.md](examples/DESIGN.md). This structured data is required for other skills to parse the design system.
+> You **MUST** include the YAML frontmatter at the top of the file with `name` and `colors` mapping, exactly as shown in the example at [examples/DESIGN.md](examples/DESIGN.upstream.md). This structured data is required for other skills to parse the design system.
 >
 > Failure to include this YAML block with at least the core color tokens is a failure to use this skill correctly.
 
-Use the format from the example at [examples/DESIGN.md](examples/DESIGN.md) as your template. The file must start with the YAML block, followed by the markdown sections:
+Use the format from the example at [examples/DESIGN.md](examples/DESIGN.upstream.md) as your template. The file must start with the YAML block, followed by the markdown sections:
 
 ```markdown
 # Design System: [Project Name]

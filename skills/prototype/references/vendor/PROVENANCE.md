@@ -1,16 +1,18 @@
 # Vendored upstream design docs
 
-Unmodified copies of the upstream documents that [`design-system-extraction.md`](../design-system-extraction.md), [`frontend-craft.md`](../frontend-craft.md), and [`design-context.md`](../design-context.md) cite. An agent reads these from the repo and never fetches them from the internet.
+Copies of the upstream documents that [`design-system-extraction.md`](../design-system-extraction.md), [`frontend-craft.md`](../frontend-craft.md), and [`design-context.md`](../design-context.md) cite. An agent reads these from the repo and never fetches them from the internet.
 
-Every file here is a byte-for-byte copy of the upstream path at the pinned revision. The `sha256` column is the hash of the file in this directory, which equals the hash of the upstream file at that revision. Verify with:
+Most files here are byte-for-byte copies of the upstream path at the pinned revision. Two carry link-target edits, listed under **Modified files**. Verify what is in the repo with:
 
 ```bash
 cd skills/prototype/references/vendor && sha256sum -c SHA256SUMS
 ```
 
-All four sources are Apache-2.0. The license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE-Apache-2.0.txt) at the repository root. None of the four upstream repositories carries a `NOTICE` file, so there is no upstream notice to retain. The files are unmodified, so Apache-2.0 §4(b) needs no change notice.
+All four sources are Apache-2.0. The license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE-Apache-2.0.txt) at the repository root. None of the four upstream repositories carries a `NOTICE` file, so there is no upstream notice to retain. The two modified files are marked below, which is what Apache-2.0 §4(b) requires of a changed copy.
 
-Filenames carry an `.upstream.md` suffix because three of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
+## Layout
+
+Each file keeps its upstream path under its source's directory, and every filename gains an `.upstream.md` suffix. Three of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
 
 ## Sources
 
@@ -25,18 +27,28 @@ Filenames carry an `.upstream.md` suffix because three of these files are named 
 
 | Local file | Upstream path | sha256 |
 |---|---|---|
-| `extract-design-md.upstream.md` | `plugins/stitch-design/skills/extract-design-md/SKILL.md` | `479b62716bcd90e239a0e6766d490050b2281e12f6cd2cd58f86b29fe6a323ba` |
-| `extract-design-md-angular.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/angular.md` | `d43ea54ae1fb25d72f4d2ae28df73bf3c16b92d9da35a6638f5aa572ceeff8b3` |
-| `extract-design-md-plain-css.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/plain-css.md` | `a4e7a8efa8d8d7b33a214a4b146263bb029ba4ead478305436e7bb7ebeace80a` |
-| `extract-design-md-react-tailwind.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/react-tailwind.md` | `9b48abffd0240e7721edaa1526674699fbaaab5838efb5fac0276b7e5efc8e15` |
-| `extract-design-md-svelte.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/svelte.md` | `f17530d1f2274ef5a8764355c979c992fe5c64a88a03270b69f43099fc117b9b` |
-| `extract-design-md-vue.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/vue.md` | `df8f4d1e166e4cca4d01a60f28a1ecf35ce45787669a79008ea0cad1ec709f9f` |
+| `extract-design-md/SKILL.upstream.md` | `plugins/stitch-design/skills/extract-design-md/SKILL.md` | `f5000c54c952a148708e2625c2d72637f2deb7130efd20318df32c2e5fdeded3` |
+| `extract-design-md/references/angular.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/angular.md` | `d43ea54ae1fb25d72f4d2ae28df73bf3c16b92d9da35a6638f5aa572ceeff8b3` |
+| `extract-design-md/references/plain-css.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/plain-css.md` | `a4e7a8efa8d8d7b33a214a4b146263bb029ba4ead478305436e7bb7ebeace80a` |
+| `extract-design-md/references/react-tailwind.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/react-tailwind.md` | `9b48abffd0240e7721edaa1526674699fbaaab5838efb5fac0276b7e5efc8e15` |
+| `extract-design-md/references/svelte.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/svelte.md` | `f17530d1f2274ef5a8764355c979c992fe5c64a88a03270b69f43099fc117b9b` |
+| `extract-design-md/references/vue.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/vue.md` | `df8f4d1e166e4cca4d01a60f28a1ecf35ce45787669a79008ea0cad1ec709f9f` |
+| `extract-design-md/examples/DESIGN.upstream.md` | `plugins/stitch-design/skills/extract-design-md/examples/DESIGN.md` | `9a14478effd073d9fefc1f0e1084aab299078603d248406f1381462cd5a01c26` |
 | `gemini-frontend-design.upstream.md` | `skills/gemini-frontend-design/SKILL.md` | `ddb259be8994bd83beaac0c70eaa0d199175c4b54e4200bed5b82c0ec1614e23` |
-| `a11y-debugging.upstream.md` | `skills/a11y-debugging/SKILL.md` | `e6e1620e4c1d54bef04c3de1bdabb327602b62b7b3db703557865eac84b871b1` |
-| `a11y-debugging-snippets.upstream.md` | `skills/a11y-debugging/references/a11y-snippets.md` | `c793baf7309dbc18a8b74974cab3ca8eea8ccd496345453e29c34b5ffd58c552` |
+| `a11y-debugging/SKILL.upstream.md` | `skills/a11y-debugging/SKILL.md` | `8830d5dbc1543c1a53845c53552cfcd18d485fdd74323d2e75f53778ae93710b` |
+| `a11y-debugging/references/a11y-snippets.upstream.md` | `skills/a11y-debugging/references/a11y-snippets.md` | `c793baf7309dbc18a8b74974cab3ca8eea8ccd496345453e29c34b5ffd58c552` |
 | `design-md-spec.upstream.md` | `docs/spec.md` | `8cb9671805be22b27ab12e4613312682716115fd40d6b17b5152dc11e9c99f7a` |
 | `design-md-atmospheric-glass.upstream.md` | `examples/atmospheric-glass/DESIGN.md` | `66ad920a828142fca6e47d632755c71f14b4ffc5eae848fb1c4ad2a7e293f0f4` |
 
+## Modified files
+
+Two files differ from the upstream bytes. The only change is that their internal relative links point at the `.upstream.md` filenames, because the suffix would otherwise break the links. No upstream sentence, rule, or example is altered, added, or removed.
+
+- `extract-design-md/SKILL.upstream.md` — five `references/*.md` links and two `examples/DESIGN.md` links retargeted.
+- `a11y-debugging/SKILL.upstream.md` — one `references/a11y-snippets.md` link retargeted.
+
+The other ten files are byte-identical to upstream at the pinned revision.
+
 ## Updating
 
-The upstream revisions are pinned, so a refresh is deliberate. Fetch the new file, replace the copy, recompute its hash, and update both tables. A file whose hash differs from its upstream revision is a bug, not a local edit.
+The upstream revisions are pinned, so a refresh is deliberate. Fetch the new file, replace the copy, retarget its internal links if it has any, recompute its hash, and update both tables. A file that differs from its upstream revision beyond a retargeted link is a bug, not a local edit.
