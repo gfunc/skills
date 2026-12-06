@@ -1,6 +1,6 @@
 # Design-system extraction
 
-This reference owns the method for deriving a [design context](design-context.md) from a codebase or a rendered page. [`design-context.md`](design-context.md) owns the record's fields and its provenance markers. [`design-principles.md`](design-principles.md) owns general craft guidance and [`design-laws.md`](design-laws.md) owns law anchors. The files share no content.
+This reference owns the method for deriving a [design context](design-context.md) from a codebase or a rendered page. [`design-context.md`](design-context.md) owns the record's fields and its provenance markers, and names the dimensions a record holds. [`design-principles.md`](design-principles.md) owns general craft guidance and [`design-laws.md`](design-laws.md) owns law anchors.
 
 A `measured` value needs a source pointer, and an `assumed` value never grounds an artifact. This file is how a value reaches `measured`.
 
@@ -23,6 +23,8 @@ Record the source pointer for each value you take.
 ## Mark what you did not observe
 
 A dimension you could not read from source is unknown, not assumed. Name the file that would settle it. An invented value becomes a silent constraint on every candidate that follows.
+
+The [design context](design-context.md) record has no `unknown` marker, so leave the dimension out of the record and record it in the prose scope instead. A candidate built on a record with a gap is grounded on what the record holds.
 
 ## Read a rendered page as data
 
