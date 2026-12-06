@@ -6,7 +6,7 @@ Resolve design context when an existing product, brand package, or measured refe
 
 ## Resolution and scope
 
-Use the owning project's brand file or one record in `.scratch/<effort>/design-context.md`. A project `DESIGN.md`, including an OpenDesign design-system document, can supply prose constraints without reformatting it. Link the source and record the scope and provenance of the applicable constraints once. Pass the same record to all candidates, the selected build, and the audit. A brand reference does not need a package manifest.
+Use the owning project's brand file or one record in `.scratch/<effort>/design-context.md`. A project `DESIGN.md`, including an OpenDesign design-system document, can supply prose constraints without reformatting it. A `DESIGN.md` that follows the [`google-labs-code/design.md` specification](https://github.com/google-labs-code/design.md) carries its tokens as YAML, and those tokens are normative, so they resolve to `measured` values with the file as the source pointer. The spec's [Atmospheric Glass example](https://github.com/google-labs-code/design.md/blob/main/examples/atmospheric-glass/DESIGN.md) shows the format end to end. Link the source and record the scope and provenance of the applicable constraints once. Pass the same record to all candidates, the selected build, and the audit. A brand reference does not need a package manifest.
 
 ## Provenance
 

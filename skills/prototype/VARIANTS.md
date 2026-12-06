@@ -2,7 +2,7 @@
 
 Use this branch for appearance, layout, or hierarchy. Route questions about state transitions or behavior to [LOGIC](LOGIC.md). Put runnable alternatives on one route with a floating switcher. A scoped revision of one approved artifact can skip the switcher.
 
-Record a screenshot for each runnable variant, plus per-ID disclosure where a `modern-web-guidance` guide was applied. Give one bullet per applied ID with a short verbatim quote, or name what you checked and why nothing applied.
+Record a screenshot for each runnable variant, plus per-ID disclosure where a `modern-web-guidance` guide was applied. Give one bullet per applied ID with a short verbatim quote, or name what you checked and why nothing applied. Clear the [craft floor](references/frontend-craft.md) on each candidate before recording its screenshot, so a defect in one variant does not read as a difference between variants.
 
 ## When this is the right shape
 

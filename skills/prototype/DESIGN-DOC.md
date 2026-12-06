@@ -10,7 +10,7 @@ Keep the directions comparable. Record the common content, output format, dimens
 
 ## 2. Write the token plan
 
-[Design context](references/design-context.md) supplies constraints when a product, brand package, or measured reference applies. Read it before writing the token plan. Reference the resolved context instead of copying tokens. With no supplied context, use these four slots to define the new direction:
+[Design context](references/design-context.md) supplies constraints when a product, brand package, or measured reference applies. Read it before writing the token plan. Reference the resolved context instead of copying tokens. With no resolved context and an existing codebase to read, derive one through [design-system extraction](references/design-system-extraction.md) rather than inventing a direction the product does not have. With no supplied context and no codebase, use these four slots to define the new direction:
 
 - **Color.** Name four to six values and their roles.
 - **Type.** Name the typefaces and their roles.
@@ -21,7 +21,7 @@ When comparison is needed, make one card per distinct direction. Name its source
 
 ## 3. Check the plan before coding
 
-Check interaction, layout, and visual choices against [design principles](references/design-principles.md), sections 4–6, and check accessibility against section 9. If a decision would be the same for a different subject, tie it to this brief or revise it and say why. Treat repeated aesthetic patterns as a cue to look again. The brief's color, typography, and other explicit choices are not violations just because they are common.
+Check interaction, layout, and visual choices against [design principles](references/design-principles.md), sections 4–6, and check accessibility against section 9. Check the candidate against the [craft floor](references/frontend-craft.md), which owns type restraint, transition properties, openings, and imagery. If a decision would be the same for a different subject, tie it to this brief or revise it and say why. Treat repeated aesthetic patterns as a cue to look again. The brief's color, typography, and other explicit choices are not violations just because they are common.
 
 The plan is ready when the context, the token plan, and any cards name the reasons for the choices they carry, or record what changed and why.
 
@@ -37,4 +37,4 @@ The branch evidence is that decision record and a screenshot of the approved art
 
 ## Credits
 
-Grounding, the token plan, and the pre-code check adapt Anthropic's `frontend-design` skill (Apache-2.0). Direction cards, the thumbnail funnel, and verbatim choice capture adapt `alchaincyf/huashu-design` (MIT, © 2026 alchaincyf · 花叔). The guidance is paraphrased.
+Grounding, the token plan, and the pre-code check adapt Anthropic's `frontend-design` skill (Apache-2.0). Direction cards, the thumbnail funnel, and verbatim choice capture adapt `alchaincyf/huashu-design` (MIT, © 2026 alchaincyf · 花叔). The guidance is paraphrased. The craft floor lives in [frontend craft](references/frontend-craft.md) and the extraction method in [design-system extraction](references/design-system-extraction.md), each with its own credits.
