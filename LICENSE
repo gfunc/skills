@@ -11,6 +11,11 @@ license text in LICENSE-Apache-2.0.txt), alchaincyf/huashu-design (MIT),
 wondelai/skills (design-checklists and ux-heuristics lineage) (MIT), and nexu-io/open-design (Apache-2.0, Copyright 2026 Open Design contributors;
 license text in LICENSE-Apache-2.0.txt; source links in the prototype references).
 
+Includes unmodified copies of: google-labs-code/stitch-skills extract-design-md and its per-framework references,
+google-gemini/demolab gemini-frontend-design, ChromeDevTools/chrome-devtools-mcp a11y-debugging and its snippets,
+and google-labs-code/design.md spec and Atmospheric Glass example (all Apache-2.0; license text in LICENSE-Apache-2.0.txt;
+pinned revisions and hashes in skills/prototype/references/vendor/PROVENANCE.md).
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

@@ -1,0 +1,42 @@
+# Vendored upstream design docs
+
+Unmodified copies of the upstream documents that [`design-system-extraction.md`](../design-system-extraction.md), [`frontend-craft.md`](../frontend-craft.md), and [`design-context.md`](../design-context.md) cite. An agent reads these from the repo and never fetches them from the internet.
+
+Every file here is a byte-for-byte copy of the upstream path at the pinned revision. The `sha256` column is the hash of the file in this directory, which equals the hash of the upstream file at that revision. Verify with:
+
+```bash
+cd skills/prototype/references/vendor && sha256sum -c SHA256SUMS
+```
+
+All four sources are Apache-2.0. The license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE-Apache-2.0.txt) at the repository root. None of the four upstream repositories carries a `NOTICE` file, so there is no upstream notice to retain. The files are unmodified, so Apache-2.0 §4(b) needs no change notice.
+
+Filenames carry an `.upstream.md` suffix because three of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
+
+## Sources
+
+| Source | License | Revision |
+|---|---|---|
+| [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | `7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a` |
+| [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | Apache-2.0 | `6a5e364114af46a31afd64f833a41e3d83271da6` |
+| [`ChromeDevTools/chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 | `dff6128a7aca57ad2b8655285adeacd00a1b4d5f` |
+| [`google-labs-code/design.md`](https://github.com/google-labs-code/design.md) | Apache-2.0 | `db977b3c1d1f309269f43d5d17ae828d54bd6ae3` |
+
+## Files
+
+| Local file | Upstream path | sha256 |
+|---|---|---|
+| `extract-design-md.upstream.md` | `plugins/stitch-design/skills/extract-design-md/SKILL.md` | `479b62716bcd90e239a0e6766d490050b2281e12f6cd2cd58f86b29fe6a323ba` |
+| `extract-design-md-angular.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/angular.md` | `d43ea54ae1fb25d72f4d2ae28df73bf3c16b92d9da35a6638f5aa572ceeff8b3` |
+| `extract-design-md-plain-css.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/plain-css.md` | `a4e7a8efa8d8d7b33a214a4b146263bb029ba4ead478305436e7bb7ebeace80a` |
+| `extract-design-md-react-tailwind.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/react-tailwind.md` | `9b48abffd0240e7721edaa1526674699fbaaab5838efb5fac0276b7e5efc8e15` |
+| `extract-design-md-svelte.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/svelte.md` | `f17530d1f2274ef5a8764355c979c992fe5c64a88a03270b69f43099fc117b9b` |
+| `extract-design-md-vue.upstream.md` | `plugins/stitch-design/skills/extract-design-md/references/vue.md` | `df8f4d1e166e4cca4d01a60f28a1ecf35ce45787669a79008ea0cad1ec709f9f` |
+| `gemini-frontend-design.upstream.md` | `skills/gemini-frontend-design/SKILL.md` | `ddb259be8994bd83beaac0c70eaa0d199175c4b54e4200bed5b82c0ec1614e23` |
+| `a11y-debugging.upstream.md` | `skills/a11y-debugging/SKILL.md` | `e6e1620e4c1d54bef04c3de1bdabb327602b62b7b3db703557865eac84b871b1` |
+| `a11y-debugging-snippets.upstream.md` | `skills/a11y-debugging/references/a11y-snippets.md` | `c793baf7309dbc18a8b74974cab3ca8eea8ccd496345453e29c34b5ffd58c552` |
+| `design-md-spec.upstream.md` | `docs/spec.md` | `8cb9671805be22b27ab12e4613312682716115fd40d6b17b5152dc11e9c99f7a` |
+| `design-md-atmospheric-glass.upstream.md` | `examples/atmospheric-glass/DESIGN.md` | `66ad920a828142fca6e47d632755c71f14b4ffc5eae848fb1c4ad2a7e293f0f4` |
+
+## Updating
+
+The upstream revisions are pinned, so a refresh is deliberate. Fetch the new file, replace the copy, recompute its hash, and update both tables. A file whose hash differs from its upstream revision is a bug, not a local edit.

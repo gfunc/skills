@@ -33,3 +33,5 @@ When the only source is a live URL, render it locally and read computed styles. 
 ## Credits
 
 Extraction order, signal-file detection, functional color grouping, and the unknown-over-invented rule adapt [`extract-design-md`](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-design/skills/extract-design-md) from `google-labs-code/stitch-skills` (Apache-2.0). The guidance is paraphrased and no upstream text is reproduced.
+
+The unmodified upstream source is vendored at [`vendor/extract-design-md.upstream.md`](vendor/extract-design-md.upstream.md), with its per-framework references beside it and the pinned revision in [`vendor/PROVENANCE.md`](vendor/PROVENANCE.md). Read the local copy; do not fetch the upstream URL.
