@@ -197,11 +197,12 @@ async function withFakeForge<T>({
     }\n`
   );
   const { fields } = FORGE_FIXTURES[forge];
+  const projection = `map({${fields.split(",").join(", ")}})`;
   const list = (filter: string, branch: string): string =>
     forge === "glab"
       ? `mr list ${
           filter === "--head" ? "--source-branch" : "--target-branch"
-        } ${branch} --all --output json ${fields}`
+        } ${branch} --all --output json --jq ${projection}`
       : `pr list ${filter} ${branch} --state all --json ${fields}`;
   const fake = join(bin, forge);
   await writeFile(
@@ -252,6 +253,10 @@ esac
   "pr list --source-branch stack/open --all --output json ${fields}")
     printf 'glab must not serve pr list: %s\\n' "$*" >&2
     exit 3
+    ;;
+  mr\\ list*)
+    printf 'X-GLAB-FAKE unknown command: glab %s\\n' "$*" >&2
+    exit 1
     ;;
   *)`
       )
@@ -695,6 +700,24 @@ describe("Store", () => {
         ).rejects.toThrow(
           "glab mr list --source-branch stack/open output has an invalid PR row"
         );
+      },
+    });
+  });
+
+  it("lists glab merge requests with --output json --jq and no positional field list", async () => {
+    const { directory, store } = await initializedStore();
+    const stack = await makeGitStack(directory);
+
+    await withFakeForge({
+      directory,
+      forge: "glab",
+      operation: async () => {
+        const frontier = await store.frontier.set({
+          repo: stack.repo,
+          forge: "glab",
+        });
+        expect(frontier.prs.map((row) => row.pr)).toEqual([10, 13, 11, 14]);
+        expect(frontier.lowestUnmerged).toBe(11);
       },
     });
   });
