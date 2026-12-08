@@ -1005,7 +1005,7 @@ const FORGE_PULL_REQUEST_QUERIES: Readonly<
       ["--base", "--base"],
     ]),
     listStateArgs: ["--state", "all"],
-    outputArgs: ["--json"],
+    outputArgs: ["--json", "number,state,headRefName,baseRefName"],
     displayListCommand: "gh pr list",
   },
   origin: {
@@ -1028,7 +1028,7 @@ const FORGE_PULL_REQUEST_QUERIES: Readonly<
       ["--base", "--base"],
     ]),
     listStateArgs: ["--state", "all"],
-    outputArgs: ["--json"],
+    outputArgs: ["--json", "number,status,headRef,baseRef"],
     displayListCommand: "origin pr list",
   },
   glab: {
@@ -1051,7 +1051,12 @@ const FORGE_PULL_REQUEST_QUERIES: Readonly<
       ["--base", "--target-branch"],
     ]),
     listStateArgs: ["--all"],
-    outputArgs: ["--output", "json"],
+    outputArgs: [
+      "--output",
+      "json",
+      "--jq",
+      "map({iid, state, source_branch, target_branch})",
+    ],
     displayListCommand: "glab mr list",
   },
 };
@@ -1117,12 +1122,6 @@ function listPullRequests({
       branch,
       ...query.listStateArgs,
       ...query.outputArgs,
-      [
-        query.numberField,
-        query.stateField,
-        query.headField,
-        query.baseField,
-      ].join(","),
     ],
     repo,
   });
