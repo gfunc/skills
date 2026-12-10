@@ -50,7 +50,9 @@ harness has no type check to trip.
 
 Tested 2026-10-28.
 
-- **Kimi Code 2.3.3.** `dev-owner` (`subagents: coder, explore`) spawned
+- **Kimi Code 2.3.3.** Measured with `dev-owner`, which 0.10.0 removed; the
+  finding about the `subagents` allowlist still holds for any agent that sets one.
+  `dev-owner` (`subagents: coder, explore`) spawned
   `explore`. A custom agent with no `subagents` field spawned `explore`.
   `plan` was rejected for `dev-owner` with `Allowed subagent types: coder,
   explore`. `dev-owner` was rejected for the no-field agent with `Allowed

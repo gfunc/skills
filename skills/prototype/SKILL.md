@@ -19,7 +19,7 @@ Invoked directly, `/prototype` builds a spec through questions and observed arti
 
 The boundaries are:
 
-- `/poteto-mode` and `/start-dev` are later, explicit human invocations. Direct `/prototype` invokes neither.
+- `/poteto-mode` is a later, explicit human invocation. Direct `/prototype` does not invoke it.
 - Poteto uses the same sequence under its artifact-led contract. It asks the sequence's product-choice round and starts no second spec interview.
 - A `wayfinder:prototype` ticket invokes the prototype skill in the same resolution session and runs the same process as a direct invocation, with the effort's existing spec, map, or ticket as its input. It starts no separate prototype run. It stops at the ticket's question rather than the whole spec, and returns the answer and asset to Wayfinder for closure. Carry map Notes into the brief and link the asset from the ticket. Capture into the effort's `spec.md` and `decisions.tsv`. Reuse a direction the operator already approved for this decision, but keep an unresolved ticket open until its human decision is recorded. Wayfinder resolves one non-research ticket per session.
 

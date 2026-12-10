@@ -71,21 +71,21 @@ None is required by the pack. A missing runtime stops only the step or lane that
 
 ## Role mapping
 
-start-dev resolves roles through this mapping. Resolution order: a named custom agent, then the built-in `worker`, then the main-agent fallback, then sequential/degraded with disclosure.
+poteto-mode resolves its delegates through this mapping. The chat that receives `/poteto-mode` runs the playbook and owns every spawn. Resolution order: a named custom agent, then the built-in `worker`, then the main-agent fallback, then sequential/degraded with disclosure.
 
-- **PR owner (`dev-owner`):** the custom agent installed from `codex-agents/dev-owner.toml` into `$CODEX_HOME/agents/`, selected by `name` in a `spawn_agent` request. Codex nests: the spawn tool tells the child it can spawn its own subagents. Default depth is undocumented; treat a depth hit as unverified and fall back.
-- **Dev, critical-dev, reviewer, fixer, merge worker, research:** `spawn_agent` with the built-in `worker` (or `explorer` for research) and the role prompts.
-- **Plan lead:** the main agent, or a `spawn_agent` child with the plan-lead prompt.
-- **Review lead:** a fresh `spawn_agent` child on a different model family with the review-lead prompt.
+- **Execution delegate (`poteto-agent`):** the custom agent installed from `codex-agents/poteto-agent.toml` into `$CODEX_HOME/agents/`, selected by `name` in a `spawn_agent` request. It reads poteto-mode's `SKILL.md` and Principles index in full before any work. Codex nests: the spawn tool tells the child it can spawn its own subagents. Default depth is undocumented; treat a depth hit as unverified and fall back.
+- **Frontend designer:** the custom agent from `codex-agents/frontend-designer.toml`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
+- **Routed workflow skills:** `how`, `why`, `interrogate`, `reflect`, and `swarm` set their own agent choice. Respect what the skill prescribes; do not override it to `poteto-agent`.
+- **Read-only seats:** a judge, cross-judge, or research seat runs on `explorer`.
 - **Nested spawn:** yes; no documented depth limit. `agents.enabled = false` disables the multi-agent tools entirely.
 - **Parallel spawn:** yes, bounded by `max_concurrent_threads_per_session`.
 - **Continuation:** `/goal` is native and on by default (`features.goals`). No CLI scheduler exists; timed ticks need external cron.
 - **Frontmatter (TOML):** `background` no, `is_background` no, `subagents` no, `tools` no (capabilities come from `features.*`), `model` yes.
-- **Fallback:** with multi-agent tools off or at a depth hit, the main orchestrator runs the PR-owner role prompt itself, disclosed in the ledger. The installer's TOML copy is a pack convention, not a Codex plugin feature.
+- **Fallback:** with multi-agent tools off or at a depth hit, the main agent runs the playbook step itself in sequence, disclosed in the ledger. The installer's TOML copy is a pack convention, not a Codex plugin feature.
 
 ### Role model table
 
-start-dev carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. On Codex the value is a provider catalog model string, passed as `spawn_agent` `model`.
+poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. On Codex the value is a provider catalog model string, passed as `spawn_agent` `model`.
 
 | Role line | Meaning |
 |---|---|

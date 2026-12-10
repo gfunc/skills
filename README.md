@@ -33,18 +33,17 @@ Use `/plugins` to inspect available updates. The repository URL follows the late
 
 Four front doors.
 
-- [`/prototype`](skills/prototype/SKILL.md) turns design questions into a spec through throwaway artifacts. Direct invocation is spec-led by default. It researches facts, asks only for missing product decisions, and captures each observed answer in the effort's `spec.md`. Ask for "artifact only, no spec" to keep the previous lightweight behavior. A small prototype creates no map and reuses an existing one. [`/poteto-mode`](skills/poteto-mode/SKILL.md) and [`/start-dev`](skills/start-dev/SKILL.md) are later, explicit human invocations; direct `/prototype` invokes neither.
+- [`/prototype`](skills/prototype/SKILL.md) turns design questions into a spec through throwaway artifacts. Direct invocation is spec-led by default. It researches facts, asks only for missing product decisions, and captures each observed answer in the effort's `spec.md`. Ask for "artifact only, no spec" to keep the previous lightweight behavior. A small prototype creates no map and reuses an existing one. [`/poteto-mode`](skills/poteto-mode/SKILL.md) is a later, explicit human invocation; direct `/prototype` does not invoke it.
 - [`/poteto-mode`](skills/poteto-mode/SKILL.md) takes a goal and a check, selects a playbook, and runs it. This is the original pstack path, restored to upstream content.
 - [`/wayfinder`](skills/wayfinder/SKILL.md) discusses a loose idea with you and maps the decisions, resolved one per session. It also works standalone.
-- [`/start-dev`](skills/start-dev/SKILL.md) takes an approved spec and runs the full post-spec lifecycle behind it: a design phase run inside the restored `architect` skill's Phase A+B under the full Principles index (start-dev keeps its own attributed copy at `skills/start-dev/references/principles.md`), a dev-lead plan with a unit graph (every phase applies the full index, with its primary principles named in the skill's Principles table), execution through the `dev-owner` agent's ready sets with one worktree per unit and a merge worker as the only writer of the PR branch, and a confrontational review before you land. Human-invoked, like wayfinder.
 
 Auxiliary doors: [`/writing-for-agents`](skills/writing-for-agents/SKILL.md) guides skills, `AGENTS.md`, `CLAUDE.md`, and context pointers; [`/poteto-help`](skills/poteto-help/SKILL.md) helps you pick a skill or recover a run; [`/handoff`](skills/handoff/SKILL.md) compacts a conversation into a handoff document for a fresh agent.
 
-The planning chain starts with `/wayfinder` discussion, then `/to-spec` synthesizes the agreed spec for your confirmation. `/prototype` reaches the same spec-shaped output from the design side: the question frontier drives throwaway artifacts, and the observed answers become the spec. `/start-dev` runs a confirmed spec from there through design, plan, execution, and review as exactly one PR. `dev-owner`, the execution agent, is gfunc-owned, not a pstack or Matt Pocock port. Each harness profile's `Role mapping` section resolves the roles and names the continuation mechanism. Other effects still need their workflow's scoped approvals. Work tickets are an optional artifact, written on request.
+The planning chain starts with `/wayfinder` discussion, then `/to-spec` synthesizes the agreed spec for your confirmation. `/prototype` reaches the same spec-shaped output from the design side: the question frontier drives throwaway artifacts, and the observed answers become the spec. Execution runs through `/poteto-mode`'s playbooks, which carry their own unit graphs, lane timeouts, forge verbs, and review policy. Each harness profile's `Role mapping` section resolves the roles and names the continuation mechanism. Other effects still need their workflow's scoped approvals. Work tickets are an optional artifact, written on request.
 
 ### Migrating from 0.2.x
 
-0.3.0 is breaking. The modified `/poteto-mode` behavior you may rely on, the execution-role orchestration, the plan emitter, and the checked plan format, moved to [`/start-dev`](skills/start-dev/SKILL.md). `/poteto-mode` is now the original pstack path. Move execution work to `/start-dev <spec>`; principles, playbooks, and the autopilot executors are unchanged. If you spawned `poteto-agent` from start-dev on a pre-release 0.3.0 checkout, switch those briefs to the `dev-owner` agent; `poteto-agent` is a restored pstack delegate again and carries no start-dev role.
+0.3.0 moved the modified `/poteto-mode` behavior, the execution-role orchestration, the plan emitter, and the checked plan format to `/start-dev`. 0.10.0 removed `/start-dev` and its `dev-owner` agent: execution now runs through `/poteto-mode`'s playbooks, and `poteto-agent` is the delegate they spawn. The plan emitter and start-dev's own plan checker went with it; pure pstack's `check-plan.mjs` remains.
 
 Contributors should read [`AGENTS.md`](AGENTS.md) for repository-specific writing, upstream, scratch, verification, and release guidance.
 
@@ -67,7 +66,7 @@ One flat `skills/` root — every skill a peer:
 - [`docs/harness/wire-audit.md`](docs/harness/wire-audit.md) — usage for `scripts/wire-audit`, which reads one Kimi wire trail and reports parent polling, parent authoring, and background children or cron adds under a goal.
 - [`docs/harness/nesting.md`](docs/harness/nesting.md) — per-harness agent nesting: native spawn, the child-type allowlist, Pi's child-process delegation, the zero-cost allowlist probe, and the dated test results behind each profile's nested-spawn bullet.
 
-`/to-tickets` and `/implement-spec` are retired doors: decomposition lives in start-dev's program-plan playbook, and the plan emitter lives inside start-dev.
+`/to-tickets` and `/implement-spec` are retired doors: decomposition and plan authoring live in `/poteto-mode`'s multi-phase-plan playbook.
 
 ## Harnesses
 

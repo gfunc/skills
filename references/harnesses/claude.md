@@ -71,21 +71,21 @@ None is required by the pack. A missing runtime stops only the step or lane that
 
 ## Role mapping
 
-start-dev resolves roles through this mapping. Resolution order: a named plugin agent, then the profile's general type, then the main-agent fallback, then sequential/degraded with disclosure.
+poteto-mode resolves its delegates through this mapping. The chat that receives `/poteto-mode` runs the playbook and owns every spawn. Resolution order: a named plugin agent, then the profile's general type, then the main-agent fallback, then sequential/degraded with disclosure.
 
-- **PR owner (`dev-owner`):** the plugin agent `dev-owner` from `agents/dev-owner.md`, namespaced at spawn as the plugin agent name. Nested spawn is on by default to three layers, so `dev-owner` spawns its devs and merge worker directly.
-- **Dev, critical-dev, reviewer, fixer, merge worker, research:** general subagents (`general-purpose`, or `Explore` for research) briefed with the role prompts under `skills/start-dev/references/roles/`.
-- **Plan lead:** the main agent, or a `general-purpose` subagent with the plan-lead prompt. A read-only `Plan` agent cannot write the plan.
-- **Review lead:** a fresh `general-purpose` subagent on a different model family with the review-lead prompt.
+- **Execution delegate (`poteto-agent`):** the plugin agent `poteto-agent` from `agents/poteto-agent.md`, namespaced at spawn as the plugin agent name. It reads poteto-mode's `SKILL.md` and Principles index in full before any work. Nested spawn is on by default to three layers.
+- **Frontend designer:** the plugin agent `frontend-designer` from `agents/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
+- **Routed workflow skills:** `how`, `why`, `interrogate`, `reflect`, and `swarm` set their own agent choice. Respect what the skill prescribes; do not override it to `poteto-agent`.
+- **Read-only seats:** a judge, cross-judge, or research seat runs on `Explore`.
 - **Nested spawn:** yes by default, three layers below main (`CLAUDE_CODE_MAX_SUBAGENT_DEPTH` changes it; `1` disables). A subagent definition needs `Agent` in its `tools` to spawn. At the limit, the leaf does the work itself.
 - **Parallel spawn:** yes.
 - **Continuation:** `/goal` is native (condition-evaluated turns). `/loop` and `CronCreate` also exist; under a goal, no audit tick is armed.
 - **Frontmatter:** `background` yes, `is_background` no, `subagents` no (nesting is gated by `tools`), `tools` yes, `model` yes (alias, full ID, or `inherit`).
-- **Fallback:** at the depth limit or with nesting disabled, the main orchestrator runs the PR-owner role prompt itself and spawns devs directly, disclosed in the ledger.
+- **Fallback:** at the depth limit or with nesting disabled, the main agent runs the playbook step itself in sequence, disclosed in the ledger.
 
 ### Role model table
 
-start-dev carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. On Claude the value is an alias (`sonnet`, `opus`, `haiku`, `fable`, `best`, `default`) or a full model ID, passed as the `Agent` `model` argument.
+poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. On Claude the value is an alias (`sonnet`, `opus`, `haiku`, `fable`, `best`, `default`) or a full model ID, passed as the `Agent` `model` argument.
 
 | Role line | Meaning |
 |---|---|

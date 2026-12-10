@@ -34,12 +34,12 @@
 #   skills/statechart/scripts/test/corpus.test.ts and cli.test.ts — covers inherited and bounded collisions, C-only locales, comments, formal parameters, instance-scoped declarations, and module names
 #   skills/poteto-help/SKILL.md — retains current Autopilot trigger wording and carries gfunc installation guidance
 #   skills/poteto-mode/playbooks/bug-fix.md — poteto-kimi-ready: profile-named continuation on the fix gate
-#   skills/poteto-mode/playbooks/multi-phase-plan.md — poteto-kimi-ready: spawn-bound lanes, profile-named tick, glab PR create, and the current verdict checklist
+#   skills/poteto-mode/playbooks/multi-phase-plan.md — poteto-kimi-ready: spawn-bound lanes, profile-named tick, glab PR create, and the current verdict checklist; the lane-timeout wrapper clause was removed 2026-12-10 with start-dev
 #   skills/poteto-mode/playbooks/babysit.md — poteto-kimi-ready: forge-CLI watchers, glab MR branch, api reply path, and root-owned Autopilot-stack topology
 #   skills/poteto-mode/playbooks/shipping.md — poteto-kimi-ready: forge-CLI merge watching, glab merge/readback branches
-#   skills/poteto-mode/playbooks/orchestrate.md — poteto-kimi-ready: background-worker continuation, profile-named tick, --forge glab, and the retained store, frontier, ledger, and scripts/orch protocol (operator-confirmed)
-#   skills/poteto-mode/playbooks/autopilot-full.md — poteto-kimi-ready: owner Timeout/wrapper/recovery, main-agent tick, glab forge, and the current blocking policy (operator-confirmed)
-#   skills/poteto-mode/playbooks/autopilot-stack.md — poteto-kimi-ready: owner Timeout/wrapper/wakeups, glab retarget branch, and the four-step STACK-READY protocol (operator-confirmed)
+#   skills/poteto-mode/playbooks/orchestrate.md — poteto-kimi-ready: background-worker continuation, profile-named tick, --forge glab, and the retained store, frontier, ledger, and scripts/orch protocol (operator-confirmed); the two lane-timeout wrapper clauses were removed 2026-12-10 with start-dev
+#   skills/poteto-mode/playbooks/autopilot-full.md — poteto-kimi-ready: owner Timeout/recovery, main-agent tick, glab forge, and the current blocking policy (operator-confirmed); the lane-timeout wrapper clause was removed 2026-12-10 with start-dev
+#   skills/poteto-mode/playbooks/autopilot-stack.md — poteto-kimi-ready: owner Timeout/wakeups, glab retarget branch, and the four-step STACK-READY protocol (operator-confirmed); the lane-timeout wrapper clause was removed 2026-12-10 with start-dev
 #   skills/poteto-mode/playbooks/autonomous-run.md — retains the current mid-run discovery scope (operator-confirmed)
 #   skills/poteto-mode/playbooks/opening-a-pr.md — poteto-kimi-ready: GitLab create/retarget/ready/view branches, the interrogate step, and STACK-READY reporting
 #   skills/poteto-mode/scripts/package.json — retains the orch test entry for the retained CLI protocol

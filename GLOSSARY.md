@@ -1,6 +1,6 @@
 # gfunc-skills
 
-The operator's own stack: the original pstack vendored at upstream content, with the wayfinder → to-spec planning chain integrated and execution through start-dev's one-spec-one-PR workflow. This glossary fixes the planning vocabulary, the execution vocabulary, the code-design vocabulary, and the seam where they meet.
+The operator's own stack: the original pstack vendored at upstream content, with the wayfinder → to-spec planning chain integrated and execution through poteto-mode's playbooks. This glossary fixes the planning vocabulary, the execution vocabulary, the code-design vocabulary, and the seam where they meet.
 
 ## Language
 
@@ -11,7 +11,7 @@ The index of one wayfinding effort: its destination, decisions so far, uncharted
 _Avoid_: roadmap, epic
 
 **Effort**:
-One body of work in the store, named by its slug, the kebab-case directory name under `.scratch/`. May carry a map (wayfinder), a spec (to-spec), and runs (start-dev executions); a spec-only or standalone-prototype effort has no map. Everything an effort produces lives in its tree, `.scratch/<effort>/`. The wayfinder effort directory, a direct prototype-led spec effort, and the start-dev run root are the same tree. A map is linked into it, never merged.
+One body of work in the store, named by its slug, the kebab-case directory name under `.scratch/`. May carry a map (wayfinder), a spec (to-spec), and runs (poteto-mode executions); a spec-only or standalone-prototype effort has no map. Everything an effort produces lives in its tree, `.scratch/<effort>/`. The wayfinder effort directory, a direct prototype-led spec effort, and the poteto-mode run root are the same tree. A map is linked into it, never merged.
 _Avoid_: story folder, run folder
 
 **Decision ticket**:
@@ -86,7 +86,7 @@ One spec's landing unit, identified by slug; its single plan section holds every
 _Avoid_: branch, changeset
 
 **Owner**:
-The agent that owns one PR end to end — dispatch, unit gates, review and landing — and never edits its branch. The `dev-owner` agent where the profile reports nested spawn; otherwise the main agent. A merge worker is the only writer of the branch.
+The agent that owns one PR end to end — dispatch, unit gates, review and landing — and never edits its branch. The `poteto-agent` delegate where the profile reports nested spawn; otherwise the main agent. A merge worker is the only writer of the branch.
 
 **Lane**:
 One final-gate verification scenario, one per changed sub-feature plus the regression journey. There is no fixed count.

@@ -50,7 +50,7 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 ## The progress log
 
-A start-dev run keeps its execution record in `.scratch/<spec>/progress.md`, separate from the decision trail. One line per state a resume would need, appended at the moment it happens.
+An execution run keeps its record in `.scratch/<spec>/progress.md`, separate from the decision trail. One line per state a resume would need, appended at the moment it happens.
 
 ```
 Run <spec>: armed (plan <sha>, plugin <version>)

@@ -48,7 +48,6 @@ TIMEBOX      rough cap on runtime; on expiry, return partial findings and stop r
 TIMEOUT      `Timeout <minutes>` in whole minutes, at or under the resolved spawn bound
              (resolved from the named `KIMI_SUBAGENT_TIMEOUT_MS`, then the harness
              `[subagent] timeout_ms` default); long commands run under
-             `node skills/start-dev/scripts/lane-timeout --timeout <seconds> -- <command>`;
              a harness `timed_out` settlement is a finding, recovered with a smaller
              Timeout or a split lane
 FORBIDDEN    no PR retargets or merges, no rebase, no force-push, no fixes outside scope,
@@ -62,7 +61,7 @@ Size the brief to the unit. A one-command unit gets the template collapsed to a 
 
 A sub-coordinator brief adds its track boundary and unit list, its spawn budget with the cloud default and the local exception list, the drain protocol, and the rollup format (per child: name, status, PR, head SHA, verdict, one line, plus track status and frontier delta).
 
-A dependency is a context relay, not just ordering. Undeclared upstream context makes the worker guess. Missing fields are a refuse-to-spawn condition. Every delegated brief carries one `Model: <role>=<model>` line per role it spawns, resolved from `~/.agents/pstack-models.md` (then the skill's stated default when the file or line is absent) and passed as that spawn's model, plus a `` `Timeout <minutes>` `` line in whole minutes at or under the resolved spawn bound. Long commands run under `node skills/start-dev/scripts/lane-timeout --timeout <seconds> -- <command>`; a harness `timed_out` settlement is a finding, recovered with a smaller Timeout or a split lane. Audit one sampled worker brief per sub-coordinator per wave, concurrently with the wave it samples, never as a gate in front of it. A failing brief stops that track and fixes the sub-coordinator's instructions, not just the worker, because brief quality decays late in a run. Never resume-chain a brief. Respawn fresh with consolidated scope.
+A dependency is a context relay, not just ordering. Undeclared upstream context makes the worker guess. Missing fields are a refuse-to-spawn condition. Every delegated brief carries one `Model: <role>=<model>` line per role it spawns, resolved from `~/.agents/pstack-models.md` (then the skill's stated default when the file or line is absent) and passed as that spawn's model, plus a `` `Timeout <minutes>` `` line in whole minutes at or under the resolved spawn bound. A harness `timed_out` settlement is a finding, recovered with a smaller Timeout or a split lane. Audit one sampled worker brief per sub-coordinator per wave, concurrently with the wave it samples, never as a gate in front of it. A failing brief stops that track and fixes the sub-coordinator's instructions, not just the worker, because brief quality decays late in a run. Never resume-chain a brief. Respawn fresh with consolidated scope.
 
 #### Steps
 

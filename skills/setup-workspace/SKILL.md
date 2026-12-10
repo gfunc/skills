@@ -1,6 +1,6 @@
 ---
 name: setup-workspace
-description: Onboard a repository for the gfunc pack, Wayfinder, and start-dev. Discover existing guidance, tracker, models, plugin, and verification coverage. Preview and approve scoped changes, complete selected phases, and report each scope. Use for /setup-workspace or "set up this workspace".
+description: Onboard a repository for the gfunc pack, Wayfinder, and poteto-mode. Discover existing guidance, tracker, models, plugin, and verification coverage. Preview and approve scoped changes, complete selected phases, and report each scope. Use for /setup-workspace or "set up this workspace".
 ---
 
 # Set up a workspace
@@ -67,7 +67,7 @@ Obtain separate installation approval, then use only the installer for the activ
 
 ## 6. Complete only selected verification work
 
-Generation here is an offer, not the gate. `start-dev`'s verification readiness decides what a run actually requires: it always re-checks surface match and feature-map coverage, and a mismatch is `exists-stale`. When several verification skills exist, obtain an explicit target choice before maintenance. Read the selected skill and map. For a usable stale or incomplete skill, route the accepted offer to [maintain-verification-skill](../maintain-verification-skill/SKILL.md). An unusable structure is a reported gap, not permission to replace it. For an absent skill, route accepted generation to [create-verification-skill](../create-verification-skill/SKILL.md). Wrap an existing harness instead of duplicating it.
+Generation here is an offer, not the gate. `poteto-mode`'s verification readiness decides what a run actually requires: it always re-checks surface match and feature-map coverage, and a mismatch is `exists-stale`. When several verification skills exist, obtain an explicit target choice before maintenance. Read the selected skill and map. For a usable stale or incomplete skill, route the accepted offer to [maintain-verification-skill](../maintain-verification-skill/SKILL.md). An unusable structure is a reported gap, not permission to replace it. For an absent skill, route accepted generation to [create-verification-skill](../create-verification-skill/SKILL.md). Wrap an existing harness instead of duplicating it.
 
 Before execution, read the chosen owner and preview its concrete file changes, launch and doctor commands, drive, isolated data, evidence, and cleanup. Resolve owner-proposed commands before approval. Select project-local output from the active profile's skill folders and existing repo convention. Disclose unmapped consumer paths and prerequisites. If no safe meaningful path is established, report the reason instead of inventing one.
 
@@ -85,4 +85,4 @@ Report workspace, user/harness, and verification separately. Use `ready`, `needs
 
 After failure or interruption, retain completed changes and evidence. Clean up only processes and disposable resources this run created, using recorded identities, never broad process-name kills or repository resets. Evidence stays. On resume, re-inspect actual state, reconcile prior approvals and resources, and preview remaining differences. Do not replay stale writes. An already-correct rerun changes no maintained files, though it may create a new run report.
 
-Return the report path or persistence limitation, per-scope outcomes, and next actions. You may suggest Wayfinder for an unclear large goal, start-dev for an approved spec, or poteto-mode for a clear task with a success check. Do not start any of them automatically. start-dev specifics live in its own skill; this router offers verification generation and maintenance once here, and `start-dev`'s verification readiness is the enforcement point.
+Return the report path or persistence limitation, per-scope outcomes, and next actions. You may suggest Wayfinder for an unclear large goal, poteto-mode for an approved spec, or poteto-mode for a clear task with a success check. Do not start any of them automatically. this router offers verification generation and maintenance once here, and `poteto-mode`'s verification readiness is the enforcement point.
