@@ -66,4 +66,4 @@ Prototype's input-by-question table keeps its four question types. The trigger i
 
 ## Credits
 
-The five questions, the organizing-scheme rule, and the wayfinding questions are quoted from `the-vibey-project/vibey` `ui-ux-design-principles`, file `ui-ux-cognition-heuristics-and-navigation/004-3-information-architecture-and-navigation.md` at `9864f698cb6835dea8227e8b359a9f5cb66b24d3` (MIT). The trigger, the boundary, and the artifact contract are authored here. The upstream file is not vendored locally; the pinned SHA is the source pointer.
+The five questions, the organizing-scheme rule, and the wayfinding questions are quoted from `the-vibey-project/vibey` `ui-ux-design-principles`, file `ui-ux-cognition-heuristics-and-navigation/004-3-information-architecture-and-navigation.md` at `9864f698cb6835dea8227e8b359a9f5cb66b24d3` (MIT). The trigger, the boundary, and the artifact contract are authored here. The upstream file is vendored at [`vendor/vibey-ia/004-3-information-architecture-and-navigation.upstream.md`](vendor/vibey-ia/004-3-information-architecture-and-navigation.upstream.md), so the quote is verifiable without fetching anything.

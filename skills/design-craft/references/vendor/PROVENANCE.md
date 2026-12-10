@@ -5,8 +5,10 @@ Copies of the upstream documents that [`design-system-extraction.md`](../design-
 Most files here are byte-for-byte copies of the upstream path at the pinned revision. Two carry link-target edits, listed under **Modified files**. Verify what is in the repo with:
 
 ```bash
-cd skills/prototype/references/vendor && sha256sum -c SHA256SUMS
+cd skills/design-craft/references/vendor && sha256sum -c SHA256SUMS
 ```
+
+`SHA256SUMS` uses paths relative to that directory, so run it from there. From the repository root, `sha256sum -c skills/design-craft/references/vendor/SHA256SUMS` fails on every entry.
 
 All four sources are Apache-2.0. The license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE-Apache-2.0.txt) at the repository root. None of the four upstream repositories carries a `NOTICE` file, so there is no upstream notice to retain. The two modified files are marked below, which is what Apache-2.0 §4(b) requires of a changed copy.
 
@@ -22,6 +24,7 @@ Each file keeps its upstream path under its source's directory, and every filena
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | Apache-2.0 | `6a5e364114af46a31afd64f833a41e3d83271da6` |
 | [`ChromeDevTools/chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 | `dff6128a7aca57ad2b8655285adeacd00a1b4d5f` |
 | [`google-labs-code/design.md`](https://github.com/google-labs-code/design.md) | Apache-2.0 | `db977b3c1d1f309269f43d5d17ae828d54bd6ae3` |
+| [`the-vibey-project/vibey`](https://github.com/the-vibey-project/vibey) | MIT | `9864f698cb6835dea8227e8b359a9f5cb66b24d3` |
 
 ## Files
 
@@ -39,6 +42,7 @@ Each file keeps its upstream path under its source's directory, and every filena
 | `a11y-debugging/references/a11y-snippets.upstream.md` | `skills/a11y-debugging/references/a11y-snippets.md` | `c793baf7309dbc18a8b74974cab3ca8eea8ccd496345453e29c34b5ffd58c552` |
 | `design-md-spec.upstream.md` | `docs/spec.md` | `8cb9671805be22b27ab12e4613312682716115fd40d6b17b5152dc11e9c99f7a` |
 | `design-md-atmospheric-glass.upstream.md` | `examples/atmospheric-glass/DESIGN.md` | `66ad920a828142fca6e47d632755c71f14b4ffc5eae848fb1c4ad2a7e293f0f4` |
+| `vibey-ia/004-3-information-architecture-and-navigation.upstream.md` | `docs/microslices/skills/ui-ux-design-principles/skills/ui-ux-cognition-heuristics-and-navigation/004-3-information-architecture-and-navigation.md` | `625dcc85a9bcb84096834f1504cfcbf5ba6cc58b400bd80326d3b57c6b1316cf` |
 
 ## Modified files
 
@@ -47,7 +51,7 @@ Two files differ from the upstream bytes. The only change is that their internal
 - `extract-design-md/SKILL.upstream.md` — five `references/*.md` links and two `examples/DESIGN.md` links retargeted.
 - `a11y-debugging/SKILL.upstream.md` — one `references/a11y-snippets.md` link retargeted.
 
-The other ten files are byte-identical to upstream at the pinned revision.
+The other eleven files are byte-identical to upstream at the pinned revision.
 
 ## Updating
 
