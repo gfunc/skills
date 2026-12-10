@@ -89,9 +89,9 @@ poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the
 
 | Role line | Meaning |
 |---|---|
-| `Model: dev=<model>` | dev, critical-dev, reviewer, fixer, merge worker, research — pass as `model` on each spawn |
-| `Model: plan-lead=<model>` | plan lead when it is a child; the main agent ignores it |
-| `Model: review-lead=<model>` | review lead — a different model family from the parent's |
+| `Model: frontend designer=<model>` | the frontend designer agent — pass as `model` on each spawn |
+| `Model: feature=<model>` / `bug-fix=<model>` / `perf-issue=<model>` / `refactoring=<model>` / `hillclimb=<model>` | poteto-mode's code playbook role lines, consumed by that playbook's delegates |
+| `Model: hardest tasks=<model>` / `judgment and prose=<model>` | poteto-mode's difficulty and prose tiers |
 | `Model: how explorer=<model>` / `how explainer=<model>` / `why investigators=<model>` / `why synthesizer=<model>` / `architect runners=<model>` / `arena runners=<model>` / `arena cross-judge pool=<model>` / `swarm workers=<model>` | the pstack skill role lines, consumed by that skill |
 
 **Per-harness limit.** `spawn_agent.model` is exposed only under `[features.multi_agent_v2]` (the `expose_spawn_agent_model_overrides` flag; verify the argument exists on the installed version before passing it), and a custom agent TOML `model` outranks an explicit spawn value, so a role file defeats the brief's line. When the gate is off or the chosen agent TOML pins a different model, fall back to `[agents].default_subagent_model` or the parent's model, record the model the run actually used, and disclose the mismatch in the reply and ledger. No automatic fallback is documented: a model the provider, account, or workspace does not offer stops that spawn.

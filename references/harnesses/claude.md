@@ -89,9 +89,9 @@ poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the
 
 | Role line | Meaning |
 |---|---|
-| `Model: dev=<alias>` | dev, critical-dev, reviewer, fixer, merge worker, research — pass as `model` on each spawn |
-| `Model: plan-lead=<alias>` | plan lead when it is a child; the main agent ignores it |
-| `Model: review-lead=<alias>` | review lead — a different model family from the parent's |
+| `Model: frontend designer=<alias>` | the frontend designer agent — pass as `model` on each spawn |
+| `Model: feature=<alias>` / `bug-fix=<alias>` / `perf-issue=<alias>` / `refactoring=<alias>` / `hillclimb=<alias>` | poteto-mode's code playbook role lines, consumed by that playbook's delegates |
+| `Model: hardest tasks=<alias>` / `judgment and prose=<alias>` | poteto-mode's difficulty and prose tiers |
 | `Model: how explorer=<alias>` / `how explainer=<alias>` / `why investigators=<alias>` / `why synthesizer=<alias>` / `architect runners=<alias>` / `arena runners=<alias>` / `arena cross-judge pool=<alias>` / `swarm workers=<alias>` | the pstack skill role lines, consumed by that skill |
 
 **Per-harness limit.** The per-call `model` argument overrides an agent file's `model:` frontmatter, so the brief's line wins over any pinned role file — except under `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`, which applies one model to every subagent and defeats the table. A blocked alias runs a family substitute or the inherited model rather than failing; treat any reported substitution as a failed line and disclose it.

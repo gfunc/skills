@@ -31,7 +31,7 @@ Use `/plugins` to inspect available updates. The repository URL follows the late
 
 ## Choose a workflow
 
-Four front doors.
+Three front doors.
 
 - [`/prototype`](skills/prototype/SKILL.md) turns design questions into a spec through throwaway artifacts. Direct invocation is spec-led by default. It researches facts, asks only for missing product decisions, and captures each observed answer in the effort's `spec.md`. Ask for "artifact only, no spec" to keep the previous lightweight behavior. A small prototype creates no map and reuses an existing one. [`/poteto-mode`](skills/poteto-mode/SKILL.md) is a later, explicit human invocation; direct `/prototype` does not invoke it.
 - [`/poteto-mode`](skills/poteto-mode/SKILL.md) takes a goal and a check, selects a playbook, and runs it. This is the original pstack path, restored to upstream content.
@@ -132,7 +132,7 @@ GitHub Releases hold the release notes and provide tag source archives. Workflow
 
 ## Dependencies
 
-- `node`, for `check-plan.mjs` (the plan linter) and `emit-plan`.
+- `node`, for `check-plan.mjs` (the plan linter).
 - Python 3.11 or later, for version and pack checks without additional packages.
 - Docker, for the existing five-harness validation rig.
 - A forge CLI for execution: `gh` (GitHub) or `glab` (GitLab remotes).

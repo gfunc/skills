@@ -40,7 +40,7 @@ No progress-update tool. The closing reply is the human channel; report at phase
 
 ## Plan mode
 
-- No native plan mode is documented. The pack's plan gate is a checked plan (`emit-plan` plus `check-plan`), not a harness mode.
+- No native plan mode is documented. The pack's plan gate is a checked plan (`check-plan`), not a harness mode.
 
 ## Forge
 
@@ -87,9 +87,9 @@ poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the
 
 | Role line | Meaning |
 |---|---|
-| `Model: dev=<model>` | dev, critical-dev, reviewer, fixer, merge worker, research — intended model; recorded and disclosed |
-| `Model: plan-lead=<model>` | plan lead (always the main agent on Pi) — no effect |
-| `Model: review-lead=<model>` | review lead (the main agent in a fresh read) — intended model, recorded and disclosed |
+| `Model: frontend designer=<model>` | the frontend designer agent — intended model; recorded and disclosed |
+| `Model: feature=<model>` / `bug-fix=<model>` / `perf-issue=<model>` / `refactoring=<model>` / `hillclimb=<model>` | poteto-mode's code playbook role lines — intended model; recorded and disclosed |
+| `Model: hardest tasks=<model>` / `judgment and prose=<model>` | poteto-mode's difficulty and prose tiers — intended model; recorded and disclosed |
 | `Model: how explorer=<model>` / `how explainer=<model>` / `why investigators=<model>` / `why synthesizer=<model>` / `architect runners=<model>` / `arena runners=<model>` / `arena cross-judge pool=<model>` / `swarm workers=<model>` | the pstack skill role lines, consumed by that skill |
 
 **Per-harness limit.** With the subagent extension installed, the per-agent `model:` frontmatter (`~/.pi/agent/agents/*.md`, `.pi/agents/*.md`) is the only child model control; an agent file without `model` runs the parent's active `provider/modelId`. To honor a line, write it into that agent file before the run. Otherwise use the skill's stated default or the parent's model, record the model each role actually ran on, and disclose the mismatch with the brief's line in the reply and ledger. Without the extension there is no spawn mechanism at all; the degraded Role mapping applies and every line is recorded as unmet.
