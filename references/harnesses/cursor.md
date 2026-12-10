@@ -71,27 +71,26 @@ None is required by the pack. A missing runtime stops only the step or lane that
 
 ## Role mapping
 
-start-dev resolves roles through this mapping. Resolution order: a named plugin agent, then the profile's general type, then the main-agent fallback, then sequential/degraded with disclosure. Every Cursor row is documented only; `cursor-agent` was not installed for the research.
+poteto-mode resolves its delegates through this mapping. The chat that receives `/poteto-mode` runs the playbook and owns every spawn. Resolution order: a named plugin agent, then the profile's general type, then the main-agent fallback, then sequential/degraded with disclosure. Every Cursor row is documented only; `cursor-agent` was not installed for the research.
 
-- **PR owner (`dev-owner`):** the plugin agent from the `.cursor-plugin/plugin.json` `agents` path, selected as a `Task` type. Nesting reaches one extra level since Cursor 2.5, so `dev-owner` spawns its devs as grandchildren; the grandchildren are leaves.
-- **Dev, critical-dev, reviewer, fixer, merge worker, research:** `Task` subagents with the role prompts; the first-party subagent extension for parallel research work.
-- **Plan lead:** the main agent, or a `Task` subagent with the plan-lead prompt.
-- **Review lead:** a fresh `Task` subagent on a different model family with the review-lead prompt.
+- **Execution delegate (`poteto-agent`):** the plugin agent from the `.cursor-plugin/plugin.json` `agents` path, selected as a `Task` type. It reads poteto-mode's `SKILL.md` and Principles index in full before any work. Nesting reaches one extra level since Cursor 2.5; the grandchildren are leaves.
+- **Frontend designer:** the plugin agent `frontend-designer` from `agents/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
+- **Routed workflow skills:** `how`, `why`, `interrogate`, `reflect`, and `swarm` set their own agent choice. Respect what the skill prescribes; do not override it to `poteto-agent`.
 - **Nested spawn:** one extra level (main -> child -> grandchild-leaf). The documented fallback at the limit is the leaf doing the work or the main agent making more direct `Task` calls; treat that as inference, not a documented contract.
 - **Parallel spawn:** yes.
 - **Continuation:** `/goal` is native. `/loop` is a built-in skill; cloud timer subscriptions exist.
 - **Frontmatter:** `background` no, `is_background` yes, `subagents` no, `tools` no (subagents inherit the parent's tools), `model` yes (`inherit` default).
-- **Fallback:** when a grandchild would need to spawn, the main orchestrator runs the PR-owner role prompt itself and spawns devs directly, disclosed in the ledger.
+- **Fallback:** when a grandchild would need to spawn, the main agent runs the playbook step itself in sequence, disclosed in the ledger.
 
 ### Role model table
 
-start-dev carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. On Cursor the value is a catalog model ID, passed as the `Task` `model` argument; it may carry `[effort=...,context=...]`.
+poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. On Cursor the value is a catalog model ID, passed as the `Task` `model` argument; it may carry `[effort=...,context=...]`.
 
 | Role line | Meaning |
 |---|---|
-| `Model: dev=<id>` | dev, critical-dev, reviewer, fixer, merge worker, research — pass as `model` on each spawn |
-| `Model: plan-lead=<id>` | plan lead when it is a child; the main agent ignores it |
-| `Model: review-lead=<id>` | review lead — a different model family from the parent's |
+| `Model: frontend designer=<id>` | the frontend designer agent — pass as `model` on each spawn |
+| `Model: feature=<id>` / `bug-fix=<id>` / `perf-issue=<id>` / `refactoring=<id>` / `hillclimb=<id>` | poteto-mode's code playbook role lines, consumed by that playbook's delegates |
+| `Model: hardest tasks=<id>` / `judgment and prose=<id>` | poteto-mode's difficulty and prose tiers |
 | `Model: how explorer=<id>` / `how explainer=<id>` / `why investigators=<id>` / `why synthesizer=<id>` / `architect runners=<id>` / `arena runners=<id>` / `arena cross-judge pool=<id>` / `swarm workers=<id>` | the pstack skill role lines, consumed by that skill |
 
 **Per-harness limit.** Precedence between a Task `model` argument and a subagent file's `model:` is undocumented; the docs do not state which wins. So: prefer the brief line by passing `model` on the Task and not relying on a role file, record the model the run actually used (the subagent task card shows it), and disclose any mismatch with the brief's line in the reply and ledger. Plan, team, or region restrictions substitute a compatible model; report the substitution rather than accepting it silently.

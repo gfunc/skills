@@ -40,7 +40,7 @@ No progress-update tool. The closing reply is the human channel; report at phase
 
 ## Plan mode
 
-- No native plan mode is documented. The pack's plan gate is a checked plan (`emit-plan` plus `check-plan`), not a harness mode.
+- No native plan mode is documented. The pack's plan gate is a checked plan (`check-plan`), not a harness mode.
 
 ## Forge
 
@@ -71,27 +71,25 @@ None is required by the pack. A missing runtime stops only the step or lane that
 
 ## Role mapping
 
-start-dev resolves roles through this mapping. Pi has no stock subagents, so this is the degraded mapping and the disclosure is mandatory in the ledger.
+poteto-mode resolves its delegates through this mapping. The chat that receives `/poteto-mode` runs the playbook and owns every spawn. Pi has no stock subagents, so this is the degraded mapping and the disclosure is mandatory in the ledger.
 
-- **PR owner (`dev-owner`):** collapses to the main agent, which runs the PR-owner role prompt directly. Pi's documented delegation path is a child `pi` process in print or JSON mode, which an extension or the bash tool can drive. Agents are not package resources, so the pack ships no installable agent for Pi.
-- **Dev, critical-dev, reviewer, fixer, merge worker, research:** without an extension, the main agent does the work sequentially. With one, its parallel or chained task modes carry the role prompts.
-- **Plan lead:** the main agent.
-- **Review lead:** the main agent in a fresh read, with the reduced independence disclosed; the operator is the independent review.
+- **Execution delegate (`poteto-agent`):** collapses to the main agent, which runs the playbook step directly. Pi's documented delegation path is a child `pi` process in print or JSON mode, which an extension or the bash tool can drive. Agents are not package resources, so the pack ships no installable agent for Pi.
+- **Routed workflow skills:** `how`, `why`, `interrogate`, `reflect`, and `swarm` set their own agent choice. Without an extension, the main agent does the work sequentially.
 - **Nested spawn:** no stock spawn tool. Delegation runs a child `pi` process, which is what the harness's shipped example does: `pi --mode json -p --no-session`, with the prompt on stdin and `--model` when a different model is needed. That child reloads extensions and sets no depth guard, so any extension the stack relies on must enforce its own depth limit and timeout. Without that, this profile's fallback applies. The mechanism is source-verified, not exercised end to end here.
 - **Parallel spawn:** only through an extension that offers it.
 - **Continuation:** none built in; use external cron or a timed shell wait. The installed docs and package contain no goal command.
 - **Frontmatter (example loader):** `background` no, `is_background` no, `subagents` no, `tools` yes, `model` yes.
-- **Fallback:** the main agent executes the plan and review hats itself, sequentially, disclosed in the ledger as reduced independence. This is the default because the pack ships no Pi extension.
+- **Fallback:** the main agent executes the playbook steps itself, sequentially, disclosed in the ledger as reduced independence. This is the default because the pack ships no Pi extension.
 
 ### Role model table
 
-start-dev carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. Pi has no per-spawn model parameter — the example extension's tool schema carries none — so the brief's line cannot be honored directly; it selects which model the run records as intended.
+poteto-mode carries one `Model: <role>=<model>` line per role in each brief; the pstack design skills read it before `~/.agents/pstack-models.md`. Pi has no per-spawn model parameter — the example extension's tool schema carries none — so the brief's line cannot be honored directly; it selects which model the run records as intended.
 
 | Role line | Meaning |
 |---|---|
-| `Model: dev=<model>` | dev, critical-dev, reviewer, fixer, merge worker, research — intended model; recorded and disclosed |
-| `Model: plan-lead=<model>` | plan lead (always the main agent on Pi) — no effect |
-| `Model: review-lead=<model>` | review lead (the main agent in a fresh read) — intended model, recorded and disclosed |
+| `Model: frontend designer=<model>` | the frontend designer agent — intended model; recorded and disclosed |
+| `Model: feature=<model>` / `bug-fix=<model>` / `perf-issue=<model>` / `refactoring=<model>` / `hillclimb=<model>` | poteto-mode's code playbook role lines — intended model; recorded and disclosed |
+| `Model: hardest tasks=<model>` / `judgment and prose=<model>` | poteto-mode's difficulty and prose tiers — intended model; recorded and disclosed |
 | `Model: how explorer=<model>` / `how explainer=<model>` / `why investigators=<model>` / `why synthesizer=<model>` / `architect runners=<model>` / `arena runners=<model>` / `arena cross-judge pool=<model>` / `swarm workers=<model>` | the pstack skill role lines, consumed by that skill |
 
 **Per-harness limit.** With the subagent extension installed, the per-agent `model:` frontmatter (`~/.pi/agent/agents/*.md`, `.pi/agents/*.md`) is the only child model control; an agent file without `model` runs the parent's active `provider/modelId`. To honor a line, write it into that agent file before the run. Otherwise use the skill's stated default or the parent's model, record the model each role actually ran on, and disclose the mismatch with the brief's line in the reply and ledger. Without the extension there is no spawn mechanism at all; the degraded Role mapping applies and every line is recorded as unmet.

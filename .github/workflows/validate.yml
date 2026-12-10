@@ -63,12 +63,6 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/validate-pack --root .scratch/release-pipeline/source 2>&1 | tee .scratch/release-pipeline/logs/pack.log
-      - name: Run start-dev structural smoke from source HEAD
-        id: smoke
-        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
-        run: |
-          set -o pipefail
-          python3 .scratch/release-pipeline/source/skills/start-dev/tests/smoke 2>&1 | tee .scratch/release-pipeline/logs/start-dev-smoke.log
       - name: Run all five keyless Docker hosts from source HEAD
         id: rig
         if: ${{ !cancelled() && steps.source.outcome == 'success' }}

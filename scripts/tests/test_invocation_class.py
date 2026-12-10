@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / "skills"
 FLAG = re.compile(r"^disable-model-invocation:[ \t]*true[ \t]*$", re.M)
-FRONT_DOORS = ("poteto-mode", "start-dev", "wayfinder", "to-spec")
+FRONT_DOORS = ("poteto-mode", "wayfinder", "to-spec")
 CROSS_ROUTED = ("grill-with-docs", "statechart", "ketchup", "maintain-verification-skill", "create-verification-skill", "create-formal-verification-skill", "prototype")
 
 
