@@ -10,17 +10,17 @@ The boundary that makes this testable: choosing a tab bar is a pattern choice. D
 
 ## The five questions, in order
 
-1. **What are the objects?** (Not screens, *things*. Documents, orders, patients, tracks.)
+1. **What are the objects?** (Not screens — *things*. Documents, orders, patients, tracks.)
 2. **What are their attributes and relationships?**
-3. **How will people look for them?** (Known-item search vs. exploratory browse vs. re-finding something they saw before. These are different behaviours needing different affordances.)
+3. **How will people look for them?** (Known-item search vs. exploratory browse vs. re-finding something they saw before — these are different behaviours needing different affordances.)
 4. **What vocabulary do *they* use?** (Not your database's.)
 5. **What's the primary organizing scheme?**
 
 ### Organizing schemes
 
-- **Exact** schemes (alphabetical, chronological, geographic) are unambiguous, good for known-item lookup, and useless for exploration.
-- **Ambiguous** schemes (by topic, task, audience, metaphor) support exploration and require the user to guess your model. Most product IA is ambiguous.
-- **Hybrid** schemes fail when they mix at the same level ("Products, Support, For Teams, Pricing, 2024 Archive"). Mixing across levels is fine; mixing within one is confusing.
+- *Exact* schemes (alphabetical, chronological, geographic) — unambiguous, good for known-item lookup, useless for exploration.
+- *Ambiguous* schemes (by topic, task, audience, metaphor) — support exploration, require the user to guess your model. Most product IA is ambiguous, which is why card sorting exists.
+- *Hybrid* schemes fail when they mix at the same level ("Products, Support, For Teams, Pricing, 2024 Archive"). Mixing across levels is fine; mixing within one is confusing.
 
 ## Wayfinding: the three questions
 
