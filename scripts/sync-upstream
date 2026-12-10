@@ -58,9 +58,19 @@ while IFS= read -r line; do
     continue
   fi
 
+  # The local side answers "does our copy differ from the upstream side we are
+  # comparing against". When upstream moved, that is $UPSTREAM_REF, so a path we
+  # already synced reads clean. When upstream did not move it is BASE, which is
+  # how an intended local hunk is detected. Comparing against BASE in both cases
+  # made every synced path report a three-way merge.
+  local_ref="$BASE"
+  if [ "$upstream" = changed ]; then
+    local_ref="$UPSTREAM_REF"
+  fi
+
   rm -rf "$tmp/x"
   mkdir -p "$tmp/x"
-  git -C "$MIRROR" archive "$BASE" "$path" | tar -x -C "$tmp/x"
+  git -C "$MIRROR" archive "$local_ref" "$path" | tar -x -C "$tmp/x"
   if diff -r -q "$tmp/x/$path" "$ROOT/$path" >/dev/null 2>&1; then
     local=clean
   else
@@ -72,7 +82,7 @@ while IFS= read -r line; do
     action='3-WAY MERGE'
     needs_merge=1
   elif [ "$upstream" = changed ]; then
-    action='fast-forward copy from upstream'
+    action='already synced to upstream'
   elif [ "$local" = mod ]; then
     action='local modification (intended)'
   fi
