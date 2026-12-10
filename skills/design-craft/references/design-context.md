@@ -2,7 +2,7 @@
 
 This reference owns supplied product constraints and their provenance. [`design-principles.md`](design-principles.md) owns general craft guidance, and [`design-laws.md`](design-laws.md) owns law anchors. The references share no content. Actual design-context and brand files live in the target project or owning effort.
 
-Resolve design context when an existing product, brand package, or measured reference supplies constraints. With no supplied context, use the existing [token plan](../DESIGN-DOC.md#2-write-the-token-plan) for a new direction.
+Resolve design context when an existing product, brand package, or measured reference supplies constraints. With no supplied context, use the existing [token plan](../../prototype/DESIGN-DOC.md#2-write-the-token-plan) for a new direction.
 
 ## Resolution and scope
 
@@ -43,6 +43,6 @@ Copy, terminology, units, currency, and structural choices the operator has lock
 
 ## Optional `tokens.css`
 
-Pass `--design-context-tokens <path>` to [`audit-variant.mjs`](../scripts/audit-variant.mjs) only when the project owns a compatible subset of binding values. Use one flat `:root` block with unique, semicolon-terminated custom properties. The format accepts comments, literal numbers, dimensions, colors, keywords, and quoted strings, including comma-separated font lists. It does not accept aliases such as `var()`, nested rules, other selectors, or at-rules. For example, the [Linear stylesheet](https://github.com/nexu-io/open-design/blob/f2ecaa3f88e1eba001379ea845e7b7754310ea6d/design-systems/linear-app/tokens.css#L30-L34) uses an alias and is not valid audit input as-is.
+Pass `--design-context-tokens <path>` to [`audit-variant.mjs`](../../prototype/scripts/audit-variant.mjs) only when the project owns a compatible subset of binding values. Use one flat `:root` block with unique, semicolon-terminated custom properties. The format accepts comments, literal numbers, dimensions, colors, keywords, and quoted strings, including comma-separated font lists. It does not accept aliases such as `var()`, nested rules, other selectors, or at-rules. For example, the [Linear stylesheet](https://github.com/nexu-io/open-design/blob/f2ecaa3f88e1eba001379ea845e7b7754310ea6d/design-systems/linear-app/tokens.css#L30-L34) uses an alias and is not valid audit input as-is.
 
 Keep theme-specific, responsive, and inferred values in the prose context until you have binding literal values for this audit. If there is no compatible source, omit the flag. The audit records a skip, not a compliance pass.

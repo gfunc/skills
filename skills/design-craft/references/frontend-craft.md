@@ -22,7 +22,7 @@ Match the opening to the page's job. A dashboard, a document, or a news page ope
 
 ## Imagery
 
-Give each image an aspect ratio that matches the container holding it. Use one image per item rather than one image reused across items. Never guess an external image URL. A URL you did not verify is a broken image in the operator's browser, and [REDLINE](../REDLINE.md) records it as a finding.
+Give each image an aspect ratio that matches the container holding it. Use one image per item rather than one image reused across items. Never guess an external image URL. A URL you did not verify is a broken image in the operator's browser, and [REDLINE](../../prototype/REDLINE.md) records it as a finding.
 
 ## Accessibility evidence
 
