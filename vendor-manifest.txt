@@ -8,16 +8,18 @@
 # operator-confirmed retained-contract hunks listed below. Directories with
 # those hunks report as "local modification (intended)". No other workflow
 # modification remains in any vendored path.
-#   skills/architect/  skills/arena/  skills/automate-me/  skills/create-verification-skill/
-#   skills/figure-it-out/  skills/how/  skills/interrogate/  skills/maintain-verification-skill/
-#   skills/no-comments/  skills/poteto-help/  skills/poteto-mode/  skills/recall/  skills/reflect/  skills/setup-pstack/
-#   skills/show-me-your-work/  skills/statechart/  skills/swarm/  skills/why/  agents/  docs/  .cursor-plugin/
+#   skills/architect/  skills/arena/  skills/automate-me/  skills/benchmark-checklist/
+#   skills/create-verification-skill/  skills/figure-it-out/  skills/how/  skills/interrogate/
+#   skills/maintain-verification-skill/  skills/no-comments/  skills/poteto-help/  skills/poteto-mode/
+#   skills/principle-fix-root-causes/  skills/principle-prove-it-works/  skills/recall/  skills/reflect/
+#   skills/setup-pstack/  skills/show-me-your-work/  skills/statechart/  skills/swarm/
+#   skills/technical-writing/  skills/typescript-best-practices/  skills/unslop/
+#   agents/  docs/  .cursor-plugin/
 # Intended local modifications beyond the harness-adapter hunks, one reason per path:
-#   skills/architect/ — honors a brief `Model: architect runners=` line before the pstack models file
 #   skills/arena/: honors brief `Model: arena runners=` and `arena cross-judge pool=` lines before the pstack models file; provider-failed seats follow the profile retry/substitution rule, sub-two-viable comparisons are degraded and stop before the selected build, and the synthesis record gates Phase E and downstream builds; inherited parent-model entries never judge
-#   skills/how/ — honors brief `Model: how explorer=` and `how explainer=` lines before the pstack models file
+#   skills/how/ — honors a brief `Model: how explorer=` line before the pstack models file; upstream keeps one explorer spawn
 #   skills/swarm/ — honors a brief `Model: swarm workers=` line before the pstack models file
-#   skills/why/ — honors brief `Model: why investigators=` and `why synthesizer=` lines before the pstack models file
+#   skills/poteto-mode/ — 2026-12-10 upstream restructure: upstream's compact playbooks, the worker.md kickoff rule, the `inherit-parent`/`auto` model-line behavior, and the removal of the Orchestrate playbook, scripts/check-plan, and scripts/orch; the poteto-kimi-ready, checklist-discipline, principle hit-rate, and operator-confirmed hunks re-applied on top
 #   skills/poteto-mode/: the prototype playbook references the scenario branches (operator-confirmed); it requires the six-step verbatim checklist, distinguishes new prototypes, revisions, and broken artifacts, routes open UX through Arena, verifies single-file HTML through file://, and captures into the owning spec or real code; SKILL.md Playbooks routing keeps prototype revisions and spec-plus-prototype evolution on Prototype, out of Feature
 #   skills/poteto-mode/playbooks/prototype.md — 0.8.3 reviewed change set (operator-confirmed): step 1 actor/task/claim/fidelity scoping, step 2 incumbent-audit pointer before optional references and a named UI/UX sketch/direction confirmation gate, task-specific UX Arena framing with pre-judge comparable evidence, and evidence-class capture and reply
 #   skills/poteto-mode/playbooks/prototype.md — 0.9.0 reviewed change set (operator-confirmed): reconcile the six checklist rows before capture, distinguish candidate artifacts from the selected build, and reuse a valid direction for scoped revisions; when the question depends on the real app shell, use its route and components in a throwaway branch or isolated worktree with read-only or synthetic data
@@ -27,41 +29,37 @@
 #   skills/poteto-mode/SKILL.md: checklist discipline: routed-skill lines, literal triggers with skip evidence, closing self-check (operator-confirmed)
 #   skills/setup-pstack/SKILL.md: the default cross-judge pool includes a third family and setup selects a judge from a family that authored none of the viable candidates; inherited parent-model entries never judge
 #   skills/interrogate/SKILL.md — uses the profile reviewer role for executable repros and scopes Arena's candidate-selection gate out of adversarial review
-#   skills/reflect/SKILL.md — routes approved edits to the active profile's project or user skill folder instead of a plugin cache or managed install
+#   skills/reflect/SKILL.md — routes approved edits to the active profile's project or user skill folder instead of Cursor's `.cursor/skills/` destinations
 #   skills/statechart/scripts/test/cli.test.ts — accepts Node 26's module-location prefix for thrown null while rejecting application stack traces
 #   skills/statechart/scripts/run.ts — stages the model directory through an ASCII symlink so supported Java runtimes can read non-ASCII paths without a locale install
 #   skills/statechart/scripts/backends/cfg.ts, frontends/spec.ts, and run.ts — separates SANY module names from root-exported operators and suffixes only actual collisions
 #   skills/statechart/scripts/test/corpus.test.ts and cli.test.ts — covers inherited and bounded collisions, C-only locales, comments, formal parameters, instance-scoped declarations, and module names
+#   skills/poteto-mode/scripts/worktree-audit.sh — takes a repeatable `--transcripts <dir>` instead of the Cursor transcript root (harness-adapter hunk)
 #   skills/poteto-help/SKILL.md — retains current Autopilot trigger wording and carries gfunc installation guidance
 #   skills/poteto-mode/playbooks/bug-fix.md — poteto-kimi-ready: profile-named continuation on the fix gate
-#   skills/poteto-mode/playbooks/multi-phase-plan.md — poteto-kimi-ready: spawn-bound lanes, profile-named tick, glab PR create, and the current verdict checklist; the lane-timeout wrapper clause was removed 2026-12-10 with start-dev
 #   skills/poteto-mode/playbooks/babysit.md — poteto-kimi-ready: forge-CLI watchers, glab MR branch, api reply path, and root-owned Autopilot-stack topology
 #   skills/poteto-mode/playbooks/shipping.md — poteto-kimi-ready: forge-CLI merge watching, glab merge/readback branches
-#   skills/poteto-mode/playbooks/orchestrate.md — poteto-kimi-ready: background-worker continuation, profile-named tick, --forge glab, and the retained store, frontier, ledger, and scripts/orch protocol (operator-confirmed); the two lane-timeout wrapper clauses were removed 2026-12-10 with start-dev
-#   skills/poteto-mode/playbooks/autopilot-full.md — poteto-kimi-ready: owner Timeout/recovery, main-agent tick, glab forge, and the current blocking policy (operator-confirmed); the lane-timeout wrapper clause was removed 2026-12-10 with start-dev
-#   skills/poteto-mode/playbooks/autopilot-stack.md — poteto-kimi-ready: owner Timeout/wakeups, glab retarget branch, and the four-step STACK-READY protocol (operator-confirmed); the lane-timeout wrapper clause was removed 2026-12-10 with start-dev
+#   skills/poteto-mode/playbooks/autopilot-full.md — poteto-kimi-ready: profile-named tick, glab forge, and the current blocking policy (operator-confirmed); upstream supplies the owner recovery, stuck-after, and rebase rules
+#   skills/poteto-mode/playbooks/autopilot-stack.md — poteto-kimi-ready: glab retarget branch and the four-step STACK-READY protocol (operator-confirmed)
 #   skills/poteto-mode/playbooks/autonomous-run.md — retains the current mid-run discovery scope (operator-confirmed)
 #   skills/poteto-mode/playbooks/opening-a-pr.md — poteto-kimi-ready: GitLab create/retarget/ready/view branches, the interrogate step, and STACK-READY reporting
-#   skills/poteto-mode/scripts/package.json — retains the orch test entry for the retained CLI protocol
-#   skills/poteto-mode/scripts/check-plan.mjs — poteto-kimi-ready: spawn-bound + lane Timeout checks, continuation markers
-#   skills/poteto-mode/scripts/check-plan.test.ts — poteto-kimi-ready: tests for the new checker behavior
-#   skills/poteto-mode/scripts/orch/orch.ts — poteto-kimi-ready: glab forge descriptor and parsing
-#   skills/poteto-mode/scripts/orch/store.ts — poteto-kimi-ready: glab MR list invocation mapping
-#   skills/poteto-mode/scripts/orch/orch.test.ts — poteto-kimi-ready: three-forge test suite
 #   skills/poteto-mode/references/glab-forge.md — poteto-kimi-ready: GitLab forge verb reference
 #   agents/poteto-agent.md — resolves the plugin root from its own definition when a brief omits the skill and profile paths, and reports the omission (harness-adapter hunk)
-#   docs/ — retains current Autopilot and Orchestrate guide text while following the merged Sharpen, Interrogate, Arena, statechart, and ketchup-video contracts
+#   docs/ — retains current Autopilot guide text and the harness wake wording while following the merged Sharpen, Interrogate, Arena, statechart, and ketchup-video contracts; the Orchestrate section follows upstream's removal
 #   .cursor-plugin/plugin.json — keeps the gfunc pack version synchronized with the other release manifests instead of upstream's version
 #   skills/poteto-mode/SKILL.md — principle hit-rate (operator-confirmed 2026-11-17 reflect): literal leaf-path example and one-call Glob recovery in the Principles intro, read-accounting citation checkpoint in Non-negotiables, per-principle todolist lines with skip evidence, closing reply names the matched playbook and the routed skills that fired
 #   skills/arena/SKILL.md — spawn-bound timeout dropout recovery (operator-confirmed 2026-11-17 reflect, ai-platform#85): a fresh seat adopts the dead seat's output location and distrusts its completion claims, a second bound-death reframes artifact scope or seat family, and the bound is pre-sized for large single-file artifacts; the failed-seat record is named by the profile
-#   Principle-reference normalization (operator-confirmed 2026-11-17 reflect, ai-platform#88): bare-title principle mentions carry the full principle-<title> name in skills/architect/ (SKILL.md, references/runner-prompt.md), skills/arena/SKILL.md, skills/figure-it-out/SKILL.md, skills/poteto-mode/playbooks/ (authoring-a-skill, autonomous-run, bug-fix, feature, hillclimb, multi-phase-plan, perf-issue, prototype, refactoring, runtime-forensics, visual-parity), skills/principle-sequence-verifiable-units/SKILL.md, skills/principle-type-system-discipline/SKILL.md, skills/reflect/SKILL.md, skills/show-me-your-work/SKILL.md, skills/typescript-best-practices/ (SKILL.md, references/patterns.md)
-#   Harness-neutral skill bodies (operator-confirmed 2026-11-17 reflect, ai-platform#90): concrete tool names, per-harness enumerations, and host-skill inventories move to the harness profiles while skill bodies keep profile-mediated roles, in skills/poteto-mode/SKILL.md, skills/poteto-mode/playbooks/ (autonomous-run, pause-safely, orchestrate, babysit, multi-phase-plan, autopilot-full, shipping, bug-fix, visual-parity, opening-a-pr, authoring-a-skill), skills/setup-pstack/SKILL.md, skills/automate-me/SKILL.md, skills/reflect/ (SKILL.md, references/judgment-reviewer.md, references/tooling-reviewer.md, references/divergent-reviewer.md), skills/poteto-help/references/prompting.md (profile-named continuation wording)
+#   Principle-reference normalization (operator-confirmed 2026-11-17 reflect, ai-platform#88): bare-title principle mentions carry the full principle-<title> name in skills/arena/SKILL.md, skills/figure-it-out/SKILL.md, skills/poteto-mode/playbooks/ (authoring-a-skill, autonomous-run, bug-fix, feature, hillclimb, multi-phase-plan, perf-issue, prototype, refactoring, runtime-forensics, visual-parity), skills/principle-sequence-verifiable-units/SKILL.md, skills/principle-type-system-discipline/SKILL.md, skills/show-me-your-work/SKILL.md, skills/typescript-best-practices/ (SKILL.md, references/patterns.md)
+#   Harness-neutral skill bodies (operator-confirmed 2026-11-17 reflect, ai-platform#90): concrete tool names, per-harness enumerations, and host-skill inventories move to the harness profiles while skill bodies keep profile-mediated roles, in skills/poteto-mode/SKILL.md, skills/poteto-mode/playbooks/ (autonomous-run, pause-safely, babysit, multi-phase-plan, autopilot-full, shipping, bug-fix, visual-parity, opening-a-pr, authoring-a-skill, eval, session-pickup, worktree-cleanup), skills/setup-pstack/SKILL.md, skills/automate-me/SKILL.md, skills/reflect/SKILL.md, skills/poteto-help/references/prompting.md (profile-named continuation wording)
+#   Unslop compression (operator-confirmed 2026-12-10): skills/unslop/ takes upstream's compressed one-line rule
+#   body at origin/main while keeping the local frontmatter that drops disable-model-invocation, so the rule
+#   set and its stable ids are upstream's and the skill stays model-invocable for poteto-mode's routing
 #   Invocation class (operator-confirmed 2026-12-02): skills/architect/, skills/arena/, skills/benchmark-checklist/, skills/figure-it-out/, skills/how/, skills/interrogate/, skills/no-comments/, skills/reflect/, skills/show-me-your-work/, skills/swarm/, skills/technical-writing/, skills/unslop/, skills/why/ drop disable-model-invocation because poteto-mode routes to them as steps, per skills/writing-for-agents/SKILL-MECHANICS.md; the unslop and no-comments descriptions carry their trigger branches
-#   Invocation class, cross-routers (operator-confirmed 2026-12-02): skills/statechart/, skills/ketchup/, skills/maintain-verification-skill/, skills/create-verification-skill/, skills/create-formal-verification-skill/ drop disable-model-invocation for the same rule, routed by create-formal-verification-skill, ketchup-video, setup-workspace, setup-pstack, and verify-poteto-mode; their descriptions already carry trigger branches
+#   Invocation class, cross-routers (operator-confirmed 2026-12-02): skills/statechart/, skills/ketchup/, skills/maintain-verification-skill/, skills/create-verification-skill/, skills/create-formal-verification-skill/ drop disable-model-invocation for the same rule, routed by create-formal-verification-skill, ketchup-video, setup-pstack, and setup-workspace; their descriptions already carry trigger branches, and statechart's keeps the `show a bug as a path through states` clause on top of upstream's Lean wording
 #   Prototype fidelity and review delivery (operator-confirmed 2026-12-03): skills/poteto-mode/playbooks/prototype.md step 1 puts a UI/UX choice to the operator with the cheap sketch that shows it, step 2 settles an open direction on thumbnails or cards before any runnable build, and the closing paragraph names the receiving chat as the checklist owner whose delegate brief carries one step and the un-narrowed completion gate; skills/poteto-mode/SKILL.md forbids an option whose selection performs no action; skills/arena/SKILL.md extends judge independence to every later judging round
 #   Design-system grounding and craft floor (operator-confirmed 2026-12-06): skills/poteto-mode/playbooks/prototype.md step 2 routes incumbent grounding through skills/prototype/references/design-system-extraction.md, step 3 clears the craft floor before presenting an artifact, and step 5 records accessibility-tree, keyboard, and measured-target evidence for an artifact carrying accessibility claims; skills/prototype/ (gfunc-owned, not vendored) adds references/design-system-extraction.md, references/frontend-craft.md, the design-context DESIGN.md-spec pointer, the DESIGN-DOC token-plan and pre-code-check pointers, the VARIANTS craft-floor gate, and SKILL.md rule 6, with Apache-2.0 credits to google-labs-code/stitch-skills, google-gemini/demolab, ChromeDevTools/chrome-devtools-mcp, and google-labs-code/design.md
 #   Design-craft extraction (operator-confirmed 2026-12-10): skills/poteto-mode/playbooks/prototype.md steps 2, 3, and 5 repoint their three reference links from ../../prototype/references/ to ../../design-craft/references/, because the design references now live in skills/design-craft/ (gfunc-owned, not vendored); no playbook wording changes
-BASE 3dbd22ff12742fb28c9700b9760baa29ed41dc13
+BASE d618077ddf2fa8e8f35e0616b18c8692677a4efb
 skills/architect/
 skills/arena/
 skills/automate-me/
@@ -81,6 +79,7 @@ skills/maintain-formal-verification-skill/
 skills/maintain-verification-skill/
 skills/make-bot-ui/
 skills/no-comments/
+skills/no-prose/
 skills/poteto-help/
 skills/poteto-mode/
 skills/principle-attack-the-premise/
@@ -108,6 +107,7 @@ skills/principle-subtract-before-you-add/
 skills/principle-test-behavior-not-implementation/
 skills/principle-type-system-discipline/
 skills/recall/
+skills/reframe/
 skills/reflect/
 skills/setup-pstack/
 skills/sharpen/

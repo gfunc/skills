@@ -19,7 +19,7 @@ from release_lib import MANIFEST_PATHS, ReleaseError, Version, agreed_version, m
 
 
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-GATES = ("tests", "version", "pack", "smoke", "rig")
+GATES = ("tests", "version", "pack", "rig")
 DISCLOSURE = re.compile(r"(?:MANUAL |SKIPPED |MATRIX \S+ \S+ MANUAL(?: |$))")
 
 

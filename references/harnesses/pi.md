@@ -40,7 +40,7 @@ No progress-update tool. The closing reply is the human channel; report at phase
 
 ## Plan mode
 
-- No native plan mode is documented. The pack's plan gate is a checked plan (`check-plan`), not a harness mode.
+- No native plan mode is documented. The pack has no plan checker; a plan is the Multi-phase plan playbook's checklist, reviewed by the operator.
 
 ## Forge
 
@@ -56,7 +56,7 @@ No progress-update tool. The closing reply is the human channel; report at phase
 
 ## Optional Runtimes
 
-- **Optional runtimes:** bun (the `poteto-mode` skill's bundled `scripts/orch` bookkeeping; `scripts/watch-pr` is intentionally unused), Playwright (`skills/playwright-cli`), tmux or a PTY for driving CLIs, and any MCP server a workflow names.
+- **Optional runtimes:** bun (the bundled `scripts/watch-pr`, which no playbook invokes), Playwright (`skills/playwright-cli`), tmux or a PTY for driving CLIs, and any MCP server a workflow names.
 
 None is required by the pack. A missing runtime stops only the step or lane that needs it, with the reason disclosed; harness-neutral work continues. The installer warns when a known optional runtime is absent.
 

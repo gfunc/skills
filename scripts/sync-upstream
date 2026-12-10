@@ -5,7 +5,7 @@
 #
 # Reads vendor-manifest.txt: the BASE line (upstream SHA the vendor came from) and
 # one repo-relative path per line. For each path reports:
-#   upstream: upstream history BASE..HEAD touched the path
+#   upstream: upstream history BASE..$UPSTREAM_REF touched the path
 #   local:    the vendored copy differs from upstream@BASE
 # Paths showing both need a human three-way merge. This is a report, not a gate.
 
@@ -16,6 +16,15 @@ MIRROR="${1:-$HOME/projects/cursor-plugins/pstack}"
 MANIFEST="$ROOT/vendor-manifest.txt"
 
 BASE="$(grep -m1 '^BASE ' "$MANIFEST" | awk '{print $2}')"
+# Compare against the mirror's fetched upstream tip, never its local HEAD. The
+# official checkout sits at BASE, so a HEAD comparison reports a false clean
+# across every path. Override with SYNC_UPSTREAM_REF for a mirror that names its
+# upstream branch differently.
+UPSTREAM_REF="${SYNC_UPSTREAM_REF:-origin/main}"
+if ! git -C "$MIRROR" rev-parse --verify --quiet "$UPSTREAM_REF^{commit}" >/dev/null 2>&1; then
+  echo "upstream at $MIRROR has no $UPSTREAM_REF — fetch it first" >&2
+  exit 1
+fi
 if [ -z "$BASE" ]; then
   echo "no BASE line in $MANIFEST" >&2
   exit 2
@@ -37,7 +46,7 @@ while IFS= read -r line; do
   case "$line" in ''|'#'*|'BASE '*) continue ;; esac
   path="${line%/}"
 
-  if git -C "$MIRROR" diff --quiet "$BASE" HEAD -- "$path" 2>/dev/null; then
+  if git -C "$MIRROR" diff --quiet "$BASE" "$UPSTREAM_REF" -- "$path" 2>/dev/null; then
     upstream=clean
   else
     upstream=changed
@@ -49,9 +58,19 @@ while IFS= read -r line; do
     continue
   fi
 
+  # The local side answers "does our copy differ from the upstream side we are
+  # comparing against". When upstream moved, that is $UPSTREAM_REF, so a path we
+  # already synced reads clean. When upstream did not move it is BASE, which is
+  # how an intended local hunk is detected. Comparing against BASE in both cases
+  # made every synced path report a three-way merge.
+  local_ref="$BASE"
+  if [ "$upstream" = changed ]; then
+    local_ref="$UPSTREAM_REF"
+  fi
+
   rm -rf "$tmp/x"
   mkdir -p "$tmp/x"
-  git -C "$MIRROR" archive "$BASE" "$path" | tar -x -C "$tmp/x"
+  git -C "$MIRROR" archive "$local_ref" "$path" | tar -x -C "$tmp/x"
   if diff -r -q "$tmp/x/$path" "$ROOT/$path" >/dev/null 2>&1; then
     local=clean
   else
@@ -63,7 +82,7 @@ while IFS= read -r line; do
     action='3-WAY MERGE'
     needs_merge=1
   elif [ "$upstream" = changed ]; then
-    action='fast-forward copy from upstream'
+    action='already synced to upstream'
   elif [ "$local" = mod ]; then
     action='local modification (intended)'
   fi
@@ -74,5 +93,5 @@ echo
 if [ "$needs_merge" -eq 0 ]; then
   echo "No path needs a three-way merge."
 else
-  echo "Resolve the 3-WAY MERGE rows: upstream@$BASE is the base, ours is the vendored path, theirs is upstream@HEAD."
+  echo "Resolve the 3-WAY MERGE rows: upstream@$BASE is the base, ours is the vendored path, theirs is upstream@$UPSTREAM_REF."
 fi

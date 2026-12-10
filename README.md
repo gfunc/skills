@@ -43,7 +43,7 @@ The planning chain starts with `/wayfinder` discussion, then `/to-spec` synthesi
 
 ### Migrating from 0.2.x
 
-0.3.0 moved the modified `/poteto-mode` behavior, the execution-role orchestration, the plan emitter, and the checked plan format to `/start-dev`. 0.10.0 removed `/start-dev` and its `dev-owner` agent: execution now runs through `/poteto-mode`'s playbooks, and `poteto-agent` is the delegate they spawn. The plan emitter and start-dev's own plan checker went with it; pure pstack's `check-plan.mjs` remains.
+0.3.0 moved the modified `/poteto-mode` behavior, the execution-role orchestration, the plan emitter, and the checked plan format to `/start-dev`. 0.10.0 removed `/start-dev` and its `dev-owner` agent: execution now runs through `/poteto-mode`'s playbooks, and `poteto-agent` is the delegate they spawn. The plan emitter and start-dev's own plan checker went with it, and 0.10.1 follows upstream's removal of the pstack checker.
 
 Contributors should read [`AGENTS.md`](AGENTS.md) for repository-specific writing, upstream, scratch, verification, and release guidance.
 
@@ -93,7 +93,24 @@ Use `/setup-pstack` directly for model preferences only. It neither installs the
 
 ## Syncing upstream
 
-`~/projects/cursor-plugins/pstack` is a sparse checkout of the official `cursor/plugins` repository. After fetching upstream, run `scripts/sync-upstream` here. It reports per vendored path whether upstream changed, whether we modified it, and which rows need a human three-way merge. Local modifications are intentional and stay visible per path through the manifest and git history.
+The pack has two upstream projects.
+
+| Upstream | Checkout | Pin | Version |
+|---|---|---|---|
+| pstack, sparse from `cursor/plugins` | `~/projects/cursor-plugins` | `d618077` | 0.15.51 |
+| Matt Pocock skills | `~/projects/mattpocock/skills` | `49dd158` | 1.3.1 + 46 commits |
+
+`vendor-manifest.txt` inventories the pstack paths only, and its `BASE` line pins the upstream commit they were synced from. Fetch upstream before comparing.
+
+1. Run `scripts/sync-upstream`. It reports, per vendored path, whether upstream moved since `BASE`, whether our copy differs from the upstream it compares against, and which rows need a three-way merge.
+2. For each `3-WAY MERGE` row, take upstream's file first, then re-apply the hunk `vendor-manifest.txt` declares for that path. Delete a file upstream deleted, and delete an adaptation whose upstream text is gone, then remove its manifest line.
+3. Record every difference from upstream in `vendor-manifest.txt` in the same change. A path that differs with no declared reason is a defect.
+4. Advance `BASE` to the upstream commit you synced. At the new `BASE` a retained hunk reads `local modification (intended)` instead of a three-way merge, so the report separates finished work from outstanding work.
+5. Verify with `scripts/validate-pack`, the test suites the release gate runs, and `scripts/sync-upstream` printing `No path needs a three-way merge.` The manifest is the record of intent.
+
+Matt Pocock ports are frozen instead of synced. [`references/frozen-skills.tsv`](references/frozen-skills.tsv) pins their source revision and lists the files that must not change. `scripts/frozen_skills.py` fails when one does. Refreshing a port is a deliberate edit to that table and its files, not a sync run.
+
+`skills/writing-for-agents/SKILL.md` also carries its own source revision, from an earlier port than the pack pin.
 
 ## Releases
 
@@ -132,7 +149,7 @@ GitHub Releases hold the release notes and provide tag source archives. Workflow
 
 ## Dependencies
 
-- `node`, for `check-plan.mjs` (the plan linter).
+- `node`, for the prototype test suite and the `statechart` scripts.
 - Python 3.11 or later, for version and pack checks without additional packages.
 - Docker, for the existing five-harness validation rig.
 - A forge CLI for execution: `gh` (GitHub) or `glab` (GitLab remotes).
