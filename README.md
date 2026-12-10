@@ -93,7 +93,24 @@ Use `/setup-pstack` directly for model preferences only. It neither installs the
 
 ## Syncing upstream
 
-`~/projects/cursor-plugins/pstack` is a sparse checkout of the official `cursor/plugins` repository. After fetching upstream, run `scripts/sync-upstream` here. It reports per vendored path whether upstream changed, whether we modified it, and which rows need a human three-way merge. Local modifications are intentional and stay visible per path through the manifest and git history.
+The pack has two upstream projects.
+
+| Upstream | Checkout | Pin | Version |
+|---|---|---|---|
+| pstack, sparse from `cursor/plugins` | `~/projects/cursor-plugins` | `d618077` | 0.15.51 |
+| Matt Pocock skills | `~/projects/mattpocock/skills` | `49dd158` | 1.3.1 + 46 commits |
+
+`vendor-manifest.txt` inventories the pstack paths only, and its `BASE` line pins the upstream commit they were synced from. Fetch upstream before comparing.
+
+1. Run `scripts/sync-upstream`. It reports, per vendored path, whether upstream moved since `BASE`, whether our copy differs from the upstream it compares against, and which rows need a three-way merge.
+2. For each `3-WAY MERGE` row, take upstream's file first, then re-apply the hunk `vendor-manifest.txt` declares for that path. Delete a file upstream deleted, and delete an adaptation whose upstream text is gone, then remove its manifest line.
+3. Record every difference from upstream in `vendor-manifest.txt` in the same change. A path that differs with no declared reason is a defect.
+4. Advance `BASE` to the upstream commit you synced. At the new `BASE` a retained hunk reads `local modification (intended)` instead of a three-way merge, so the report separates finished work from outstanding work.
+5. Verify with `scripts/validate-pack`, the test suites the release gate runs, and `scripts/sync-upstream` printing `No path needs a three-way merge.` The manifest is the record of intent.
+
+Matt Pocock ports are frozen instead of synced. [`references/frozen-skills.tsv`](references/frozen-skills.tsv) pins their source revision and lists the files that must not change. `scripts/frozen_skills.py` fails when one does. Refreshing a port is a deliberate edit to that table and its files, not a sync run.
+
+`skills/writing-for-agents/SKILL.md` also carries its own source revision, from an earlier port than the pack pin.
 
 ## Releases
 
