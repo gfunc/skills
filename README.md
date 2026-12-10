@@ -43,7 +43,7 @@ The planning chain starts with `/wayfinder` discussion, then `/to-spec` synthesi
 
 ### Migrating from 0.2.x
 
-0.3.0 moved the modified `/poteto-mode` behavior, the execution-role orchestration, the plan emitter, and the checked plan format to `/start-dev`. 0.10.0 removed `/start-dev` and its `dev-owner` agent: execution now runs through `/poteto-mode`'s playbooks, and `poteto-agent` is the delegate they spawn. The plan emitter and start-dev's own plan checker went with it; pure pstack's `check-plan.mjs` remains.
+0.3.0 moved the modified `/poteto-mode` behavior, the execution-role orchestration, the plan emitter, and the checked plan format to `/start-dev`. 0.10.0 removed `/start-dev` and its `dev-owner` agent: execution now runs through `/poteto-mode`'s playbooks, and `poteto-agent` is the delegate they spawn. The plan emitter and start-dev's own plan checker went with it, and 0.10.1 follows upstream's removal of the pstack checker.
 
 Contributors should read [`AGENTS.md`](AGENTS.md) for repository-specific writing, upstream, scratch, verification, and release guidance.
 
@@ -149,7 +149,7 @@ GitHub Releases hold the release notes and provide tag source archives. Workflow
 
 ## Dependencies
 
-- `node`, for `check-plan.mjs` (the plan linter).
+- `node`, for the prototype test suite and the `statechart` scripts.
 - Python 3.11 or later, for version and pack checks without additional packages.
 - Docker, for the existing five-harness validation rig.
 - A forge CLI for execution: `gh` (GitHub) or `glab` (GitLab remotes).
