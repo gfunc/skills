@@ -139,6 +139,8 @@ harness_context() {
     ok context "plugin-child: manual gate; no-key custom-agent probe has no parent-supplied line, as the agent contract expects"
   fi
 
+  kimi_nested_reviewer_probe "$managed"
+
   clone_positive context kimi /pack
   clone_shared context /pack
   matrix clone-child MANUAL "parent-supplied profile line; no headless delegated spawn in this rig"
@@ -232,6 +234,57 @@ harness_smoke() {
   assert_context_artifact smoke "smoke" "$OUT/kimi-smoke-context.txt" kimi \
     "$(kimi_plugin_root_for "$KIMI_CODE_HOME")" || return
   ok smoke "mock model call completed and the production adapter was in the request"
+}
+
+kimi_comment_sicko_contract() {
+  local managed="$1"
+  python3 - "$managed/agents/poteto-agent.md" "$managed/agents/comment-sicko.md" "$managed/skills/no-comments/SKILL.md" <<'PY'
+from pathlib import Path
+import sys
+poteto, sicko, skill = (Path(path).read_text() for path in sys.argv[1:])
+assert 'subagents: coder, explore, plan, comment-sicko' in poteto, 'poteto-agent must allow the three default types and comment-sicko'
+assert 'subagents: *' not in poteto, 'poteto-agent must not allow every child type'
+assert 'name: comment-sicko' in sicko, 'comment-sicko agent registration is missing'
+assert 'disallowedTools: Agent, AgentSwarm' in sicko, 'comment-sicko must be a leaf reviewer'
+assert 'subagents: ""' in sicko, 'comment-sicko must not delegate another reviewer'
+assert 'subagent_type: "comment-sicko"' in skill, 'no-comments does not select the registered type'
+print('comment-sicko: registered leaf, exact poteto-agent allowlist, explicit no-comments type')
+PY
+}
+
+kimi_nested_reviewer_probe() {
+  local managed="$1" out report
+  out="$OUT/kimi-comment-sicko.txt"
+  report="$OUT/kimi-comment-sicko-wire.jsonl"
+  if [ -z "${KIMI_COMMENT_SICKO_MODEL:-}" ]; then
+    kimi_comment_sicko_contract "$managed" || { fail context "comment-sicko registration or allowlist contract failed"; return; }
+    skip context "comment-sicko nested spawn needs KIMI_COMMENT_SICKO_MODEL; managed copy declares the exact allowlist"
+    return
+  fi
+  ( cd /pack && timeout "${KIMI_COMMENT_SICKO_TIMEOUT:-180}" kimi --agent poteto-agent \
+      -m "$KIMI_COMMENT_SICKO_MODEL" --skills-dir "$managed/skills" \
+      -p 'Read /pack/skills/poteto-mode/SKILL.md in full, including its Principles section, before any work. Read /pack/references/harnesses/kimi.md before harness-dependent work. Call Agent exactly once with subagent_type "comment-sicko", description "Read-only nested reviewer probe", and a prompt to review /pack/docker/rig/lib-kimi.sh without editing it or spawning another agent. Do not substitute another type or review it yourself. Report the result verbatim.' \
+      --output-format text ) >"$out" 2>&1 || true
+  f="$(newest_file "$KIMI_CODE_HOME/sessions" 'wire.jsonl')"
+  [ -n "$f" ] || { fail context "comment-sicko nested probe has no wire.jsonl: $(tail -1 "$out")"; return; }
+  cp "$f" "$report"
+  python3 - "$KIMI_CODE_HOME/sessions" <<'PY'
+import json
+from pathlib import Path
+import sys
+records = []
+for path in Path(sys.argv[1]).glob('*/*/agents/*/wire.jsonl'):
+    for line in path.read_text().splitlines():
+        record = json.loads(line)
+        if record.get('type') == 'subagent.spawned':
+            records.append(record)
+assert any(record.get('subagentName') == 'comment-sicko' for record in records), 'no spawned comment-sicko in nested probe'
+PY
+  if [ "$?" -ne 0 ]; then
+    fail context "comment-sicko nested spawn not recorded: $(tail -1 "$out")"
+    return
+  fi
+  ok context "comment-sicko spawned from poteto-agent with model=$KIMI_COMMENT_SICKO_MODEL; wire=$report"
 }
 
 harness_transcript() {
