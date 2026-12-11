@@ -21,15 +21,18 @@ scripts/wire-audit --self-test
 
 **poll.** A *poll-shaped* Bash call matches `git status`, `git log`, or a
 timed `sleep <number>` anywhere in the command, so the match is a substring
-and a quoted echo of the text matches too. A *candidate* is a poll-shaped
-Bash call made while at least one background child is live: live from
-`subagent.spawned` with `runInBackground: true` until that `subagentId`'s
-`subagent.completed`, `subagent.cancelled`, or `subagent.failed`, so
-overlapping children are handled and a foreground child never makes a call
-count. A *finding* is a run of two or more consecutive candidates in the
-parent's tool-call stream. Any other parent tool call ends a run; child
-spawn and end events do not. Isolated single polls are counted but are not
-findings.
+and a quoted echo of the text matches too. A Bash call that reads a background
+task's `output.log` or checks its process also matches. `TaskOutput`,
+`TaskList`, and `WaitFor` are poll-shaped tool calls. A *candidate* is a
+poll-shaped call made while at least one background child or background Bash
+task is live. A child is live from `subagent.spawned` with
+`runInBackground: true` until its end event. A Bash task is live from
+`task.started` until `task.terminated` when its `parentToolCallId` belongs to
+a Bash call with `run_in_background: true`. Overlapping children are handled
+and a foreground child or Bash task never opens a window. A *finding* is a run
+of two or more consecutive candidates in the parent's tool-call stream. Any
+other parent tool call ends a run; child spawn and end events do not.
+Isolated single polls are counted but are not findings.
 
 **parent-authoring.** Every parent `Edit`/`Write` whose target is a product
 file. Product means any path except one under `.scratch/` (the run's plan,
@@ -38,9 +41,10 @@ including plan-mode plan files), matched on path segments for absolute and
 relative forms. In `--session` mode this check is evaluated for `main` only,
 because children author product files by design.
 
-**goal-mode.** A goal is active from `goal.create` until a `goal.update` sets
-its status to `complete`, `paused`, `blocked`, or `cancelled`; an `active`
-status resumes it. A `subagent.spawned` with `runInBackground: true` in that
+**goal-mode.** A goal is active from `goal.create` until `goal.clear` or a
+`goal.update` sets its status to `complete`, `paused`, `blocked`, or
+`cancelled`; an `active` status resumes it. A status-less update does not
+change that state. A `subagent.spawned` with `runInBackground: true` in that
 window is a finding. A `cron.add` in that window is also a finding. The goal
 is the continuation, so a background child or a timed tick turns the next turn
 into a poll.
@@ -75,8 +79,9 @@ Counts span the whole wire; there is no plan-gate inference, so a
 post-approval slice is out of scope, and there are no context metrics. The
 single-wire input is one agent's trail; use `--session` for the whole tree.
 The wire is append-only, so file order is authoritative and timestamps are
-report-only. Goal state comes only from `goal.create` and `goal.update`; a
-wire with no goal events reports zero. Only `cron.add` is counted, not a cron
-fire. The pass contract for the script is `--self-test`, not any historical
-count; the fixtures include a child wire with one nested background spawn and
-a main wire with none.
+report-only. Goal state comes only from `goal.create`, `goal.update`, and
+`goal.clear`; a wire with no goal events reports zero. Only `cron.add` is
+counted, not a cron fire. The pass contract for the script is `--self-test`,
+not any historical count; the fixtures include a child wire with one nested
+background spawn and a main wire with none. The existing unittest discovery
+runs the same self-test through `scripts/tests/test_wire_audit.py`.

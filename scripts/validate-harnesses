@@ -25,6 +25,8 @@
 #   ANTHROPIC_API_KEY        claude smoke (real model call)
 #   OPENAI_API_KEY/CODEX_API_KEY  codex smoke (real model call)
 #   MOCK_API_KEY/MOCK_BASE_URL/MOCK_PORT  mock override for the pi/kimi smoke
+#   KIMI_COMMENT_SICKO_MODEL  opt-in real model for the nested comment-sicko probe
+#   KIMI_COMMENT_SICKO_TIMEOUT  optional seconds for that probe, default 180
 # Without keys: the claude/codex smoke stage prints SKIPPED with the reason
 # and the zero-credential oracle runs instead (claude plugin details / codex
 # debug prompt-input); pi/kimi smokes stay green via the in-container mock.
@@ -126,7 +128,7 @@ for h in "${HARNESSES[@]}"; do
   # Pass credentials through only when set on the host; the list below is the
   # complete set of env vars the rig reads (nothing else leaves the host).
   envargs=()
-  for v in ANTHROPIC_API_KEY OPENAI_API_KEY CODEX_API_KEY MOCK_API_KEY MOCK_BASE_URL MOCK_PORT RIG_BREAK; do
+  for v in ANTHROPIC_API_KEY OPENAI_API_KEY CODEX_API_KEY MOCK_API_KEY MOCK_BASE_URL MOCK_PORT RIG_BREAK KIMI_COMMENT_SICKO_MODEL KIMI_COMMENT_SICKO_TIMEOUT; do
     [ -z "${!v:-}" ] || envargs+=(-e "$v")
   done
   echo "== run: $h =="

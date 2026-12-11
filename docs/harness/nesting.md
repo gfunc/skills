@@ -59,6 +59,13 @@ Tested 2026-10-28.
   subagent types: coder, explore, plan`. Wire trail: `agents/agent-19/wire.jsonl`
   records `subagent.spawned` for `agent-20` with `parentAgentId: agent-19`; the
   no-field agent `agent-21` spawned `agent-22`.
+- **Kimi Code 2.10.0.** The unmodified `poteto-agent` rejected
+  `comment-sicko` with `Allowed subagent types: coder, explore, plan`. After
+  declaring `subagents: coder, explore, plan, comment-sicko`, a real nested
+  `subagent.spawned` record named `comment-sicko`. The leaf reviewer has
+  `disallowedTools: Agent, AgentSwarm` and `subagents: ""`, so it reads and
+  reviews without spawning another reviewer. One live run returned a report in
+  88 seconds. Spawn, tool restrictions, and that report are verified.
 - **Claude Code 2.1.307.** main to `general-purpose` to grandchild, which
   returned `DEEP-OK`. Three layers reachable.
 - **Codex CLI 0.163.0.** Not exercised here because the machine is not logged

@@ -6,10 +6,9 @@ author. This tool reads one agent's wire (protocol 1.5), or every agent's wire
 in a session with --session, and reports the four ways that contract breaks,
 all deterministic:
 
-  poll               The parent polls for state with repeated Bash calls
-                     (`git status`, `git log`, or a timed `sleep`) while a
-                     background child is still running. A completion is an
-                     event, not something to poll for.
+  poll               The parent polls for state with repeated status or wait
+                     calls while a background child or Bash task is running.
+                     A completion is an event, not something to poll for.
   parent-authoring   The parent edits product files itself with Edit/Write.
   goal-mode          The parent spawns a background child or adds a cron job
                      while a goal is active. A goal continues the turn as soon
@@ -37,7 +36,11 @@ record. Only these records are consumed, everything else is ignored:
                   runInBackground, callerAgentId
   child end       type in {"subagent.completed", "subagent.cancelled",
                   "subagent.failed"}; field subagentId
+  task start      type == "task.started"; fields info.taskId and
+                  info.parentToolCallId
+  task end        type == "task.terminated"; field info.taskId
   goal start      type == "goal.create"
+  goal clear      type == "goal.clear"
   goal update     type == "goal.update"; field status
   cron add        type == "cron.add"
 
@@ -92,6 +95,17 @@ class ChildEnded:
 
 
 @dataclass(frozen=True)
+class TaskStarted:
+    task_id: str
+    parent_tool_call_id: str
+
+
+@dataclass(frozen=True)
+class TaskEnded:
+    task_id: str
+
+
+@dataclass(frozen=True)
 class GoalStarted:
     pass
 
@@ -99,6 +113,11 @@ class GoalStarted:
 @dataclass(frozen=True)
 class GoalUpdated:
     status: str
+
+
+@dataclass(frozen=True)
+class GoalCleared:
+    pass
 
 
 @dataclass(frozen=True)
@@ -115,7 +134,11 @@ PROVIDER_BANNER = re.compile(
 
 POLL_COMMAND = re.compile(
     r"\bgit\s+status\b|\bgit\s+log\b|\bsleep\s+[0-9]+(?:\.[0-9]+)?[smh]?\b"
+    r"|/agents/main/tasks/[^\s\"']+/output\.log\b"
+    r"|\b(?:ps|tail)\b[^\n]*(?:-p\s+[0-9]+|output\.log)"
 )
+
+WAIT_TOOL_NAMES = frozenset(("TaskOutput", "TaskList", "WaitFor"))
 
 EXCLUDED_PATH_MARKERS = ("/.scratch/", "/.kimi-code/")
 EXCLUDED_PATH_PREFIXES = (".scratch/", ".kimi-code/")
@@ -164,8 +187,19 @@ def parse_wire(
                 kind=str(rtype),
                 detail=first,
             )
+        elif rtype == "task.started":
+            info = record.get("info") if isinstance(record.get("info"), dict) else {}
+            yield TaskStarted(
+                task_id=str(info.get("taskId", "")),
+                parent_tool_call_id=str(info.get("parentToolCallId", "")),
+            )
+        elif rtype == "task.terminated":
+            info = record.get("info") if isinstance(record.get("info"), dict) else {}
+            yield TaskEnded(task_id=str(info.get("taskId", "")))
         elif rtype == "goal.create":
             yield GoalStarted()
+        elif rtype == "goal.clear":
+            yield GoalCleared()
         elif rtype == "goal.update":
             status = record.get("status")
             if isinstance(status, str) and status:
@@ -213,9 +247,10 @@ class Report:
 
 
 def audit(
-    events: Iterator[ToolCall | ChildSpawned | ChildEnded | GoalStarted | GoalUpdated | CronAdded],
+    events: Iterator[ToolCall | ChildSpawned | ChildEnded | TaskStarted | TaskEnded | GoalStarted | GoalUpdated | GoalCleared | CronAdded],
 ) -> Report:
     live: set[str] = set()
+    background_calls: set[str] = set()
     background_spawns = 0
     tool_calls = 0
     poll_candidate_calls = 0
@@ -237,6 +272,8 @@ def audit(
     for event in events:
         if isinstance(event, GoalStarted):
             goal_active = True
+        elif isinstance(event, GoalCleared):
+            goal_active = False
         elif isinstance(event, GoalUpdated):
             goal_active = event.status == "active"
         elif isinstance(event, CronAdded):
@@ -252,6 +289,11 @@ def audit(
                     nested_background_ids.append(
                         f"{event.caller_agent_id} -> {event.subagent_id}"
                     )
+        elif isinstance(event, TaskStarted):
+            if event.parent_tool_call_id in background_calls:
+                live.add(event.task_id)
+        elif isinstance(event, TaskEnded):
+            live.discard(event.task_id)
         elif isinstance(event, ChildEnded):
             live.discard(event.subagent_id)
             if event.kind == "subagent.failed" or provider_failure(event.detail):
@@ -265,10 +307,13 @@ def audit(
         else:
             tool_calls += 1
             args = event.args if isinstance(event.args, dict) else {}
-            if event.name == "Bash" and is_poll_command(args.get("command")) and live:
-                poll_candidate_calls += 1
-                current_run.append(event)
-                continue
+            if event.name == "Bash" and args.get("run_in_background") is True:
+                background_calls.add(event.tool_call_id)
+            if event.name in WAIT_TOOL_NAMES or (event.name == "Bash" and is_poll_command(args.get("command"))):
+                if live:
+                    poll_candidate_calls += 1
+                    current_run.append(event)
+                    continue
             if event.name in ("Edit", "Write") and is_product_path(args.get("path")):
                 authoring.append(event)
             end_run()
@@ -313,8 +358,8 @@ def print_text(report: Report, wire_name: str) -> None:
         f"live at end: {report.background_live_at_end}"
     )
     print(
-        f"poll: {report.poll_candidate_calls} poll-shaped Bash calls while a "
-        f"background child was live "
+        f"poll: {report.poll_candidate_calls} poll-shaped calls while a "
+        f"background child or Bash task was live "
         f"({report.poll_single_calls} singles, {report.poll_run_calls} in runs)"
     )
     print(
@@ -548,6 +593,19 @@ def envelope_goal_create(time: int = 0) -> str:
     return json.dumps({"type": "goal.create", "agentId": "main", "goalId": "goal-1", "time": time})
 
 
+def envelope_goal_clear(time: int = 0) -> str:
+    return json.dumps({"type": "goal.clear", "agentId": "main", "time": time})
+
+
+def envelope_task(kind: str, task_id: str, parent: str, time: int = 0) -> str:
+    return json.dumps({
+        "type": kind,
+        "agentId": "main",
+        "info": {"taskId": task_id, "parentToolCallId": parent},
+        "time": time,
+    })
+
+
 def envelope_goal_update(status: str, time: int = 0) -> str:
     return json.dumps({"type": "goal.update", "agentId": "main", "status": status, "time": time})
 
@@ -620,6 +678,58 @@ GOAL_CLEAN_WIRE = [
     envelope_cron(104),
 ]
 
+GOAL_CLEARED_WIRE = [
+    METADATA,
+    envelope_goal_create(100),
+    envelope_goal_clear(101),
+    envelope_spawn("agent-1", True, 102),
+]
+
+BACKGROUND_TASK_POLL_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": True}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "TaskOutput", {"task_id": "bash-task-1"}, 102),
+    envelope_tool("check-2", "TaskList", {}, 103),
+    envelope_tool("check-3", "WaitFor", {"task_id": "bash-task-1"}, 104),
+    envelope_task("task.terminated", "bash-task-1", "task-1", 105),
+    envelope_tool("check-4", "TaskOutput", {"task_id": "bash-task-1"}, 106),
+]
+
+BACKGROUND_TASK_SINGLE_READ_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": True}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "TaskOutput", {"task_id": "bash-task-1"}, 102),
+    envelope_tool("read-1", "Read", {"path": "/repo/README.md"}, 103),
+    envelope_tool("check-2", "Bash", {"command": "tail -n 5 /home/u/.kimi-code/sessions/s/agents/main/tasks/bash-task-1/output.log"}, 104),
+    envelope_task("task.terminated", "bash-task-1", "task-1", 105),
+]
+
+BACKGROUND_TASK_OUTPUT_POLL_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": True}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "Bash", {"command": "tail -n 5 /home/u/.kimi-code/sessions/s/agents/main/tasks/bash-task-1/output.log"}, 102),
+    envelope_tool("check-2", "Bash", {"command": "tail -n 8 /home/u/.kimi-code/sessions/s/agents/main/tasks/bash-task-1/output.log"}, 103),
+]
+
+BACKGROUND_TASK_PROCESS_POLL_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": True}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "Bash", {"command": "ps -o pid,etime,cmd -p 12345"}, 102),
+    envelope_tool("check-2", "Bash", {"command": "ps -o pid,etime,cmd -p 12345"}, 103),
+]
+
+FOREGROUND_TASK_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": False}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "TaskOutput", {"task_id": "bash-task-1"}, 102),
+    envelope_tool("check-2", "TaskOutput", {"task_id": "bash-task-1"}, 103),
+]
+
 NESTED_WIRE = [
     METADATA,
     envelope_tool("t1", "Read", {"path": "/repo/README.md"}, 99),
@@ -689,6 +799,12 @@ def self_test() -> int:
             "authoring.jsonl": AUTHORING_WIRE,
             "goal-background.jsonl": GOAL_BACKGROUND_WIRE,
             "goal-clean.jsonl": GOAL_CLEAN_WIRE,
+            "goal-cleared.jsonl": GOAL_CLEARED_WIRE,
+            "background-task-poll.jsonl": BACKGROUND_TASK_POLL_WIRE,
+            "background-task-single-read.jsonl": BACKGROUND_TASK_SINGLE_READ_WIRE,
+            "background-task-output-poll.jsonl": BACKGROUND_TASK_OUTPUT_POLL_WIRE,
+            "background-task-process-poll.jsonl": BACKGROUND_TASK_PROCESS_POLL_WIRE,
+            "foreground-task.jsonl": FOREGROUND_TASK_WIRE,
             "nested.jsonl": NESTED_WIRE,
             "malformed.jsonl": MALFORMED_WIRE,
             "seat-failure.jsonl": SEAT_FAILURE_WIRE,
@@ -751,6 +867,48 @@ def self_test() -> int:
         assert data is not None
         ok &= check("goal_background_spawns", data["goal_background_spawns"], 0)
         ok &= check("goal_cron_adds", data["goal_cron_adds"], 0)
+
+        print("goal-cleared.jsonl: clear ends the active goal window")
+        code, data = scan(root / "goal-cleared.jsonl", "--fail-on", "goal-mode")
+        ok &= check("exit --fail-on goal-mode", code, 0)
+        assert data is not None
+        ok &= check("goal_background_spawns", data["goal_background_spawns"], 0)
+
+        print("background-task-poll.jsonl: repeated wait tools during a background Bash task")
+        code, data = scan(root / "background-task-poll.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 1)
+        assert data is not None
+        ok &= check("poll_run_count", data["poll_run_count"], 1)
+        ok &= check("poll_run_calls", data["poll_run_calls"], 3)
+        ok &= check("poll_candidate_calls", data["poll_candidate_calls"], 3)
+        ok &= check("poll_single_calls", data["poll_single_calls"], 0)
+
+        print("background-task-single-read.jsonl: one wait and one read are not a run")
+        code, data = scan(root / "background-task-single-read.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 0)
+        assert data is not None
+        ok &= check("poll_run_count", data["poll_run_count"], 0)
+        ok &= check("poll_single_calls", data["poll_single_calls"], 2)
+
+        print("foreground-task.jsonl: foreground task does not open a live window")
+        code, data = scan(root / "foreground-task.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 0)
+        assert data is not None
+        ok &= check("poll_candidate_calls", data["poll_candidate_calls"], 0)
+
+        print("background-task-output-poll.jsonl: repeated output.log reads")
+        code, data = scan(root / "background-task-output-poll.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 1)
+        assert data is not None
+        ok &= check("poll_run_count", data["poll_run_count"], 1)
+        ok &= check("poll_run_calls", data["poll_run_calls"], 2)
+
+        print("background-task-process-poll.jsonl: repeated process checks")
+        code, data = scan(root / "background-task-process-poll.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 1)
+        assert data is not None
+        ok &= check("poll_run_count", data["poll_run_count"], 1)
+        ok &= check("poll_run_calls", data["poll_run_calls"], 2)
 
         print("nested.jsonl: background spawns by a subagent, not by main")
         code, data = scan(root / "nested.jsonl")
