@@ -358,8 +358,8 @@ def print_text(report: Report, wire_name: str) -> None:
         f"live at end: {report.background_live_at_end}"
     )
     print(
-        f"poll: {report.poll_candidate_calls} poll-shaped Bash calls while a "
-        f"background child was live "
+        f"poll: {report.poll_candidate_calls} poll-shaped calls while a "
+        f"background child or Bash task was live "
         f"({report.poll_single_calls} singles, {report.poll_run_calls} in runs)"
     )
     print(
@@ -706,6 +706,22 @@ BACKGROUND_TASK_SINGLE_READ_WIRE = [
     envelope_task("task.terminated", "bash-task-1", "task-1", 105),
 ]
 
+BACKGROUND_TASK_OUTPUT_POLL_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": True}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "Bash", {"command": "tail -n 5 /home/u/.kimi-code/sessions/s/agents/main/tasks/bash-task-1/output.log"}, 102),
+    envelope_tool("check-2", "Bash", {"command": "tail -n 8 /home/u/.kimi-code/sessions/s/agents/main/tasks/bash-task-1/output.log"}, 103),
+]
+
+BACKGROUND_TASK_PROCESS_POLL_WIRE = [
+    METADATA,
+    envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": True}, 100),
+    envelope_task("task.started", "bash-task-1", "task-1", 101),
+    envelope_tool("check-1", "Bash", {"command": "ps -o pid,etime,cmd -p 12345"}, 102),
+    envelope_tool("check-2", "Bash", {"command": "ps -o pid,etime,cmd -p 12345"}, 103),
+]
+
 FOREGROUND_TASK_WIRE = [
     METADATA,
     envelope_tool("task-1", "Bash", {"command": "sleep 30", "run_in_background": False}, 100),
@@ -786,6 +802,8 @@ def self_test() -> int:
             "goal-cleared.jsonl": GOAL_CLEARED_WIRE,
             "background-task-poll.jsonl": BACKGROUND_TASK_POLL_WIRE,
             "background-task-single-read.jsonl": BACKGROUND_TASK_SINGLE_READ_WIRE,
+            "background-task-output-poll.jsonl": BACKGROUND_TASK_OUTPUT_POLL_WIRE,
+            "background-task-process-poll.jsonl": BACKGROUND_TASK_PROCESS_POLL_WIRE,
             "foreground-task.jsonl": FOREGROUND_TASK_WIRE,
             "nested.jsonl": NESTED_WIRE,
             "malformed.jsonl": MALFORMED_WIRE,
@@ -877,6 +895,20 @@ def self_test() -> int:
         ok &= check("exit --fail-on poll", code, 0)
         assert data is not None
         ok &= check("poll_candidate_calls", data["poll_candidate_calls"], 0)
+
+        print("background-task-output-poll.jsonl: repeated output.log reads")
+        code, data = scan(root / "background-task-output-poll.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 1)
+        assert data is not None
+        ok &= check("poll_run_count", data["poll_run_count"], 1)
+        ok &= check("poll_run_calls", data["poll_run_calls"], 2)
+
+        print("background-task-process-poll.jsonl: repeated process checks")
+        code, data = scan(root / "background-task-process-poll.jsonl", "--fail-on", "poll")
+        ok &= check("exit --fail-on poll", code, 1)
+        assert data is not None
+        ok &= check("poll_run_count", data["poll_run_count"], 1)
+        ok &= check("poll_run_calls", data["poll_run_calls"], 2)
 
         print("nested.jsonl: background spawns by a subagent, not by main")
         code, data = scan(root / "nested.jsonl")

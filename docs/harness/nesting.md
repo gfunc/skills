@@ -64,9 +64,8 @@ Tested 2026-10-28.
   declaring `subagents: coder, explore, plan, comment-sicko`, a real nested
   `subagent.spawned` record named `comment-sicko`. The leaf reviewer has
   `disallowedTools: Agent, AgentSwarm` and `subagents: ""`, so it reads and
-  reviews without spawning another reviewer. Full report generation timed out
-  during the live check. Spawn and tool restrictions are verified; report
-  completion remains unverified.
+  reviews without spawning another reviewer. One live run returned a report in
+  88 seconds. Spawn, tool restrictions, and that report are verified.
 - **Claude Code 2.1.307.** main to `general-purpose` to grandchild, which
   returned `DEEP-OK`. Three layers reachable.
 - **Codex CLI 0.163.0.** Not exercised here because the machine is not logged
