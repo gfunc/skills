@@ -1,7 +1,7 @@
 {
   "name": "gfunc-skills",
   "description": "gfunc's own agent stack: original pstack vendored, with the wayfinder planning chain and a design-craft reference surface. Three front doors (/poteto-mode, /wayfinder, /prototype).",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "author": {
     "name": "gfunc"
   },
