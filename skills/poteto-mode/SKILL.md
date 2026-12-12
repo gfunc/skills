@@ -92,7 +92,15 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
+**Approved work.** Before switching playbooks, replacing a goal, or resuming after a pause or compaction, compare the proposed work with the [approved plan](playbooks/multi-phase-plan.md). Carry its decisions forward, including PR grouping and parallel work. Apply explicit operator changes. Resolve any other discrepancy with the operator before dispatch.
+
 ## Subagents
+
+### Concurrency limits
+
+When the operator sets a shared limit, the root counts active owners, nested workers, and verifiers against one budget. Reserve a slot for each delegate. Assign each brief a non-overlapping share of the remaining slots, including zero. A delegate with no spare slots returns any required child work to the root for dispatch after the delegate exits. Queue excess work and reuse slots as results arrive. The limit applies to every fan-out, including retries and model probes.
+
+### Delegation
 
 **Use the pack's `poteto-agent` for any subagent you spawn inside a playbook step** (code-writing delegates, ad-hoc helpers), where the harness registers it. The chat that receives `/poteto-mode` runs the playbook. Never spawn a `poteto-agent` to run the playbook itself. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) set their own agent choice for diverse-model review. Respect what the skill prescribes, don't override to `poteto-agent`.
 
@@ -102,7 +110,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Match the model to the job.** Before each spawn, start from the role's line or default and pick the reasoning level and speed the job needs. The `/setup-pstack` budget sets each role's starting level, xhigh by default. Raise it one step, up to max, for the hardest or subtlest work. Lower it one step for judgment and two or more steps for routine work. Use fast mode only when the job is urgent, meaning CI or trunk is red or a person is blocked on the result right now. Otherwise use standard speed, the same slug without `-fast`. Verification is the exception and stays on the `swarm workers` model and speed (`grok-4.7-xhigh-fast` by default). Change only the effort level and whether the slug is fast, and keep the family the role names, so a diverse panel stays diverse. If the family has no slug at that level and speed, use its nearest slug. A role on `auto`, `inherit-parent`, or the profile's inheritance token stays on the parent model. If the chosen value is not established as available, use the nearest listed family default and say so. With no listed alternative, stop that spawn and say why.
 
-**Pre-run model smoke.** Autopilot-full, Autopilot-stack, Multi-phase plan, and Babysit run a model smoke before arming any tick or goal. Launch one foreground subagent per distinct alias the run will spawn, in one message, and confirm each alias against its spawn's wire record of model and effort (the profile's Transcripts section names the event). A failed confirmation stops the arming and names the alias. Single-PR playbooks keep the per-spawn wire confirmation only.
+**Pre-run model smoke.** Autopilot-full, Autopilot-stack, Multi-phase plan, and Babysit run a model smoke before arming any tick or goal. Launch one foreground subagent per distinct alias in the run. Use one message per batch within the [concurrency limit](#concurrency-limits). Confirm each alias against its spawn's wire record of model and effort (the profile's Transcripts section names the event). A failed confirmation stops the arming and names the alias. Single-PR playbooks keep the per-spawn wire confirmation only.
 
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
@@ -146,7 +154,7 @@ Comments follow the same rule as the reply. Write them clean as you go. Keep a c
 
 Open a todolist whose first items are the matched playbook's steps, copied in verbatim, then one line per routed skill whose trigger fired (`how`, `why`, `architect`, `unslop`, `technical-writing`, `no-comments`, and any other routed skill), then one line per principle leaf you intend to apply — every principle named in the playbook's steps gets a `Read principle-<title> leaf` line — before any task-specific todos. A step you choose not to do stays in the list with a one-line `skip: <reason>`; a trigger you read as not applicable keeps a `skip: <reason>` line naming the evidence that decided it; a principle line closes with the leaf's Read this session or its skip evidence. Match the task to a playbook below and open its full steps at `playbooks/<title>.md`, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its file. Copy its steps in verbatim. Before the final reply, re-read the playbook and check every line reads done, skip, or blocked.
 
-A large or cross-cutting effort (a migration across many call sites, an ambitious multi-part change), or work the user steps away from to trust later, routes to the **figure-it-out** skill even when a narrower playbook like Feature fits. Use **figure-it-out** whenever no bundled playbook fits. It designs a bespoke, rigorous playbook for the task.
+Use **figure-it-out** for large, cross-cutting, or unattended work, even when a narrower playbook fits. For a large spec, design the program first. Use [Multi-phase plan](playbooks/multi-phase-plan.md) for plan approval and the chosen Autopilot playbook for the approved PR queue. Carry the [Feature test-first requirement](playbooks/feature.md) into each behavior-changing implementation brief. Use **figure-it-out** whenever no bundled playbook fits.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence.
@@ -164,7 +172,7 @@ A large or cross-cutting effort (a migration across many call sites, an ambitiou
 - **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run bottom-up through `gh` by default or Origin when its CLI is available.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "/loop until X" on Cursor and Claude, a Kimi "/goal").
 - **Autopilot-full.** A queue of independent PRs run to merged with full autonomy. One owner per PR carries build through merge, and the root swarm-verifies each PR before its owner merges ("autopilot this queue", "full autopilot", one-owner-per-PR programs).
-- **Autopilot-stack.** A queue of changes built and verified with full autonomy, delivered as one linear reviewed base-branch stack the operator lands ("autopilot-stack", "stack them, don't ship", "build the stack, I'll land it").
+- **Autopilot-stack.** [Run ready PR owners in parallel](playbooks/autopilot-stack.md), stack by dependency, and hand verified PRs to the operator to land ("autopilot-stack", "stack them, don't ship", "build the stack, I'll land it").
 - **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch.
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a Cursor or harness restart, or imminent context compaction. The complement to Session pickup.
 - **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. File: `playbooks/multi-phase-plan.md`.

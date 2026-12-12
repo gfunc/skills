@@ -25,7 +25,7 @@ Open a todolist with one entry per phase before launching anything.
 
 **Harness profile.** Read the active profile before harness-dependent work; `profile` is absolute, or relative to `profile-root` (`plugin` means the installed plugin root), and a parent passes its child the resolved absolute path; stop the affected action if the profile is unavailable. Pass the active `harness=` and absolute `profile=` paths in every worker brief.
 
-Spawn all N workers in one message using the tool and arguments the profile's Subagents section names, with the step 3 model, left unset for `auto`, `inherit-parent`, or the profile's inheritance token. Give each worker its own worktree or output path when it runs locally. Pass the profile's branch argument when it has one; otherwise name the branch in the brief.
+Dispatch all N workers in one message when capacity permits. Under [concurrency limits](../poteto-mode/SKILL.md#concurrency-limits), dispatch only the workers that fit and refill free slots until every assignment has run. Use the profile's spawn tool and the step 3 model, left unset for `auto`, `inherit-parent`, or the profile's inheritance token. Give each worker its own worktree or output path when it runs locally. Pass the profile's branch argument when it has one; otherwise name the branch in the brief.
 
 If the profile supports no parallel spawn, run the workers sequentially and disclose the reduced independence in the reply and trail. If it supports no spawn at all, run them yourself, one after another, and disclose the same.
 

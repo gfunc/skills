@@ -1,0 +1,78 @@
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+MODE = ROOT / "skills/poteto-mode"
+PLAYBOOKS = MODE / "playbooks"
+STACK = PLAYBOOKS / "autopilot-stack.md"
+
+
+class AutopilotStackCase(unittest.TestCase):
+    def test_entry_points_link_to_the_stack_rules(self):
+        for path in (MODE / "SKILL.md", PLAYBOOKS / "multi-phase-plan.md", ROOT / "docs/guide/07-overnight.md"):
+            with self.subTest(path=path.relative_to(ROOT)):
+                links = {
+                    (path.parent / target).resolve()
+                    for line in path.read_text(encoding="utf-8").splitlines()
+                    if "Autopilot-stack" in line
+                    for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", line)
+                }
+                self.assertIn(STACK, links)
+
+    def test_stack_uses_the_pr_handoff(self):
+        opening = (PLAYBOOKS / "opening-a-pr.md").read_text(encoding="utf-8")
+        self.assertRegex(opening, r"Autopilot-stack[^.]*`STACK-READY`")
+        stack = STACK.read_text(encoding="utf-8")
+        self.assertIn("`STACK-READY`", stack)
+        for target in ("autopilot-full.md", "opening-a-pr.md", "shipping.md"):
+            self.assertIn(f"]({target})", stack)
+
+    def test_only_the_pr_owner_updates_the_branch(self):
+        stack = STACK.read_text(encoding="utf-8")
+        babysit = (PLAYBOOKS / "babysit.md").read_text(encoding="utf-8")
+        self.assertRegex(stack, r"PR owner [^.]*rebases and retargets")
+        self.assertNotIn("the root owns the stack", babysit)
+        self.assertIn("Never rebase, retarget, or force-push", babysit)
+        self.assertIn("Never merge or arm auto-merge", stack)
+        self.assertIn("green CI on every new head", stack)
+
+    def test_siblings_share_a_base_unless_the_operator_requests_a_chain(self):
+        guide = (ROOT / "docs/guide/07-overnight.md").read_text(encoding="utf-8")
+        table = re.search(r"^\| PR \| Build prerequisites \|.*\n(?:\|.*\n)+", guide, re.M)
+        self.assertIsNotNone(table)
+        rows = [tuple(cell.strip() for cell in line.strip("|").split("|"))
+                for line in table[0].splitlines()[2:]]
+        self.assertEqual(rows, [
+            ("A", "None", "trunk", "trunk"),
+            ("B", "A", "A", "A"),
+            ("C", "A", "A", "B"),
+            ("D", "B and C", "trunk", "C"),
+        ])
+        stack = STACK.read_text(encoding="utf-8")
+        self.assertIn("target A with both PRs", stack)
+        self.assertIn("only when the operator explicitly requests it", stack)
+        self.assertIn("hold D's PR until that target contains both", stack)
+
+    def test_plan_survives_a_change_of_playbook_or_goal(self):
+        plan = (PLAYBOOKS / "multi-phase-plan.md").read_text(encoding="utf-8")
+        mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
+        for field in ("acceptance criteria", "build prerequisites", "PR grouping", "concurrency limits",
+                      "verification policy", "merge authority"):
+            with self.subTest(field=field):
+                self.assertIn(field, plan)
+        self.assertRegex(mode, r"switching playbooks[^.]*replacing a goal[^.]*resuming[^.]*approved plan")
+
+    def test_swarm_uses_the_shared_limit(self):
+        mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
+        swarm = (ROOT / "skills/swarm/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("owners, nested workers, and verifiers", mode)
+        self.assertIn("](../poteto-mode/SKILL.md#concurrency-limits)", swarm)
+        self.assertNotIn("Spawn all N workers in one message", swarm)
+
+    def test_feature_requires_a_behavioral_failure_before_implementation(self):
+        feature = (PLAYBOOKS / "feature.md").read_text(encoding="utf-8")
+        self.assertRegex(feature, r"Before (?:any )?production edits[^.]*fail[^.]*intended reason")
+        self.assertIn("rerun the same test", feature.lower())
+        self.assertRegex(feature, r"(?i)mutations?[^.]*negative controls?")
