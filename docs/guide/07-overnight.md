@@ -80,25 +80,44 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
-[Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) runs independent owners in parallel. You get one verified chain of PRs to review and land. For example, B and C both need A. Their owners start together on A. The root then moves C's patch onto B so D can use both changes.
+[Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) gives you verified PRs to review and land. By default, each PR targets the branch it needs. B and C can start together on A. If B changes, C can still land after A. Ask for a linear stack explicitly if you want C to target B instead.
 
-| PR | Build prerequisites | Starts from | Delivery parent |
+| PR | Build prerequisites | Default PR target | Target for a requested linear stack |
 |---|---|---|---|
 | A | None | trunk | trunk |
 | B | A | A | A |
 | C | A | A | B |
-| D | B and C | C with B | C |
+| D | B and C | trunk | C |
 
-If B changes, the root restacks C and D and waits for fresh CI on their new heads. To run this queue:
+D can start on a checked combination of B and C. In the default example, D's owner opens the PR after B and C land on trunk. In the requested chain, D's owner can open it once C includes B. Each owner updates only their own branch.
+
+## Run a large spec across repositories
+
+Give the coordinator the spec and the acceptance criteria. [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) designs the work. The [Multi-phase plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md) records which units can start together and how to deliver them.
+
+**Plan first.**
 
 ```text
-/poteto-mode stack these four changes. B and C need A. D needs both B and C. I'll review and land the stack.
+/poteto-mode Read <spec> and inspect the repositories. Plan the full program.
+Show which checked interface versions unlock independent work, how to run the verification baseline, and who integrates each repository.
+Use one integration PR per repository targeting <base>. I will land them.
+Limit the whole run to two concurrent subagents. Save the plan and stop for approval.
 ```
 
-A whole program, such as a migration across many packages, has no playbook of its own. `/poteto-mode` routes large or cross-cutting work to [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs one rigorous run for it:
+**After approval.**
 
 ```text
-/poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.
+/poteto-mode Execute the approved plan at <plan>. Start each unit when its inputs are ready.
+Require a failing behavioral test before each implementation change and a pass afterward.
+Run the acceptance matrix on the combined system. Hand me the evidence and PRs for review.
+```
+
+**Resume.**
+
+```text
+/poteto-mode Resume <plan> from <handoff>. Check the repository heads and evidence.
+Preserve the approved parallel work, PR grouping, limits, and verification policy.
+Continue ready work and report any blocked acceptance criteria.
 ```
 
 ## Run many projects in parallel

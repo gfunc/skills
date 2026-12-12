@@ -37,13 +37,15 @@
 #   skills/poteto-mode/scripts/worktree-audit.sh — takes a repeatable `--transcripts <dir>` instead of the Cursor transcript root (harness-adapter hunk)
 #   skills/poteto-help/SKILL.md — retains current Autopilot trigger wording and carries gfunc installation guidance
 #   skills/poteto-mode/playbooks/bug-fix.md — poteto-kimi-ready: profile-named continuation on the fix gate
-#   skills/poteto-mode/playbooks/babysit.md — poteto-kimi-ready: forge-CLI watchers, glab MR branch, api reply path, and root-owned Autopilot-stack topology
+#   skills/poteto-mode/playbooks/babysit.md — poteto-kimi-ready: forge-CLI watchers, glab MR branch, and api reply path
 #   skills/poteto-mode/playbooks/shipping.md — poteto-kimi-ready: forge-CLI merge watching, glab merge/readback branches
 #   skills/poteto-mode/playbooks/autopilot-full.md — poteto-kimi-ready: profile-named tick, glab forge, and the current blocking policy (operator-confirmed); upstream supplies the owner recovery, stuck-after, and rebase rules
-#   skills/poteto-mode/playbooks/autopilot-stack.md: 0.10.3 operator-confirmed four-step STACK-READY protocol separates parallel dispatch from linear delivery, gives the root sole control of restacks and retargets on GitHub, Origin and GitLab, and checks every delivered link against its current base and head
-#   skills/poteto-mode/SKILL.md — 0.10.3 operator-confirmed pointer to Autopilot-stack for parallel owner dispatch
-#   skills/poteto-mode/playbooks/multi-phase-plan.md — 0.10.3 operator-confirmed separation of stack build prerequisites and delivery parent
-#   docs/guide/07-overnight.md — 0.10.3 operator-confirmed example of two concurrent owners, a join, and one linear handoff
+#   skills/poteto-mode/playbooks/autopilot-stack.md: 0.10.3 operator-approved dependency bases, explicit per-repository chains, checked joins, owner updates, and STACK-READY handoff
+#   skills/poteto-mode/SKILL.md: 0.10.3 operator-approved plan continuity, shared concurrency limits including model probes, and routing for large specs and test-first briefs
+#   skills/poteto-mode/playbooks/multi-phase-plan.md: 0.10.3 operator-approved record of build prerequisites, PR grouping, verification, and operator decisions
+#   skills/poteto-mode/playbooks/feature.md: 0.10.3 operator-approved test-first evidence in behavior-changing briefs and owner checks before acceptance
+#   skills/swarm/SKILL.md: 0.10.3 operator-approved dispatch within the shared concurrency limit
+#   docs/guide/07-overnight.md: 0.10.3 operator-approved branch target examples and large-spec planning, execution, and resume prompts
 #   skills/poteto-mode/playbooks/autonomous-run.md — retains the current mid-run discovery scope (operator-confirmed)
 #   skills/poteto-mode/playbooks/opening-a-pr.md — poteto-kimi-ready: GitLab create/retarget/ready/view branches, the interrogate step, and STACK-READY reporting
 #   skills/poteto-mode/references/glab-forge.md — poteto-kimi-ready: GitLab forge verb reference

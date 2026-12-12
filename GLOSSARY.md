@@ -67,7 +67,7 @@ _Avoid_: definition of done
 ### Execution
 
 **Plan**:
-The handoff artifact from planning to execution: one lint-checked PR section whose units are ordered by a dependency graph, with a lane table and one final gate.
+The approved scope, acceptance criteria, dependencies, and delivery decisions for a run. It groups units into PRs separately from the order in which the units can start.
 _Avoid_: spec, design doc
 
 **Unit**:
@@ -82,11 +82,11 @@ The run's append-only execution record at `.scratch/<spec>/progress.md`, one lin
 _Avoid_: ledger, changelog
 
 **PR**:
-One spec's landing unit, identified by slug; its single plan section holds every unit, and the owner lands it on the clean verdict.
+A group of units in one repository that the operator reviews and lands together or authorizes an owner to land.
 _Avoid_: branch, changeset
 
 **Owner**:
-The agent that owns one PR end to end — dispatch, unit gates, review and landing — and never edits its branch. The `poteto-agent` delegate where the profile reports nested spawn; otherwise the main agent. A merge worker is the only writer of the branch.
+The agent responsible for one PR's implementation, verification, and handoff. The owner is the sole writer of that PR's branch.
 
 **Lane**:
 One final-gate verification scenario, one per changed sub-feature plus the regression journey. There is no fixed count.
@@ -140,9 +140,9 @@ _Avoid_: user
 
 Where planning and execution meet.
 
-- A spec's decomposition becomes the plan's **units** at authoring time; when **work tickets** exist (written on request), each becomes a unit. The spec's whole build becomes one **PR**.
+- A plan divides a spec into **units** and groups those units into **PRs** by repository. **Work tickets** track the work independently of PR grouping.
 - A **decision ticket** has no execution counterpart; it is resolved before any plan exists.
-- **Ticket frontier** is planning's list of takeable decisions. Execution has no frontier, because the ready set is recomputed from the graph after every merge.
+- The **ticket frontier** lists available decisions. The execution ready set contains units whose prerequisites have passed their checks.
 - **Standing orders** and **operator** name the same concept on both sides; the stack keeps its own standing-orders register and pastes it into every plan it emits.
 ### Distribution
 

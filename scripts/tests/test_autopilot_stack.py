@@ -29,20 +29,50 @@ class AutopilotStackCase(unittest.TestCase):
         for target in ("autopilot-full.md", "opening-a-pr.md", "shipping.md"):
             self.assertIn(f"]({target})", stack)
 
-    def test_stack_overrides_dispatch_rebase_and_landing(self):
+    def test_only_the_pr_owner_updates_the_branch(self):
         stack = STACK.read_text(encoding="utf-8")
-        for rule, step in (("Dispatch ready owners in parallel", 3), ("Only the root rebases or retargets", 2),
-                           ("Verify the chain and hand it off", 5)):
-            with self.subTest(rule=rule):
-                self.assertRegex(stack, rf"{rule}[^\n]*Autopilot-full step {step}\b")
+        babysit = (PLAYBOOKS / "babysit.md").read_text(encoding="utf-8")
+        self.assertRegex(stack, r"PR owner [^.]*rebases and retargets")
+        self.assertNotIn("the root owns the stack", babysit)
+        self.assertIn("Never rebase, retarget, or force-push", babysit)
         self.assertIn("Never merge or arm auto-merge", stack)
         self.assertIn("green CI on every new head", stack)
 
-    def test_example_has_concurrent_siblings_and_one_review_chain(self):
+    def test_siblings_share_a_base_unless_the_operator_requests_a_chain(self):
         guide = (ROOT / "docs/guide/07-overnight.md").read_text(encoding="utf-8")
-        example = guide.split("[Autopilot-stack]", 1)[1].split("```", 1)[0]
-        rows = re.findall(r"^\| ([A-D]) \| (.*?) \| (.*?) \| (.*?) \|$", example, re.M)
-        self.assertEqual([pr for pr, *_ in rows], list("ABCD"))
-        self.assertEqual([base for *_, base in rows], ["trunk", "A", "B", "C"])
-        self.assertEqual([row[1:3] for row in rows[1:3]], [("A", "A"), ("A", "A")])
-        self.assertEqual(rows[-1][1:3], ("B and C", "C with B"))
+        table = re.search(r"^\| PR \| Build prerequisites \|.*\n(?:\|.*\n)+", guide, re.M)
+        self.assertIsNotNone(table)
+        rows = [tuple(cell.strip() for cell in line.strip("|").split("|"))
+                for line in table[0].splitlines()[2:]]
+        self.assertEqual(rows, [
+            ("A", "None", "trunk", "trunk"),
+            ("B", "A", "A", "A"),
+            ("C", "A", "A", "B"),
+            ("D", "B and C", "trunk", "C"),
+        ])
+        stack = STACK.read_text(encoding="utf-8")
+        self.assertIn("target A with both PRs", stack)
+        self.assertIn("only when the operator explicitly requests it", stack)
+        self.assertIn("hold D's PR until that target contains both", stack)
+
+    def test_plan_survives_a_change_of_playbook_or_goal(self):
+        plan = (PLAYBOOKS / "multi-phase-plan.md").read_text(encoding="utf-8")
+        mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
+        for field in ("acceptance criteria", "build prerequisites", "PR grouping", "concurrency limits",
+                      "verification policy", "merge authority"):
+            with self.subTest(field=field):
+                self.assertIn(field, plan)
+        self.assertRegex(mode, r"switching playbooks[^.]*replacing a goal[^.]*resuming[^.]*approved plan")
+
+    def test_swarm_uses_the_shared_limit(self):
+        mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
+        swarm = (ROOT / "skills/swarm/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("owners, nested workers, and verifiers", mode)
+        self.assertIn("](../poteto-mode/SKILL.md#concurrency-limits)", swarm)
+        self.assertNotIn("Spawn all N workers in one message", swarm)
+
+    def test_feature_requires_a_behavioral_failure_before_implementation(self):
+        feature = (PLAYBOOKS / "feature.md").read_text(encoding="utf-8")
+        self.assertRegex(feature, r"Before (?:any )?production edits[^.]*fail[^.]*intended reason")
+        self.assertIn("rerun the same test", feature.lower())
+        self.assertRegex(feature, r"(?i)mutations?[^.]*negative controls?")
