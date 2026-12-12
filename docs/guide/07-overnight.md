@@ -80,10 +80,19 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
-[Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) is Autopilot-full without the merge. You wake up to verified PRs, each with its verdict, and you review and land them yourself. A PR stacks only on a PR it builds on. Pick it over Autopilot-full when you want your own eyes on the work before anything merges:
+[Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) runs independent owners in parallel. You get one verified chain of PRs to review and land. For example, B and C both need A. Their owners start together on A. The root then moves C's patch onto B so D can use both changes.
+
+| PR | Build prerequisites | Starts from | Delivery parent |
+|---|---|---|---|
+| A | None | trunk | trunk |
+| B | A | A | A |
+| C | A | A | B |
+| D | B and C | C with B | C |
+
+If B changes, the root restacks C and D and waits for fresh CI on their new heads. To run this queue:
 
 ```text
-/poteto-mode autopilot these five changes but stack them, don't ship. i'll land the stack in the morning.
+/poteto-mode stack these four changes. B and C need A. D needs both B and C. I'll review and land the stack.
 ```
 
 A whole program, such as a migration across many packages, has no playbook of its own. `/poteto-mode` routes large or cross-cutting work to [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs one rigorous run for it:
