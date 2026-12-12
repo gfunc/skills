@@ -29,9 +29,12 @@ class AutopilotStackCase(unittest.TestCase):
         for target in ("autopilot-full.md", "opening-a-pr.md", "shipping.md"):
             self.assertIn(f"]({target})", stack)
 
-    def test_stack_overrides_the_owner_rebase_rule(self):
+    def test_stack_overrides_dispatch_rebase_and_landing(self):
         stack = STACK.read_text(encoding="utf-8")
-        self.assertIn("Only the root rebases or retargets", stack)
+        for rule, step in (("Dispatch ready owners in parallel", 3), ("Only the root rebases or retargets", 2),
+                           ("Verify the chain and hand it off", 5)):
+            with self.subTest(rule=rule):
+                self.assertRegex(stack, rf"{rule}[^\n]*Autopilot-full step {step}\b")
         self.assertIn("Never merge or arm auto-merge", stack)
         self.assertIn("green CI on every new head", stack)
 
