@@ -6,11 +6,17 @@ Codex CLI: plugin-native through the portable root manifest, subagents as standa
 
 - **Spawn tool and arguments:** `spawn_agent`, with multi-agent tools enabled by default. A spawn takes the task prompt and an agent selection; built-ins are `default`, `worker`, and `explorer`. An explicit per-spawn model is documented as the highest-precedence input, but its structured argument schema is unverified on 0.163.0, so pass a model choice through a custom agent TOML or the `[agents]` defaults.
 - **Parallel spawn:** yes. Independent `spawn_agent` calls run concurrently under the multi-agent tools.
+- **Spawn returns an agent ID before the result.** Keep the ID and the pending playbook step for each agent. See [Waiting and notifications](#waiting-and-notifications) for when to wait for results or return control to the operator.
 - **Fresh child inherits parent context:** no. A child starts from its task prompt; the parent passes the profile path, role-prompt path, and inputs explicitly. Children inherit the parent's provider, permissions, MCP servers, and sandbox, and cannot override `model_provider`, `sandbox_mode`, or `mcp_servers`.
 
 Custom agents are standalone TOML files, one per file, at `$CODEX_HOME/agents/*.toml` (user) or `.codex/agents/*.toml` (project), and require `name`, `description`, and `developer_instructions`. The pack does not plugin-package agents; the installer copies `codex-agents/*.toml` into `$CODEX_HOME/agents/`.
 
 - **Spawn bound:** no wall-clock spawn bound is documented for `spawn_agent`. Pass `unlimited` to the plan checker.
+
+## Waiting and notifications
+
+- **Wait when a result blocks the current turn.** Dispatch all ready independent work first. Use `wait_agent` when exposed. Pass the IDs whose results can unblock the next step and use a timeout suited to the work. A timeout leaves the result pending. Use a completion notification or a blocking wait for the next result. Skip short status loops with `list_agents` or shell commands.
+- **Hand back an ordinary interactive turn when the result can wait.** Report what is still running and which step is pending. A completion notification can arrive without starting a new parent turn. If the parent stays idle, resume on the operator's next message. Match the result to the recorded agent ID, verify it, and advance the steps it unblocks.
 
 ## Models
 
@@ -31,8 +37,12 @@ Append-only envelope `{timestamp, ordinal, type, payload}`; `ordinal` plus the p
 
 ## Scheduler
 
-- **Scheduler:** none built in. Arm a timed prompt with an external cron job or a timed shell wait that re-invokes the harness.
-- **Goal mode:** `/goal <objective>` is native (`features.goals` is stable and on by default). No CLI scheduler exists; timed ticks need external cron or a timed shell wait.
+- The CLI has no built-in scheduler. Use a blocking watcher for an event such as CI completion. If the run needs a timed audit, use an external scheduler.
+
+## Goal mode
+
+- `/goal <objective>` is native (`features.goals` is stable and on by default). Use it when the operator asks for goal-driven continuation. Give it a checkable finish condition.
+- When only required child results or an external event can unblock the goal, use the blocking wait for that result or event. Ending the turn with an active goal can start another turn before anything changes. If the operator needs the current conversation free while the goal runs, run the goal in a separate Codex session.
 
 ## Progress updates
 
@@ -79,7 +89,7 @@ poteto-mode resolves its delegates through this mapping. The chat that receives 
 - **Read-only seats:** a judge, cross-judge, or research seat runs on `explorer`.
 - **Nested spawn:** yes; no documented depth limit. `agents.enabled = false` disables the multi-agent tools entirely.
 - **Parallel spawn:** yes, bounded by `max_concurrent_threads_per_session`.
-- **Continuation:** `/goal` is native and on by default (`features.goals`). No CLI scheduler exists; timed ticks need external cron.
+- **Continuation:** see [Goal mode](#goal-mode) and [Scheduler](#scheduler).
 - **Frontmatter (TOML):** `background` no, `is_background` no, `subagents` no, `tools` no (capabilities come from `features.*`), `model` yes.
 - **Fallback:** with multi-agent tools off or at a depth hit, the main agent runs the playbook step itself in sequence, disclosed in the ledger. The installer's TOML copy is a pack convention, not a Codex plugin feature.
 
