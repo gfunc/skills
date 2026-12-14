@@ -19,10 +19,5 @@
     "agent-style",
     "subagents"
   ],
-  "hooks": "./hooks/claude-hooks.json",
-  "agents": [
-    "./agents/claude/poteto-agent.md",
-    "./agents/claude/comment-sicko.md",
-    "./agents/claude/frontend-designer.md"
-  ]
+  "hooks": "./hooks/claude-hooks.json"
 }

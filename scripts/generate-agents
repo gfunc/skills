@@ -5,7 +5,7 @@ agents/source/*.md holds one canonical body per agent. agents/source/harnesses.j
 holds the host config: the output directory and extension per harness, the
 plugin-sections flag, and per-agent frontmatter additions, run-mode wording,
 and Codex model and effort. The generator overwrites the
-committed outputs under agents/kimi/, agents/claude/, agents/cursor/,
+committed outputs under agents/*.md, agents/kimi/, agents/cursor/,
 agents/pi/, and codex-agents/ deterministically; --check verifies them
 without writing and names every missing, stale, or unexpected generated file.
 """

@@ -18,7 +18,7 @@ harness_load() {
   local ver out want
   ver="$(claude --version 2>&1 | head -1)"
   want="$(ls -d "$PACK"/skills/*/ | wc -l | tr -d ' ')"
-  agents="$(ls "$PACK"/agents/claude/*.md 2>/dev/null | wc -l | tr -d ' ')"
+  agents="$(ls "$PACK"/agents/*.md 2>/dev/null | wc -l | tr -d ' ')"
   out="$OUT/claude-plugin-details.txt"
   claude plugin details gfunc-skills@gfunc >"$out" 2>&1 || true
   assert_grep load "plugin details" "$out" "Skills ($want)" || return
@@ -149,7 +149,7 @@ harness_smoke() {
   fi
   skip smoke "ANTHROPIC_API_KEY not set; context stage owns the no-key adapter proof"
   want="$(ls -d "$PACK"/skills/*/ | wc -l | tr -d ' ')"
-  agents="$(ls "$PACK"/agents/claude/*.md 2>/dev/null | wc -l | tr -d ' ')"
+  agents="$(ls "$PACK"/agents/*.md 2>/dev/null | wc -l | tr -d ' ')"
   out="$OUT/smoke-oracle.txt"
   claude plugin details gfunc-skills@gfunc >"$out" 2>&1 || true
   if assert_grep smoke-oracle "oracle" "$out" "Skills ($want)" \

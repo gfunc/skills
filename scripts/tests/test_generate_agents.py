@@ -62,7 +62,7 @@ HARNESSES = {
             },
         },
         "claude": {
-            "output_dir": "agents/claude",
+            "output_dir": "agents",
             "extension": "md",
             "plugin_sections": False,
             "agents": {
@@ -85,8 +85,8 @@ HARNESSES = {
 EXPECTED_OUTPUTS = (
     "agents/kimi/alpha.md",
     "agents/kimi/beta.md",
-    "agents/claude/alpha.md",
-    "agents/claude/beta.md",
+    "agents/alpha.md",
+    "agents/beta.md",
     "codex-agents/alpha.toml",
     "codex-agents/beta.toml",
 )
@@ -229,11 +229,11 @@ class GeneratorTests(AgentFixtureCase):
         self.assertIn("stale", result.stderr)
         self.assertEqual(self.generator().returncode, 0)
 
-        beta = self.root / "agents/claude/beta.md"
+        beta = self.root / "agents/beta.md"
         beta.unlink()
         result = self.generator("--check")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("agents/claude/beta.md", result.stderr)
+        self.assertIn("agents/beta.md", result.stderr)
         self.assertIn("missing", result.stderr)
 
         stale = self.root / "agents/kimi/extra.md"
@@ -285,7 +285,7 @@ class GeneratorTests(AgentFixtureCase):
         self.assertIn("<plugin-root>/agents/kimi/alpha.md", kimi)
         self.assertIn("**Run mode.** Kimi run text.", kimi)
         self.assertNotRegex(kimi, r"(?m)^\{plugin_sections\}$")
-        claude = (self.root / "agents/claude/alpha.md").read_text()
+        claude = (self.root / "agents/alpha.md").read_text()
         self.assertNotIn("plugin_sections", claude)
         self.assertIn("background: true", claude)
         self.assertIn("**Run mode.** Claude run text.", claude)

@@ -25,7 +25,7 @@
       }
     },
     "claude": {
-      "output_dir": "agents/claude",
+      "output_dir": "agents",
       "extension": "md",
       "plugin_sections": false,
       "agents": {

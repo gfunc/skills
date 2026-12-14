@@ -8,7 +8,7 @@ Claude Code: plugin-native install with namespaced skills, Markdown subagents wi
 - **Parallel spawn:** yes. Independent `Agent` calls run concurrently.
 - **Fresh child inherits parent context:** no. A subagent does not inherit the parent's conversation or loaded skills; the parent passes the profile path, role-prompt path, and inputs explicitly. Subagents can spawn their own subagents: nesting is on by default, up to three layers below main, and a subagent definition needs `Agent` in its `tools` to spawn.
 
-Plugin `agents/` at the plugin root loads and is namespaced under the plugin name at the lowest precedence; project `.claude/agents/` and user `~/.claude/agents/` override it. The pack's generated copies in `agents/claude/*.md` carry `background: true`.
+Plugin `agents/` at the plugin root loads and is namespaced under the plugin name at the lowest precedence; project `.claude/agents/` and user `~/.claude/agents/` override it. The pack's generated Claude copies in root `agents/*.md` carry `background: true`; the other harness subdirectories stay out of Claude discovery.
 
 - **Spawn bound:** no wall-clock spawn bound is documented for `Agent`; a child runs to completion or its own failure. Pass `unlimited` to the plan checker.
 
@@ -73,8 +73,8 @@ None is required by the pack. A missing runtime stops only the step or lane that
 
 poteto-mode resolves its delegates through this mapping. The chat that receives `/poteto-mode` runs the playbook and owns every spawn. Resolution order: a named plugin agent, then the profile's general type, then the main-agent fallback, then sequential/degraded with disclosure.
 
-- **Execution delegate (`poteto-agent`):** the plugin agent `poteto-agent` from `agents/claude/poteto-agent.md`, namespaced at spawn as the plugin agent name. It reads poteto-mode's `SKILL.md` and Principles index in full before any work. Nested spawn is on by default to three layers.
-- **Frontend designer:** the plugin agent `frontend-designer` from `agents/claude/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
+- **Execution delegate (`poteto-agent`):** the plugin agent `poteto-agent` from `agents/poteto-agent.md`, namespaced at spawn as the plugin agent name. It reads poteto-mode's `SKILL.md` and Principles index in full before any work. Nested spawn is on by default to three layers.
+- **Frontend designer:** the plugin agent `frontend-designer` from `agents/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
 - **Routed workflow skills:** `how`, `why`, `interrogate`, `reflect`, and `swarm` set their own agent choice. Respect what the skill prescribes; do not override it to `poteto-agent`.
 - **Read-only seats:** a judge, cross-judge, or research seat runs on `Explore`.
 - **Nested spawn:** yes by default, three layers below main (`CLAUDE_CODE_MAX_SUBAGENT_DEPTH` changes it; `1` disables). A subagent definition needs `Agent` in its `tools` to spawn. At the limit, the leaf does the work itself.
