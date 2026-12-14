@@ -203,6 +203,62 @@ def agent_parity(root: Path) -> list[str]:
     return problems
 
 
+def agent_frontmatter_name(path: Path) -> str | None:
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError):
+        return None
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        return None
+    for line in lines[1:lines[1:].index("---") + 1]:
+        match = re.match(r"^name\s*:\s*(.+?)\s*$", line)
+        if match:
+            return match.group(1).strip("'\"")
+    return None
+
+
+def kimi_agent_registration(root: Path, snapshots) -> list[str]:
+    # A source profile under agents/source/ that the Kimi manifest's agents
+    # directory does not register is a silently unregistered agent.
+    source_dir = root / "agents" / "source"
+    source_paths = sorted(source_dir.glob("*.md")) if source_dir.is_dir() else []
+    if not source_paths:
+        return []
+    declared = {name for path in source_paths if (name := agent_frontmatter_name(path))}
+    if not declared:
+        return []
+    manifest = next((s for s in snapshots if s.path.name == "kimi.plugin.json"), None)
+    if manifest is None:
+        return [f"kimi.plugin.json: missing, but agents/source/ declares profiles: {', '.join(sorted(declared))}"]
+    try:
+        data = json.loads(manifest.original)
+    except ValueError:
+        return []
+    agents_value = data.get("agents")
+    relative = manifest.path.relative_to(root)
+    if not isinstance(agents_value, str) or not agents_value.strip():
+        return [f"{relative}: agents must be a local path string to register the agents/source/ profiles"]
+    agent_dir = root / agents_value
+    registered = set()
+    if agent_dir.is_dir():
+        registered = {name for path in sorted(agent_dir.glob("*.md"))
+                      if (name := agent_frontmatter_name(path))}
+    return [f"{relative}: agents {agents_value!r} does not register source profile {name}"
+            for name in sorted(declared - registered)]
+
+
+def generated_agents(root: Path) -> list[str]:
+    generator = root / "scripts" / "generate-agents"
+    if not generator.is_file():
+        return []
+    process = subprocess.run([sys.executable, str(generator), "--check", "--root", str(root)],
+                             capture_output=True, text=True)
+    if process.returncode == 0:
+        return []
+    detail = process.stderr.strip() or process.stdout.strip() or f"exit {process.returncode}"
+    return [f"scripts/generate-agents --check failed: {detail}"]
+
+
 def profile_contract(root: Path) -> list[str]:
     # The Kimi profile alone carries the sections the adapter contract depends
     # on; other harness profiles keep their own shape. A pack with no Kimi
@@ -233,12 +289,35 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         for key in ("hooks", "skills", "agents", "rules", "systemPromptPath", "logo"):
             if key not in data:
                 continue
-            if not isinstance(data[key], str):
-                errors.append(f"{snapshot.path.relative_to(root)}: expected local string {key}")
+            value = data[key]
+            allows_list = key in ("agents", "skills")
+            if isinstance(value, str):
+                entries = [value]
+            elif allows_list and isinstance(value, list):
+                if not value:
+                    errors.append(f"{snapshot.path.relative_to(root)}: {key} list must not be empty")
+                    continue
+                entries = value
+            else:
+                expected = "local string or list of strings" if allows_list else "local string"
+                errors.append(f"{snapshot.path.relative_to(root)}: expected {expected} {key}")
                 continue
-            target = root / data[key]
-            if not target.resolve().is_relative_to(root) or not target.exists():
-                errors.append(f"{snapshot.path.relative_to(root)}: invalid local {key} {data[key]!r}")
+            for entry in entries:
+                if not isinstance(entry, str) or not entry.strip():
+                    errors.append(f"{snapshot.path.relative_to(root)}: expected nonempty local path string in {key}")
+                    continue
+                target = root / entry
+                if not target.resolve().is_relative_to(root) or not target.exists():
+                    errors.append(f"{snapshot.path.relative_to(root)}: invalid local {key} {entry!r}")
+        if "sessionStart" in data:
+            session_start = data["sessionStart"]
+            skill = session_start.get("skill") if isinstance(session_start, dict) else None
+            if not isinstance(skill, str) or not skill.strip():
+                errors.append(f"{snapshot.path.relative_to(root)}: sessionStart needs a nonempty string skill")
+            else:
+                target = root / "skills" / skill / "SKILL.md"
+                if not target.resolve().is_relative_to(root) or not target.exists():
+                    errors.append(f"{snapshot.path.relative_to(root)}: sessionStart skill {skill!r} has no skills/{skill}/SKILL.md")
     process = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached"], capture_output=True, text=True)
     if process.returncode:
         raise ReleaseError(f"cannot inspect tracked archive boundaries: {process.stderr.strip()}")
@@ -297,6 +376,8 @@ def check(root: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{name}: {error}")
     errors.extend(profile_contract(root))
     errors.extend(agent_parity(root))
+    errors.extend(kimi_agent_registration(root, snapshots))
+    errors.extend(generated_agents(root))
     if (root / "references" / "frozen-skills.tsv").exists():
         errors.extend(check_frozen_skills(root))
     elif root.resolve() == Path(__file__).resolve().parents[1]:

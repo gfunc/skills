@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""generate-agents: write the per-harness agent profiles from agents/source/.
+
+agents/source/*.md holds one canonical body per agent. agents/source/harnesses.json
+holds the host config: the output directory and extension per harness, the
+plugin-sections flag, and per-agent frontmatter additions, run-mode wording,
+and Codex model and effort. The generator overwrites the
+committed outputs under agents/kimi/, agents/claude/, agents/cursor/,
+agents/pi/, and codex-agents/ deterministically; --check verifies them
+without writing and names every missing, stale, or unexpected generated file.
+"""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+
+SOURCE_DIR = "agents/source"
+GENERATED_SUFFIXES = (".md", ".toml")
+
+
+class SourceError(Exception):
+    pass
+
+
+def split_frontmatter(text: str, label: str) -> tuple[dict, str]:
+    lines = text.split("\n")
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        raise SourceError(f"{label}: missing frontmatter delimiters")
+    end = lines[1:].index("---") + 1
+    fields = {}
+    for line in lines[1:end]:
+        if not line.strip():
+            continue
+        if ":" not in line:
+            raise SourceError(f"{label}: unparsable frontmatter line {line!r}")
+        key, value = line.split(":", 1)
+        fields[key.strip()] = value.strip()
+    for key in ("name", "description"):
+        if not fields.get(key):
+            raise SourceError(f"{label}: missing {key} in frontmatter")
+    return fields, "\n".join(lines[end + 1:])
+
+
+def yaml_scalar(value) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    text = str(value)
+    needs_quotes = (
+        text == ""
+        or text != text.strip()
+        or ": " in text
+        or text.endswith(":")
+        or " #" in text
+        or text[:1] in "&*!|>%@`\"'[]{},-"
+    )
+    if needs_quotes:
+        return json.dumps(text, ensure_ascii=False)
+    return text
+
+
+def toml_string(text: str) -> str:
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def toml_multiline(text: str) -> str:
+    body = text.replace("\\", "\\\\").replace('"', '\\"')
+    return '"""\n' + body + '"""'
+
+
+def apply_inline_placeholders(body: str, self_path: str, skills_prefix: str) -> str:
+    body = body.replace("{self_path}", self_path)
+    return body.replace("{skills_prefix}", skills_prefix)
+
+
+def apply_line_placeholders(body: str, harness_cfg: dict, agent_cfg: dict) -> str:
+    out = []
+    lines = body.split("\n")
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if line == "{plugin_sections}":
+            if harness_cfg.get("plugin_sections"):
+                out.append("${plugin_sections}")
+            else:
+                index += 2 if lines[index + 1:index + 2] == [""] else 1
+                continue
+        elif line == "{run_mode}":
+            text = agent_cfg.get("run_mode", "")
+            if text:
+                out.append(text)
+            else:
+                index += 2 if lines[index + 1:index + 2] == [""] else 1
+                continue
+        else:
+            out.append(line)
+        index += 1
+    return "\n".join(out)
+
+
+def render_body(body: str, harness_cfg: dict, agent_cfg: dict, agent_name: str) -> str:
+    extension = harness_cfg["extension"]
+    output_dir = harness_cfg["output_dir"]
+    self_path = f"`<plugin-root>/{output_dir}/{agent_name}.{extension}`"
+    parts = output_dir.split("/")
+    skills_prefix = "/".join([".."] * len(parts)) + "/skills"
+    body = apply_inline_placeholders(body, self_path, skills_prefix)
+    body = apply_line_placeholders(body, harness_cfg, agent_cfg)
+    return body.strip("\n") + "\n"
+
+
+def render_markdown(name: str, fields: dict, additions: dict, body: str) -> str:
+    lines = ["---", f"name: {yaml_scalar(name)}", f"description: {yaml_scalar(fields['description'])}"]
+    for key, value in additions.items():
+        lines.append(f"{key}: {yaml_scalar(value)}")
+    lines.extend(["---", "", body.rstrip("\n")])
+    return "\n".join(lines) + "\n"
+
+
+def render_toml(name: str, fields: dict, agent_cfg: dict, body: str) -> str:
+    lines = []
+    lines.append(f"name = {toml_string(name)}")
+    lines.append(f"description = {toml_string(fields['description'])}")
+    if agent_cfg.get("model"):
+        lines.append(f"model = {toml_string(agent_cfg['model'])}")
+    if agent_cfg.get("effort"):
+        lines.append(f"model_reasoning_effort = {toml_string(agent_cfg['effort'])}")
+    lines.append("developer_instructions = " + toml_multiline(body))
+    return "\n".join(lines) + "\n"
+
+
+def expected_outputs(root: Path) -> dict[str, str]:
+    source_dir = root / SOURCE_DIR
+    config_path = source_dir / "harnesses.json"
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as error:
+        raise SourceError(f"{config_path.relative_to(root)}: {error}") from error
+    harnesses = config.get("harnesses")
+    if not isinstance(harnesses, dict) or not harnesses:
+        raise SourceError(f"{config_path.relative_to(root)}: harnesses must be a nonempty object")
+    sources = []
+    for path in sorted(source_dir.glob("*.md")):
+        fields, body = split_frontmatter(path.read_text(encoding="utf-8"), path.relative_to(root))
+        sources.append((fields["name"], fields, body))
+    if not sources:
+        raise SourceError(f"{SOURCE_DIR}: no canonical agent sources")
+    names = {name for name, _, _ in sources}
+    outputs = {}
+    for harness_name, harness_cfg in harnesses.items():
+        if not isinstance(harness_cfg, dict):
+            raise SourceError(f"harness {harness_name}: config must be an object")
+        output_dir = harness_cfg.get("output_dir")
+        extension = harness_cfg.get("extension")
+        if not isinstance(output_dir, str) or not output_dir or not isinstance(extension, str) \
+                or extension.lstrip(".") not in ("md", "toml"):
+            raise SourceError(f"harness {harness_name}: needs an output_dir and an md/toml extension")
+        agent_cfgs = harness_cfg.get("agents")
+        if not isinstance(agent_cfgs, dict):
+            raise SourceError(f"harness {harness_name}: agents must be an object keyed by agent name")
+        unknown = set(agent_cfgs) - names
+        if unknown:
+            raise SourceError(f"harness {harness_name}: agents config names unknown agents {sorted(unknown)}")
+        for name, fields, body in sources:
+            agent_cfg = agent_cfgs.get(name)
+            if agent_cfg is None:
+                raise SourceError(f"harness {harness_name}: missing agents config for {name}")
+            if not isinstance(agent_cfg, dict):
+                raise SourceError(f"harness {harness_name}/{name}: agents config must be an object")
+            rendered = render_body(body, harness_cfg, agent_cfg, name)
+            relative = f"{output_dir}/{name}.{extension}"
+            if extension.lstrip(".") == "toml":
+                outputs[relative] = render_toml(name, fields, agent_cfg, rendered)
+            else:
+                outputs[relative] = render_markdown(name, fields, agent_cfg.get("frontmatter", {}), rendered)
+    return outputs
+
+
+def generated_dirs(root: Path, outputs: dict[str, str]) -> list[str]:
+    return sorted({os.path.dirname(relative) for relative in outputs})
+
+
+def expected_names(outputs: dict[str, str]) -> set[str]:
+    return {os.path.basename(relative) for relative in outputs}
+
+
+def drift(root: Path, outputs: dict[str, str]) -> list[str]:
+    problems = []
+    for relative, content in outputs.items():
+        path = root / relative
+        if not path.is_file():
+            problems.append(f"missing: {relative}")
+        elif path.read_text(encoding="utf-8") != content:
+            problems.append(f"stale: {relative} (content differs from agents/source)")
+    names = expected_names(outputs)
+    for directory in generated_dirs(root, outputs):
+        dir_path = root / directory
+        if not dir_path.is_dir():
+            continue
+        for entry in sorted(dir_path.iterdir()):
+            if entry.is_file() and entry.suffix in GENERATED_SUFFIXES and entry.name not in names:
+                problems.append(f"unexpected: {entry.relative_to(root).as_posix()} (not a generated output)")
+    return problems
+
+
+def write_outputs(root: Path, outputs: dict[str, str]) -> list[str]:
+    removed = []
+    for directory in generated_dirs(root, outputs):
+        dir_path = root / directory
+        dir_path.mkdir(parents=True, exist_ok=True)
+        names = expected_names(outputs)
+        for entry in sorted(dir_path.iterdir()):
+            if entry.is_file() and entry.suffix in GENERATED_SUFFIXES and entry.name not in names:
+                entry.unlink()
+                removed.append(entry.relative_to(root).as_posix())
+    for relative, content in outputs.items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(content)
+    return removed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="verify the generated outputs without writing")
+    parser.add_argument("--root", help="repository root (default: the checkout this script lives in)")
+    args = parser.parse_args()
+    root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parents[1]
+    try:
+        outputs = expected_outputs(root)
+    except (OSError, UnicodeError, SourceError) as error:
+        print(f"generate-agents: {error}", file=sys.stderr)
+        return 1
+    if args.check:
+        problems = drift(root, outputs)
+        for problem in problems:
+            print(f"generate-agents: {problem}", file=sys.stderr)
+        if problems:
+            return 1
+        print(f"OK {len(outputs)} generated agent outputs current")
+        return 0
+    try:
+        removed = write_outputs(root, outputs)
+    except OSError as error:
+        print(f"generate-agents: write failed: {error}", file=sys.stderr)
+        return 1
+    for relative in sorted(removed):
+        print(f"removed stale {relative}")
+    print(f"OK wrote {len(outputs)} generated agent outputs")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -8,7 +8,7 @@ pi-coding-agent: package-native install with no manifest required, no stock suba
 - **Parallel spawn:** extension-dependent. With the example extension, one child process runs per tool call; with no extension, there is no spawn mechanism.
 - **Fresh child inherits parent context:** no. Each child is a separate `pi` process with its own session (`--no-session`); the parent passes the profile path, role-prompt path, and inputs explicitly.
 
-Agents are not package resources — a package cannot declare `agents/` — so distributing role agents needs a second install step into `~/.pi/agent/agents/` or a custom extension.
+Agents are not package resources — a package cannot declare `agents/` — so distributing role agents needs a second install step into `~/.pi/agent/agents/` or a custom extension. The pack ships `agents/pi/*.md` as generated copies of the canonical agent bodies (see `scripts/generate-agents` and `agents/source/`) for exactly that manual install step; they carry only the Pi-valid `name` and `description` frontmatter fields.
 
 - **Spawn bound:** no stock spawn bound; the first-party subagent extension enforces its own timeout where it sets one. Pass `unlimited` to the plan checker.
 
