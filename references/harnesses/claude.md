@@ -8,7 +8,7 @@ Claude Code: plugin-native install with namespaced skills, Markdown subagents wi
 - **Parallel spawn:** yes. Independent `Agent` calls run concurrently.
 - **Fresh child inherits parent context:** no. A subagent does not inherit the parent's conversation or loaded skills; the parent passes the profile path, role-prompt path, and inputs explicitly. Subagents can spawn their own subagents: nesting is on by default, up to three layers below main, and a subagent definition needs `Agent` in its `tools` to spawn.
 
-Plugin `agents/` at the plugin root loads and is namespaced under the plugin name at the lowest precedence; project `.claude/agents/` and user `~/.claude/agents/` override it. The pack's `agents/*.md` carry `background: true`.
+Plugin `agents/` at the plugin root loads and is namespaced under the plugin name at the lowest precedence; project `.claude/agents/` and user `~/.claude/agents/` override it. Claude Code recursively discovers every `.md` under the plugin's `agents/` directory, so the pack keeps the generated Claude copies in root `agents/*.md` (with `background: true`) and all non-Claude outputs under `harness-agents/`, outside that discovery.
 
 - **Spawn bound:** no wall-clock spawn bound is documented for `Agent`; a child runs to completion or its own failure. Pass `unlimited` to the plan checker.
 

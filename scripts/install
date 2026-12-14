@@ -177,6 +177,14 @@ PY
     echo "managed copy missing kimi.plugin.json"
     return 1
   }
+  # The generated Kimi agent profiles are part of the managed copy: a missing
+  # one silently unregisters that delegate.
+  for agent in poteto-agent comment-sicko frontend-designer; do
+    [ -f "$managed/harness-agents/kimi/$agent.md" ] || {
+      echo "managed copy missing harness-agents/kimi/$agent.md"
+      return 1
+    }
+  done
   verify_copy_root "$managed" || return 1
   python3 - "$registry" "$managed" <<'PY'
 import datetime, json, os, sys

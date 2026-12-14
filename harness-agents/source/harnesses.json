@@ -1,0 +1,114 @@
+{
+  "harnesses": {
+    "kimi": {
+      "output_dir": "harness-agents/kimi",
+      "extension": "md",
+      "plugin_sections": true,
+      "agents": {
+        "poteto-agent": {
+          "frontmatter": {
+            "subagents": "coder, explore, plan, comment-sicko"
+          },
+          "run_mode": "**Run mode.** On Kimi neither frontmatter background field is recognized; the caller's `run_in_background` governs and defaults to false. Callers pass `true` outside Goal and Tower modes per the Kimi profile."
+        },
+        "comment-sicko": {
+          "frontmatter": {
+            "disallowedTools": "Agent, AgentSwarm",
+            "subagents": ""
+          },
+          "run_mode": ""
+        },
+        "frontend-designer": {
+          "frontmatter": {},
+          "run_mode": ""
+        }
+      }
+    },
+    "claude": {
+      "output_dir": "agents",
+      "extension": "md",
+      "plugin_sections": false,
+      "agents": {
+        "poteto-agent": {
+          "frontmatter": {
+            "background": true
+          },
+          "run_mode": "**Run mode.** On Claude subagents run in the background by default and the profile names no per-call foreground parameter, so the completion notification is the result and the parent does not poll."
+        },
+        "comment-sicko": {
+          "frontmatter": {},
+          "run_mode": ""
+        },
+        "frontend-designer": {
+          "frontmatter": {},
+          "run_mode": ""
+        }
+      }
+    },
+    "cursor": {
+      "output_dir": "harness-agents/cursor",
+      "extension": "md",
+      "plugin_sections": false,
+      "agents": {
+        "poteto-agent": {
+          "frontmatter": {
+            "is_background": true
+          },
+          "run_mode": "**Run mode.** On Cursor whether the `Task` `run_in_background` parameter overrides the `is_background` frontmatter is unverified."
+        },
+        "comment-sicko": {
+          "frontmatter": {},
+          "run_mode": ""
+        },
+        "frontend-designer": {
+          "frontmatter": {},
+          "run_mode": ""
+        }
+      }
+    },
+    "pi": {
+      "output_dir": "harness-agents/pi",
+      "extension": "md",
+      "plugin_sections": false,
+      "agents": {
+        "poteto-agent": {
+          "frontmatter": {},
+          "run_mode": "**Run mode.** On Pi the subagent extension spawns a separate `pi` process per agent; there is no background flag."
+        },
+        "comment-sicko": {
+          "frontmatter": {},
+          "run_mode": ""
+        },
+        "frontend-designer": {
+          "frontmatter": {},
+          "run_mode": ""
+        }
+      }
+    },
+    "codex": {
+      "output_dir": "codex-agents",
+      "extension": "toml",
+      "plugin_sections": false,
+      "agents": {
+        "poteto-agent": {
+          "frontmatter": {},
+          "run_mode": "",
+          "model": "gpt-6.1-sol",
+          "effort": "medium"
+        },
+        "comment-sicko": {
+          "frontmatter": {},
+          "run_mode": "",
+          "model": "gpt-6-sol",
+          "effort": "high"
+        },
+        "frontend-designer": {
+          "frontmatter": {},
+          "run_mode": "",
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        }
+      }
+    }
+  }
+}

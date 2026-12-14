@@ -1,13 +1,16 @@
 {
   "name": "gfunc-skills",
   "description": "gfunc's own agent stack: original pstack vendored, with the wayfinder planning chain and a design-craft reference surface. Three front doors (/poteto-mode, /wayfinder, /prototype).",
-  "version": "0.10.6",
+  "version": "0.10.7",
   "author": {
     "name": "gfunc"
   },
   "license": "MIT",
   "skills": "./skills/",
-  "agents": "./agents/",
+  "agents": "./harness-agents/kimi/",
   "skillInstructions": "Kimi Code harness: read `references/harnesses/kimi.md` under the installed plugin root before harness-dependent work. Its Tower mode section governs Tower runs; only the operator enables Tower with `/tower on`.",
-  "systemPromptPath": "./references/adapters/kimi.md"
+  "systemPromptPath": "./references/adapters/kimi.md",
+  "sessionStart": {
+    "skill": "poteto-mode"
+  }
 }

@@ -26,7 +26,7 @@ harness_prepare() {
 EOF
   # Agents are not package resources (research 12 S4.6): copy them into the
   # agent dir for parity with the codex install step.
-  cp /pack/agents/*.md "$PI_CODING_AGENT_DIR/agents/" 2>/dev/null || true
+  cp /pack/harness-agents/pi/*.md "$PI_CODING_AGENT_DIR/agents/" 2>/dev/null || true
 }
 
 # pi_neg_config <dir> — config root for a package loaded via `pi -e`.

@@ -2,11 +2,12 @@
 # lib-kimi.sh: load/context/negative/smoke/transcript stages for kimi-code 2.3.0.
 #
 # The production adapter is the manifest's systemPromptPath
-# (./references/adapters/kimi.md). The no-key surface is the mock model
-# request: the adapter line must be present in the system message, and the
-# named profile must exist in the managed copy. The old test-only
-# sessionStart.skill overlay is gone; nothing here edits the installed
-# manifest to make the proof pass.
+# (./references/adapters/kimi.md), and the manifest's sessionStart.skill
+# injects the poteto-mode skill at session start. The no-key surface is the
+# mock model request: the adapter line must be present in the system message,
+# the production <plugin_session_start block must name poteto-mode, and the
+# named profile must exist in the managed copy. Nothing here edits the
+# installed manifest to make the proof pass.
 
 harness_prepare() {
   export KIMI_CODE_HOME="$HOME/.kimi-code"
@@ -78,7 +79,7 @@ kimi_install_neg() {
 }
 
 harness_load() {
-  local ver out again before after
+  local ver out again before after listing name
   ver="$(kimi --version 2>&1 | head -1)"
   out="$OUT/kimi-inventory.txt"
   if ! kimi_listing_for "$KIMI_CODE_HOME" "$out"; then
@@ -92,7 +93,16 @@ harness_load() {
   fi
   after="$(sha256sum "$KIMI_CODE_HOME/plugins/installed.json" | awk '{print $1}')"
   [ "$before" = "$after" ] || { fail load "reinstall changed installed.json"; return; }
-  ok load "cli=$ver; inventory valid; reinstall idempotent ($(sed -n '2p' "$out"))"
+  # Registered profiles: an unknown --agent must error naming every registered
+  # profile, which proves the manifest's agents directory reached the CLI.
+  listing="$OUT/kimi-agent-listing.txt"
+  ( cd /pack && KIMI_CODE_HOME="$KIMI_CODE_HOME" timeout 60 kimi \
+      --agent not-an-agent -p "Reply OK" --output-format text ) >"$listing" 2>&1 || true
+  for name in poteto-agent comment-sicko frontend-designer; do
+    grep -qF "$name" "$listing" \
+      || { fail load "unknown --agent error does not list $name: $(tail -1 "$listing")"; return; }
+  done
+  ok load "cli=$ver; inventory valid; reinstall idempotent ($(sed -n '2p' "$out")); unknown --agent error lists all three registered profiles"
 }
 
 harness_context() {
@@ -118,25 +128,27 @@ harness_context() {
     matrix plugin-direct FAIL "adapter/profile assertion failed"
   fi
 
-  # Child pre-check: kimi --agent starts a custom agent template. A custom
-  # template must retain ${plugin_sections} (or ${base_prompt}) to receive the
-  # enabled plugin contribution; this probe is the no-key evidence for the
-  # plugin-child cell.
+  # Production session-start injection: the manifest's sessionStart.skill must
+  # appear in the same no-key mock request as a <plugin_session_start block
+  # naming poteto-mode. This is a content assertion on the request artifact,
+  # not an inventory check.
+  assert_grep context "session-start injection" "$out" "<plugin_session_start"
+  assert_grep context "session-start skill name" "$out" "poteto-mode"
+
+  # Child pre-check: kimi --agent starts a custom agent template. The template
+  # receives the plugin adapter through the ${plugin_sections} template line
+  # the generated harness-agents/kimi/poteto-agent.md retains, so the no-key
+  # --agent probe is expected to pass.
   : > /tmp/mock-llm/requests.log
   ( cd /pack && KIMI_CODE_HOME="$KIMI_CODE_HOME" timeout 180 kimi \
       --agent poteto-agent -p "Reply with exactly OK." --output-format text ) \
     >"$OUT/kimi-child-session.out" 2>&1 || true
   extract_context /tmp/mock-llm/requests.log "$OUT/kimi-child.txt"
   if grep -qF "harness=kimi" "$OUT/kimi-child.txt" 2>/dev/null; then
-    matrix plugin-child PASS "custom agent template received the plugin adapter in the no-key --agent probe"
+    matrix plugin-child PASS "custom agent template received the plugin adapter through its retained \${plugin_sections} template line"
     ok context "plugin-child: custom agent template received the adapter"
   else
-    # The live Agent spawn needs a model, so the cell is a manual gate. The
-    # no-key --agent probe starts the custom agent with no parent-supplied
-    # line, so the absence of the adapter is the expected stop condition: the
-    # agent contract requires the parent to pass the profile/harness paths.
-    matrix plugin-child MANUAL "live delegated spawn needs a model; no-key --agent probe without a parent-supplied line correctly has no adapter (child contract is parent-supplied profile/harness paths)"
-    ok context "plugin-child: manual gate; no-key custom-agent probe has no parent-supplied line, as the agent contract expects"
+    matrix plugin-child FAIL "custom agent template lost the adapter; harness-agents/kimi/poteto-agent.md must retain \${plugin_sections}"
   fi
 
   kimi_nested_reviewer_probe "$managed"
@@ -238,7 +250,7 @@ harness_smoke() {
 
 kimi_comment_sicko_contract() {
   local managed="$1"
-  python3 - "$managed/agents/poteto-agent.md" "$managed/agents/comment-sicko.md" "$managed/skills/no-comments/SKILL.md" <<'PY'
+  python3 - "$managed/harness-agents/kimi/poteto-agent.md" "$managed/harness-agents/kimi/comment-sicko.md" "$managed/skills/no-comments/SKILL.md" <<'PY'
 from pathlib import Path
 import sys
 poteto, sicko, skill = (Path(path).read_text() for path in sys.argv[1:])
