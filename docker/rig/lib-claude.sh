@@ -49,6 +49,41 @@ claude_context_probe() {
   extract_context "$out.stream.jsonl" "$out.txt"
 }
 
+# claude_init_agents_assert <stream-jsonl> — the session init event's agents
+# array must list exactly the three gfunc-skills plugin agents. Claude Code
+# recursively discovers every .md under the plugin's agents/ directory, so a
+# stray non-Claude profile there leaks extra gfunc-skills:* entries at runtime.
+claude_init_agents_assert() {
+  python3 - "$1" <<'PY'
+import json, sys
+
+expected = {
+    "gfunc-skills:poteto-agent",
+    "gfunc-skills:comment-sicko",
+    "gfunc-skills:frontend-designer",
+}
+init = None
+for line in open(sys.argv[1], encoding="utf-8"):
+    try:
+        record = json.loads(line)
+    except ValueError:
+        continue
+    if record.get("type") == "system" and record.get("subtype") == "init":
+        init = record
+if init is None:
+    print("no system/init event in stream")
+    sys.exit(1)
+listed = {name for name in init.get("agents", []) if name.startswith("gfunc-skills:")}
+missing = sorted(expected - listed)
+extras = sorted(listed - expected)
+if missing:
+    print("init agents missing: " + ", ".join(missing))
+if extras:
+    print("init agents extra: " + ", ".join(extras))
+sys.exit(1 if (missing or extras) else 0)
+PY
+}
+
 harness_context() {
   local out
 
@@ -59,6 +94,14 @@ harness_context() {
     ok context "plugin-direct: no-key SessionStart hook delivered the adapter line"
   else
     matrix plugin-direct FAIL "hook adapter/profile assertion failed"
+  fi
+
+  # Runtime agent-list contract: the init event must register exactly the
+  # three Claude profiles and nothing leaked from agents/ subdirectories.
+  if agents_report="$(claude_init_agents_assert "$OUT/claude-context.stream.jsonl" 2>&1)"; then
+    ok context "init agents array lists exactly poteto-agent, comment-sicko, frontend-designer"
+  else
+    fail context "init agents array leaked or missed a gfunc-skills profile: $agents_report"
   fi
 
   # A direct --init-only run is a second no-key surface: it exits 0 and the

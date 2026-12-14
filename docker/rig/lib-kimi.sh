@@ -137,8 +137,8 @@ harness_context() {
 
   # Child pre-check: kimi --agent starts a custom agent template. The template
   # receives the plugin adapter through the ${plugin_sections} template line
-  # the generated agents/kimi/poteto-agent.md retains, so the no-key --agent
-  # probe is expected to pass.
+  # the generated harness-agents/kimi/poteto-agent.md retains, so the no-key
+  # --agent probe is expected to pass.
   : > /tmp/mock-llm/requests.log
   ( cd /pack && KIMI_CODE_HOME="$KIMI_CODE_HOME" timeout 180 kimi \
       --agent poteto-agent -p "Reply with exactly OK." --output-format text ) \
@@ -148,7 +148,7 @@ harness_context() {
     matrix plugin-child PASS "custom agent template received the plugin adapter through its retained \${plugin_sections} template line"
     ok context "plugin-child: custom agent template received the adapter"
   else
-    matrix plugin-child FAIL "custom agent template lost the adapter; agents/kimi/poteto-agent.md must retain \${plugin_sections}"
+    matrix plugin-child FAIL "custom agent template lost the adapter; harness-agents/kimi/poteto-agent.md must retain \${plugin_sections}"
   fi
 
   kimi_nested_reviewer_probe "$managed"
@@ -250,7 +250,7 @@ harness_smoke() {
 
 kimi_comment_sicko_contract() {
   local managed="$1"
-  python3 - "$managed/agents/kimi/poteto-agent.md" "$managed/agents/kimi/comment-sicko.md" "$managed/skills/no-comments/SKILL.md" <<'PY'
+  python3 - "$managed/harness-agents/kimi/poteto-agent.md" "$managed/harness-agents/kimi/comment-sicko.md" "$managed/skills/no-comments/SKILL.md" <<'PY'
 from pathlib import Path
 import sys
 poteto, sicko, skill = (Path(path).read_text() for path in sys.argv[1:])

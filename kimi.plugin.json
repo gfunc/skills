@@ -7,7 +7,7 @@
   },
   "license": "MIT",
   "skills": "./skills/",
-  "agents": "./agents/kimi/",
+  "agents": "./harness-agents/kimi/",
   "skillInstructions": "Kimi Code harness: read `references/harnesses/kimi.md` under the installed plugin root before harness-dependent work. Its Tower mode section governs Tower runs; only the operator enables Tower with `/tower on`.",
   "systemPromptPath": "./references/adapters/kimi.md",
   "sessionStart": {

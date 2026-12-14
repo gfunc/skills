@@ -1,7 +1,7 @@
 {
   "harnesses": {
     "kimi": {
-      "output_dir": "agents/kimi",
+      "output_dir": "harness-agents/kimi",
       "extension": "md",
       "plugin_sections": true,
       "agents": {
@@ -46,7 +46,7 @@
       }
     },
     "cursor": {
-      "output_dir": "agents/cursor",
+      "output_dir": "harness-agents/cursor",
       "extension": "md",
       "plugin_sections": false,
       "agents": {
@@ -67,7 +67,7 @@
       }
     },
     "pi": {
-      "output_dir": "agents/pi",
+      "output_dir": "harness-agents/pi",
       "extension": "md",
       "plugin_sections": false,
       "agents": {

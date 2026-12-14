@@ -218,9 +218,9 @@ def agent_frontmatter_name(path: Path) -> str | None:
 
 
 def kimi_agent_registration(root: Path, snapshots) -> list[str]:
-    # A source profile under agents/source/ that the Kimi manifest's agents
-    # directory does not register is a silently unregistered agent.
-    source_dir = root / "agents" / "source"
+    # A source profile under harness-agents/source/ that the Kimi manifest's
+    # agents directory does not register is a silently unregistered agent.
+    source_dir = root / "harness-agents" / "source"
     source_paths = sorted(source_dir.glob("*.md")) if source_dir.is_dir() else []
     if not source_paths:
         return []
@@ -229,7 +229,7 @@ def kimi_agent_registration(root: Path, snapshots) -> list[str]:
         return []
     manifest = next((s for s in snapshots if s.path.name == "kimi.plugin.json"), None)
     if manifest is None:
-        return [f"kimi.plugin.json: missing, but agents/source/ declares profiles: {', '.join(sorted(declared))}"]
+        return [f"kimi.plugin.json: missing, but harness-agents/source/ declares profiles: {', '.join(sorted(declared))}"]
     try:
         data = json.loads(manifest.original)
     except ValueError:
@@ -237,7 +237,7 @@ def kimi_agent_registration(root: Path, snapshots) -> list[str]:
     agents_value = data.get("agents")
     relative = manifest.path.relative_to(root)
     if not isinstance(agents_value, str) or not agents_value.strip():
-        return [f"{relative}: agents must be a local path string to register the agents/source/ profiles"]
+        return [f"{relative}: agents must be a local path string to register the harness-agents/source/ profiles"]
     agent_dir = root / agents_value
     registered = set()
     if agent_dir.is_dir():

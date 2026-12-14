@@ -180,8 +180,8 @@ PY
   # The generated Kimi agent profiles are part of the managed copy: a missing
   # one silently unregisters that delegate.
   for agent in poteto-agent comment-sicko frontend-designer; do
-    [ -f "$managed/agents/kimi/$agent.md" ] || {
-      echo "managed copy missing agents/kimi/$agent.md"
+    [ -f "$managed/harness-agents/kimi/$agent.md" ] || {
+      echo "managed copy missing harness-agents/kimi/$agent.md"
       return 1
     }
   done

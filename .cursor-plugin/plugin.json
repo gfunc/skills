@@ -29,6 +29,6 @@
     "planning"
   ],
   "skills": "./skills/",
-  "agents": "./agents/cursor/",
+  "agents": "./harness-agents/cursor/",
   "rules": "./rules/"
 }

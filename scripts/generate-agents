@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""generate-agents: write the per-harness agent profiles from agents/source/.
+"""generate-agents: write the per-harness agent profiles from harness-agents/source/.
 
-agents/source/*.md holds one canonical body per agent. agents/source/harnesses.json
+harness-agents/source/*.md holds one canonical body per agent. harness-agents/source/harnesses.json
 holds the host config: the output directory and extension per harness, the
 plugin-sections flag, and per-agent frontmatter additions, run-mode wording,
 and Codex model and effort. The generator overwrites the
-committed outputs under agents/*.md, agents/kimi/, agents/cursor/,
-agents/pi/, and codex-agents/ deterministically; --check verifies them
+committed outputs under agents/*.md (Claude profiles only; Claude Code
+recursively discovers every .md under agents/), harness-agents/kimi/,
+harness-agents/cursor/, harness-agents/pi/, and codex-agents/
+deterministically; --check verifies them
 without writing and names every missing, stale, or unexpected generated file.
 """
 
@@ -18,7 +20,7 @@ import re
 import sys
 
 
-SOURCE_DIR = "agents/source"
+SOURCE_DIR = "harness-agents/source"
 GENERATED_SUFFIXES = (".md", ".toml")
 
 
@@ -194,7 +196,7 @@ def drift(root: Path, outputs: dict[str, str]) -> list[str]:
         if not path.is_file():
             problems.append(f"missing: {relative}")
         elif path.read_text(encoding="utf-8") != content:
-            problems.append(f"stale: {relative} (content differs from agents/source)")
+            problems.append(f"stale: {relative} (content differs from harness-agents/source)")
     names = expected_names(outputs)
     for directory in generated_dirs(root, outputs):
         dir_path = root / directory

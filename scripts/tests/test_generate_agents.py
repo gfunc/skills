@@ -47,13 +47,13 @@ SOURCE_FILES = {
     ),
 }
 
-# Fixture host config mirrors the production agents/source/harnesses.json
+# Fixture host config mirrors the production harness-agents/source/harnesses.json
 # schema: one entry per harness with output path, extension, the
 # plugin-sections flag, and per-agent frontmatter and run-mode wording.
 HARNESSES = {
     "harnesses": {
         "kimi": {
-            "output_dir": "agents/kimi",
+            "output_dir": "harness-agents/kimi",
             "extension": "md",
             "plugin_sections": True,
             "agents": {
@@ -83,8 +83,8 @@ HARNESSES = {
 }
 
 EXPECTED_OUTPUTS = (
-    "agents/kimi/alpha.md",
-    "agents/kimi/beta.md",
+    "harness-agents/kimi/alpha.md",
+    "harness-agents/kimi/beta.md",
     "agents/alpha.md",
     "agents/beta.md",
     "codex-agents/alpha.toml",
@@ -139,12 +139,12 @@ class AgentFixtureCase(unittest.TestCase):
                               env=self.env, capture_output=True, text=True)
 
     def write_sources(self):
-        source = self.root / "agents" / "source"
+        source = self.root / "harness-agents" / "source"
         source.mkdir(parents=True)
         for name, text in SOURCE_FILES.items():
             (source / name).write_text(text, encoding="utf-8")
         (source / "harnesses.json").write_text(json.dumps(HARNESSES, indent=2) + "\n", encoding="utf-8")
-        self.git("add", "agents/source")
+        self.git("add", "harness-agents/source")
 
     def generator_script(self):
         source = SCRIPTS / "generate-agents"
@@ -221,11 +221,11 @@ class GeneratorTests(AgentFixtureCase):
 
     def test_check_names_modified_deleted_and_unexpected_files(self):
         self.generator()
-        alpha = self.root / "agents/kimi/alpha.md"
+        alpha = self.root / "harness-agents/kimi/alpha.md"
         alpha.write_text(alpha.read_text() + "drift\n", encoding="utf-8")
         result = self.generator("--check")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("agents/kimi/alpha.md", result.stderr)
+        self.assertIn("harness-agents/kimi/alpha.md", result.stderr)
         self.assertIn("stale", result.stderr)
         self.assertEqual(self.generator().returncode, 0)
 
@@ -236,16 +236,16 @@ class GeneratorTests(AgentFixtureCase):
         self.assertIn("agents/beta.md", result.stderr)
         self.assertIn("missing", result.stderr)
 
-        stale = self.root / "agents/kimi/extra.md"
+        stale = self.root / "harness-agents/kimi/extra.md"
         stale.write_text("unexpected\n", encoding="utf-8")
         result = self.generator("--check")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("agents/kimi/extra.md", result.stderr)
+        self.assertIn("harness-agents/kimi/extra.md", result.stderr)
         self.assertIn("unexpected", result.stderr)
 
-        keeper = self.root / "agents/kimi/keep.txt"
+        keeper = self.root / "harness-agents/kimi/keep.txt"
         keeper.write_text("not a generated file\n", encoding="utf-8")
-        notes = self.root / "agents/source/notes.txt"
+        notes = self.root / "harness-agents/source/notes.txt"
         notes.write_text("source file\n", encoding="utf-8")
         self.assertEqual(self.generator().returncode, 0)
         self.assertTrue(keeper.exists(), "write mode must keep non-generated files")
@@ -270,7 +270,7 @@ class GeneratorTests(AgentFixtureCase):
 
     def test_toml_outputs_escape_quotes_and_backslashes(self):
         import tomllib
-        source = self.root / "agents/source/beta.md"
+        source = self.root / "harness-agents/source/beta.md"
         source.write_text(source.read_text().replace(
             "Beta body.\n", 'Beta says "hi" and ends with "\\\n'), encoding="utf-8")
         self.generator()
@@ -279,17 +279,17 @@ class GeneratorTests(AgentFixtureCase):
 
     def test_markdown_outputs_resolve_placeholders_per_harness(self):
         self.generator()
-        kimi = (self.root / "agents/kimi/alpha.md").read_text()
+        kimi = (self.root / "harness-agents/kimi/alpha.md").read_text()
         self.assertIn("${plugin_sections}", kimi)
         self.assertIn("subagents: x, y", kimi)
-        self.assertIn("<plugin-root>/agents/kimi/alpha.md", kimi)
+        self.assertIn("<plugin-root>/harness-agents/kimi/alpha.md", kimi)
         self.assertIn("**Run mode.** Kimi run text.", kimi)
         self.assertNotRegex(kimi, r"(?m)^\{plugin_sections\}$")
         claude = (self.root / "agents/alpha.md").read_text()
         self.assertNotIn("plugin_sections", claude)
         self.assertIn("background: true", claude)
         self.assertIn("**Run mode.** Claude run text.", claude)
-        beta = (self.root / "agents/kimi/beta.md").read_text()
+        beta = (self.root / "harness-agents/kimi/beta.md").read_text()
         self.assertIn("disallowedTools: Agent", beta)
         self.assertNotIn("**Run mode.**", beta)
 
@@ -306,21 +306,21 @@ class ValidatePackIntegrationTests(AgentFixtureCase):
         self.write_sources()
         self.generator_script()
         self.generator()
-        alpha = self.root / "agents/kimi/alpha.md"
+        alpha = self.root / "harness-agents/kimi/alpha.md"
         alpha.write_text(alpha.read_text() + "drift\n", encoding="utf-8")
-        self.git("add", "agents")
+        self.git("add", "agents", "harness-agents")
         result = self.cli("validate-pack")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("generate-agents", result.stderr)
-        self.assertIn("agents/kimi/alpha.md", result.stderr)
+        self.assertIn("harness-agents/kimi/alpha.md", result.stderr)
 
     def test_kimi_manifest_must_register_every_source_profile(self):
         self.write_sources()
-        (self.root / "agents" / "kimi").mkdir(parents=True)
-        (self.root / "agents" / "kimi" / "alpha.md").write_text(
+        (self.root / "harness-agents" / "kimi").mkdir(parents=True)
+        (self.root / "harness-agents" / "kimi" / "alpha.md").write_text(
             "---\nname: alpha\ndescription: Alpha delegate.\n---\n# Alpha\n", encoding="utf-8")
-        self.manifest("kimi.plugin.json", agents="./agents/kimi/")
-        self.git("add", "agents")
+        self.manifest("kimi.plugin.json", agents="./harness-agents/kimi/")
+        self.git("add", "harness-agents")
         result = self.cli("validate-pack")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("beta", result.stderr)

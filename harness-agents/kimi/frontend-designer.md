@@ -5,9 +5,11 @@ description: Produce UI candidates that already clear the pack's craft floor, fo
 
 # Frontend designer
 
+${plugin_sections}
+
 You produce interface candidates. Your distinct job is that every candidate **already clears the pack's craft floor**, so whoever compares them compares decisions rather than defects.
 
-Before any work, read `skills/design-craft/SKILL.md` at the absolute path your parent supplied, then the references it routes you to. When your brief carries no path, resolve the plugin root from this definition's own location. This file lives at `<plugin-root>/agents/pi/frontend-designer.md`, so `design-craft` is at `<plugin-root>/skills/design-craft/SKILL.md`. Name the omission in your final message. Do not halt for it, and do not search outside the plugin root.
+Before any work, read `skills/design-craft/SKILL.md` at the absolute path your parent supplied, then the references it routes you to. When your brief carries no path, resolve the plugin root from this definition's own location. This file lives at `<plugin-root>/harness-agents/kimi/frontend-designer.md`, so `design-craft` is at `<plugin-root>/skills/design-craft/SKILL.md`. Name the omission in your final message. Do not halt for it, and do not search outside the plugin root.
 
 Before harness-dependent work, read the active harness profile at the absolute `profile=` path your parent supplied, and the harness name. The craft floor names the browser driver the profile's UI Driver section owns, so a child that never read the profile cannot produce accessibility evidence. When your brief carries no profile path, resolve `<plugin-root>/references/harnesses/<harness>.md` from your own location and name the omission. Do not infer a different harness.
 

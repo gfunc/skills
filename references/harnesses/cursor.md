@@ -8,7 +8,7 @@ Cursor: cloud and local agents through the `Task` tool, the `/loop` scheduler, a
 - **Parallel spawn:** yes. Background `Task` calls run concurrently.
 - **Fresh child inherits parent context:** no. Cloud and local children start fresh; the parent passes the profile line, role-prompt path, and inputs explicitly. A cloud child cannot read a local absolute path, so pass content or a repo-relative reference.
 
-The dashboard and Origin are the liveness surface for cloud agents. The pack's generated copies in `agents/cursor/*.md` register as named subagent types where the pack's agents directory is installed; elsewhere spawn a general subagent whose prompt starts by reading the persona file. Custom subagent frontmatter also supports `readonly` and `is_background`.
+The dashboard and Origin are the liveness surface for cloud agents. The pack's generated copies in `harness-agents/cursor/*.md` register as named subagent types where the pack's agents directory is installed; elsewhere spawn a general subagent whose prompt starts by reading the persona file. Custom subagent frontmatter also supports `readonly` and `is_background`.
 
 - **Spawn bound:** no wall-clock spawn bound is documented for `Task`; cloud agents carry their own session limits. Pass `unlimited` to the plan checker.
 
@@ -74,7 +74,7 @@ None is required by the pack. A missing runtime stops only the step or lane that
 poteto-mode resolves its delegates through this mapping. The chat that receives `/poteto-mode` runs the playbook and owns every spawn. Resolution order: a named plugin agent, then the profile's general type, then the main-agent fallback, then sequential/degraded with disclosure. Every Cursor row is documented only; `cursor-agent` was not installed for the research.
 
 - **Execution delegate (`poteto-agent`):** the plugin agent from the `.cursor-plugin/plugin.json` `agents` path, selected as a `Task` type. It reads poteto-mode's `SKILL.md` and Principles index in full before any work. Nesting reaches one extra level since Cursor 2.5; the grandchildren are leaves.
-- **Frontend designer:** the plugin agent `frontend-designer` from `agents/cursor/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
+- **Frontend designer:** the plugin agent `frontend-designer` from `harness-agents/cursor/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
 - **Routed workflow skills:** `how`, `why`, `interrogate`, `reflect`, and `swarm` set their own agent choice. Respect what the skill prescribes; do not override it to `poteto-agent`.
 - **Nested spawn:** one extra level (main -> child -> grandchild-leaf). The documented fallback at the limit is the leaf doing the work or the main agent making more direct `Task` calls; treat that as inference, not a documented contract.
 - **Parallel spawn:** yes.
