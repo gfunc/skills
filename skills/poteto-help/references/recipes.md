@@ -30,6 +30,8 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/poteto-mode write a tutorial for how i would use <new package> first. then /teach me why it beats the current one.`
 - `ask /arena for a second opinion on this thread and our approach.`
 - `/poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.`
+- `/poteto-mode blueprint this spec: <spec path or issue URL>.`
+- `/poteto-mode blueprint this change in <repos>. produce the design doc, technical solution doc, and plan for my review before autopilot.`
 - `/poteto-mode plan the migration of <library> to <target>. small verifiable PRs. the result must match the original exactly, bugs included.`
 
 ## Review and ship

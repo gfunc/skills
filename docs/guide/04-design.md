@@ -110,7 +110,9 @@ pstack has no planning skill, on purpose. When you do want a written plan, ask f
 /poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.
 ```
 
-The [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and it names which execution playbook should run it next.
+The [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and execution starts on your explicit go.
+
+For a confirmed spec, `/poteto-mode` routes a multi-phase, cross-cutting, multi-repository, unattended, or design-unclear spec to Blueprint automatically, or say `blueprint this spec` to name it. Blueprint runs `figure-it-out`, then `architect` for boundary-crossing decisions and `arena` for a large or contested design when needed. It writes the design doc, technical solution doc, and implementation plan together as one review packet in the effort tree and stops for approval before implementation or autopilot. The manual sequence is `/wayfinder` → `/to-spec` → `/poteto-mode`.
 
 For a migration, state the bar in the prompt:
 

@@ -93,15 +93,15 @@ D can start on a checked combination of B and C. In the default example, D's own
 
 ## Run a large spec across repositories
 
-Give the coordinator the spec and the acceptance criteria. [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) designs the work. The [Multi-phase plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md) records which units can start together and how to deliver them.
+Give the coordinator the spec and the acceptance criteria. After `/to-spec` publishes the spec, `/poteto-mode` routes a large, cross-cutting, multi-repository, unattended, or design-unclear spec to Blueprint automatically, or `blueprint this spec` names it. Blueprint runs `figure-it-out`, `architect`, and `arena` when needed, then writes the design doc, technical solution doc, and [Multi-phase plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md) as one review packet. Approve that packet before implementation or autopilot.
 
 **Plan first.**
 
 ```text
-/poteto-mode Read <spec> and inspect the repositories. Plan the full program.
+/poteto-mode blueprint this spec: <spec path or issue URL>. inspect the repositories. Plan the full program.
 Show which checked interface versions unlock independent work, how to run the verification baseline, and who integrates each repository.
 Use one integration PR per repository targeting <base>. I will land them.
-Limit the whole run to two concurrent subagents. Save the plan and stop for approval.
+Limit the whole run to two concurrent subagents. Save the design doc, technical solution doc, and plan and stop for approval.
 ```
 
 **After approval.**
