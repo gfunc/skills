@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker is resolved per repo: a repo may commit `docs/issue-tracker.md` saying which tracker it uses. Absent that file, use this stack's default, `references/trackers/local-markdown.md` (the GitHub and GitLab variants live beside it). That path is relative to the stack root, two directories up from this skill file, so when running from anywhere else resolve the stack root from this file's location first. This stack has no triage labels; the Blueprint review packet plus the operator's plan confirmation is the handoff to execution.
+The issue tracker is resolved per repo: a repo may commit `docs/issue-tracker.md` saying which tracker it uses. Absent that file, use this stack's default, `references/trackers/local-markdown.md` (the GitHub and GitLab variants live beside it). That path is relative to the stack root, two directories up from this skill file, so when running from anywhere else resolve the stack root from this file's location first. This stack has no triage labels; the plan file plus the operator's plan confirmation is the handoff to execution.
 
 ## Process
 
@@ -18,7 +18,7 @@ Check with the user that these seams match their expectations.
 
 3. Before writing, deepen the spec without widening it. Name what a top professional in the field would do here that the user did not ask for, the raw material they would start from instead of digested summaries, the specific methods and tools they would use, and what other than you or the user would show the result is right. Put settled answers in Implementation Decisions and Testing Decisions. Record unresolved gaps under Further Notes as open questions for the user, and note choices an experiment can settle as prototype questions. Leave product or preference choices to the user. Write the spec using the template below. Confirm the finished spec with the user — this is the chain's first human gate — then publish it to the project issue tracker. When an existing matching effort tree is named or found, publish into it instead of minting a new one.
 
-4. Publish the spec and stop. The next manual step is `/poteto-mode` with the spec path or issue URL. For a small bounded change, `/poteto-mode` uses its matching implementation playbook. For a multi-phase, cross-cutting, multi-repository, unattended, or design-unclear spec, `/poteto-mode` selects the Blueprint playbook automatically, or the operator can say `blueprint this spec`. Blueprint runs `figure-it-out` Phase A and Phase B, settles architecture with `architect` or `arena` when needed, writes the design doc and technical solution doc, uses `multi-phase-plan` to write the implementation plan, and stops for operator approval. Do not implement or auto-continue into `multi-phase-plan` from this skill.
+4. Publish the spec and stop. The next manual step is `/poteto-mode` with the spec path or issue URL. For a multi-phase, cross-cutting, multi-repository, unattended, or design-unclear spec, `/poteto-mode` routes to `figure-it-out`, also invoked as `blueprint this spec` or `blueprint`. For a small bounded change, `/poteto-mode` uses its matching implementation playbook. Do not implement from this skill.
 
 <spec-template>
 

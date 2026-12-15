@@ -7,4 +7,4 @@ description: "Sketch types, signatures, and module structure before code, then s
 
 Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 
-For a large or contested design, invoke the **arena** skill automatically instead of sketching alone. Consider it large or contested when two or more materially different shapes exist, the design has high reversal cost or blast radius, or the decision is contested. For a smaller boundary-crossing decision, sketch two shapes and pick one. Record why `arena` ran or was skipped.
+For a large or contested design, run the **arena** skill instead of sketching alone.

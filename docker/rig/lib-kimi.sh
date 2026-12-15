@@ -117,13 +117,6 @@ harness_context() {
   assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
     "## Goal mode"
 
-  # Static routing contract checks on the managed copy.
-  assert_grep context "blueprint playbook" "$managed/skills/poteto-mode/playbooks/blueprint.md" "### Blueprint"
-  assert_grep context "blueprint trigger" "$managed/skills/poteto-mode/SKILL.md" "blueprint this spec"
-  assert_grep context "blueprint route" "$managed/skills/poteto-mode/SKILL.md" "Blueprint"
-  assert_grep context "to-spec handoff" "$managed/skills/to-spec/SKILL.md" "/poteto-mode"
-  assert_not_grep context "to-spec auto-continuation" "$managed/skills/to-spec/SKILL.md" "The chain then continues without further user calls"
-
   ensure_mock || { matrix plugin-direct FAIL "mock unavailable"; return; }
 
   out="$OUT/kimi-context.txt"

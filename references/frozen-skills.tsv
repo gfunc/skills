@@ -5,7 +5,7 @@
 #   skills/learn/ 6 files (SKILL.md and agents/openai.yaml changed, adapted from productivity/teach
 #     with teach renamed to learn to avoid pstack's teach; the four *-FORMAT.md files are byte-identical)
 #   skills/to-spec/ 2 files (SKILL.md changed: tracker-doc resolution, spec confirmation, harness
-#     section, the 2026-12-14 prompt-shaping integration, and the 2026-12-15 Blueprint handoff; agents/openai.yaml byte-identical)
+#     section, the 2026-12-14 prompt-shaping integration, and the 2026-12-15 figure-it-out handoff; agents/openai.yaml byte-identical)
 #   skills/wayfinder/ 2 files (SKILL.md changed: tracker-doc resolution, harness section, the
 #     2026-11-17 operator-approved reflect adaptations — principle-grounded resolutions, incumbent
 #     surfaces as frontier roots, standing-preference Notes, tracker handle, invoke-a-skill wording,
@@ -39,10 +39,9 @@
 #   restates the loose idea and disambiguates candidate problems and expert terms before naming
 #   the destination. to-spec runs a sharpen audit before writing the spec and records unresolved
 #   gaps as open questions. Hashes re-frozen to the adapted content.
-# 2026-12-15: operator-approved Blueprint routing. to-spec stops after spec publication and hands
-#   off to /poteto-mode; for a qualifying spec the Blueprint playbook runs figure-it-out, architect,
-#   and arena when needed and produces a design doc, technical solution doc, and plan for approval.
-#   Hashes re-frozen to the adapted content.
+# 2026-12-15: operator-approved Blueprint alias. to-spec stops after spec publication and hands
+#   off to /poteto-mode, where figure-it-out is also invoked as blueprint this spec. Hashes
+#   re-frozen to the adapted content.
 # Gfunc addition: skills/playwright-cli is not a Matt Pocock port.
 # Gfunc addition: skills/improve-codebase-architecture and skills/grill-with-docs are adapted from
 #   the same source, not frozen: their SKILL.md files are rewritten for this pack and carry no hash here.
@@ -67,7 +66,7 @@ skills/research/SKILL.md	985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf
 skills/research/agents/openai.yaml	9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
 skills/to-questionnaire/SKILL.md	06c0316bbb0b7bc5122591956be624f3802a3cc221137dad593e8c695d88b17d
 skills/to-questionnaire/agents/openai.yaml	9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2
-skills/to-spec/SKILL.md	60a1a921ed7c44efe71bea5521df6bc71b29717d2401c8e4c3f24b02753dd916
+skills/to-spec/SKILL.md	3d6c2ae68c7808089be9ab2c513701d921165f256d6f24fbbca6a3065d58ddfb
 skills/to-spec/agents/openai.yaml	1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb
 skills/wayfinder/SKILL.md	33f2807be8cf552545462e1bfd49e248fc18804e846fe093743f818a732aef5e
 skills/wayfinder/agents/openai.yaml	88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
