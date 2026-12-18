@@ -182,7 +182,7 @@ check it against the rules instead, one by one.
 `open taste/<slug>/index.html` (`xdg-open` on Linux, `start` on Windows). Reply in under 12 lines:
 the path, the Feels line, the palette in a line, the fonts, the other pieces, font swaps, what was
 read by eye or could not be captured. Note that the upstream refine-taste skill is not bundled in
-this pack and that the user can comment on the canvas to steer it.
+this pack.
 
 If the repo has a `CLAUDE.md` or `AGENTS.md` without a line about `taste/`, offer (don't write
 unasked) to add: `Before UI work, read the canvas in taste/<slug>: its :root values, header rules
