@@ -110,7 +110,7 @@ This skill is harness-neutral apart from spawning. "Invoke a skill" means your h
 
 ## Invocation
 
-Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
+Three modes. In the two map modes, **never resolve more than one ticket per session**, with the exception of research tickets.
 
 ### Chart the map
 
@@ -134,3 +134,11 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+
+### Audit an existing product
+
+User invokes with an existing product and one journey. Read [Product audit](references/product-audit.md) and follow its evidence and report contract.
+
+1. Start with the running product. Trace the journey through its components, variants, themes, and resolved values. Read the governing rules, accepted exceptions, and counterexamples.
+2. Keep the complete evidence with the matching effort. Report every verified mandatory violation and every open design question. Rank and present at most three optional improvements. A review can return zero findings.
+3. Keep product source unchanged. After the operator selects remedies, accepted changes feed the existing spec through a separate manual `/to-spec` invocation. The audit writes no second plan and starts no execution.

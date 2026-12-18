@@ -1,8 +1,8 @@
 # Vendored upstream design docs
 
-Copies of the upstream documents that [`design-system-extraction.md`](../design-system-extraction.md), [`frontend-craft.md`](../frontend-craft.md), [`design-context.md`](../design-context.md), and [`design-modeling/references/guide-validation.md`](../../../design-modeling/references/guide-validation.md) cite. An agent reads these from the repo and never fetches them from the internet.
+Copies of the upstream documents that the pack's design references and the [product audit](../../../wayfinder/references/product-audit.md) cite. An agent reads these from the repo and never fetches them from the internet.
 
-Most files here are byte-for-byte copies of the upstream path at the pinned revision. Two carry link-target edits, listed under **Modified files**. Verify what is in the repo with:
+Most files here are byte-for-byte copies of the upstream path at the pinned revision. Three carry link-target edits, listed under **Modified files**. Verify what is in the repo with:
 
 ```bash
 cd skills/design-craft/references/vendor && sha256sum -c SHA256SUMS
@@ -10,11 +10,11 @@ cd skills/design-craft/references/vendor && sha256sum -c SHA256SUMS
 
 `SHA256SUMS` uses paths relative to that directory, so run it from there. From the repository root, `sha256sum -c skills/design-craft/references/vendor/SHA256SUMS` fails on every entry.
 
-The Apache-2.0 license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE-Apache-2.0.txt) at the repository root. The MIT sources (`the-vibey-project/vibey` and `ibelick/skills`) are covered by the repository root `LICENSE` notice, and `skills/extract-taste/LICENSE` carries the `ibelick/skills` copy for that skill. None of the upstream repositories carries a `NOTICE` file, so there is no upstream notice to retain. The two modified files are marked below, which is what Apache-2.0 §4(b) requires of a changed copy.
+The Apache-2.0 license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE-Apache-2.0.txt) at the repository root. The MIT sources (`the-vibey-project/vibey` and `ibelick/skills`) are covered by the repository root `LICENSE` notice, and `skills/extract-taste/LICENSE` carries the `ibelick/skills` copy for that skill. None of the upstream repositories carries a `NOTICE` file, so there is no upstream notice to retain. The three modified files are marked below, which is what Apache-2.0 §4(b) requires of a changed copy.
 
 ## Layout
 
-Each file keeps its upstream path under its source's directory, and every filename gains an `.upstream.md` suffix. Three of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
+Each file keeps its upstream path under its source's directory, and every filename gains an `.upstream.md` suffix. Six of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
 
 ## Sources
 
@@ -47,15 +47,19 @@ Each file keeps its upstream path under its source's directory, and every filena
 | `ibelick/baseline-ui.upstream.md` | `skills/baseline-ui/SKILL.md` | `fea3322f36d58fdafafce2aef56e4556dd2ac7b20876b7dff7d8be7f25fa597f` |
 | `ibelick/fixing-accessibility.upstream.md` | `skills/fixing-accessibility/SKILL.md` | `549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf` |
 | `ibelick/create-design-md.upstream.md` | `skills/create-design-md/SKILL.md` | `adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed` |
+| `ibelick/improve-ui.upstream.md` | `skills/improve-ui/SKILL.md` | `8b8301d0c4d76ca3f3038d500c974abb9dbb6f7f936b3214bc1e72fdd34239df` |
+| `ibelick/fixing-motion-performance.upstream.md` | `skills/fixing-motion-performance/SKILL.md` | `0a2d654902bc04263ce68c8c02967ef03f17b482e855360a5463211d99d7baa9` |
+| `ibelick/fixing-metadata.upstream.md` | `skills/fixing-metadata/SKILL.md` | `b8315ff95a92dcfa48c33e2b4838a31d9448bd46252aab45726549ce865d6547` |
 
 ## Modified files
 
-Two files differ from the upstream bytes. The only change is that their internal relative links point at the `.upstream.md` filenames, because the suffix would otherwise break the links. No upstream sentence, rule, or example is altered, added, or removed.
+Three files differ from the upstream bytes. The only changes retarget internal relative links. Two copies point at `.upstream.md` filenames because the suffix would otherwise break their links. The `improve-ui` copy points its plan-template link at the pinned upstream URL because that template is not vendored. No upstream sentence, rule, or example is altered, added, or removed.
 
 - `extract-design-md/SKILL.upstream.md` — five `references/*.md` links and two `examples/DESIGN.md` links retargeted.
 - `a11y-debugging/SKILL.upstream.md` — one `references/a11y-snippets.md` link retargeted.
+- `ibelick/improve-ui.upstream.md` — one `references/plan-template.md` link retargeted to the pinned upstream URL.
 
-The other eleven files are byte-identical to upstream at the pinned revision.
+The other sixteen files are byte-identical to upstream at the pinned revision.
 
 ## Updating
 
