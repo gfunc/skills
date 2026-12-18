@@ -82,7 +82,7 @@ How a prototype starts, proves itself, and closes is not a rule per branch — i
 
 ## Live review
 
-Offer live review automatically for iterative design work. Start it when the first revision is ready. Keep the review available after the agent exits.
+Offer live review automatically for iterative design work. Start it when the first revision is ready. Keep the review available after the agent exits. Before handing a revision to review, correct observable prototype defects for up to three correction rounds by default, stopping when applicable checks pass. Report outstanding failures and return competing design choices to the operator.
 
 Read the [live review contract](references/live-review.md) for records, delivery, recovery, and the agent procedure. Start the service from the pack root.
 

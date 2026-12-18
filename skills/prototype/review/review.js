@@ -24,6 +24,7 @@
     storageError: false,
     sendMessages: new Map(),
     sentBatches: new Map(),
+    recordingApproval: false,
     approvalMessage: "",
   };
 
@@ -513,6 +514,8 @@
   }
 
   async function recordApproval(payload) {
+    if (state.recordingApproval) return;
+    state.recordingApproval = true;
     state.approvalMessage = `Recording ${payload.scope} approval ${payload.approval_id}.`;
     saveLocalApproval(payload);
     renderApprovals();
@@ -528,6 +531,8 @@
       state.connected = false;
       state.approvalMessage = `Local choice only. The service has not recorded approval ${payload.approval_id}. Retry explicitly. ${error.message}`;
       renderConnection();
+    } finally {
+      state.recordingApproval = false;
     }
     renderApprovals();
   }
@@ -552,6 +557,8 @@
 
   function renderApprovals() {
     elements.approvalStatus.textContent = state.approvalMessage;
+    elements.featureApprovalAction.disabled = state.recordingApproval;
+    elements.productApprovalAction.disabled = state.recordingApproval;
     const fragment = document.createDocumentFragment();
     for (const approval of state.approvals) {
       const entry = makeElement("article", "approval-entry");

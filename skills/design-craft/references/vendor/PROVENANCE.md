@@ -14,7 +14,7 @@ The Apache-2.0 license text is in [`LICENSE-Apache-2.0.txt`](../../../../LICENSE
 
 ## Layout
 
-Each file keeps its upstream path under its source's directory, and every filename gains an `.upstream.md` suffix. Six of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
+Each file keeps its upstream path under its source's directory, and every filename gains an `.upstream.md` suffix. Eleven of these files are named `SKILL.md` upstream. Under `skills/`, a file named `SKILL.md` is a pack skill: the validator requires its frontmatter and a harness lists it as invocable. The suffix keeps them reference material.
 
 ## Sources
 
@@ -61,7 +61,7 @@ Three files differ from the upstream bytes. The only changes retarget internal r
 - `a11y-debugging/SKILL.upstream.md` — one `references/a11y-snippets.md` link retargeted.
 - `ibelick/improve-ui.upstream.md` — one `references/plan-template.md` link retargeted to the pinned upstream URL.
 
-The other sixteen files are byte-identical to upstream at the pinned revision.
+The other eighteen files are byte-identical to upstream at the pinned revision.
 
 ## Updating
 

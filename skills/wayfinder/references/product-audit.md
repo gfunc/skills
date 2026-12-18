@@ -39,7 +39,7 @@ Use these sections in the conversation and the stored report.
 1. **Observations.** Record facts about the current product without calling them defects.
 2. **Verified findings.** Group findings by cause. For each finding, give the rule or contradiction, journey impact, correction, evidence, and every affected instance.
 3. **Open design questions.** Report every unresolved choice and the evidence that bears on it.
-4. **Optional improvements.** Rank candidates by user impact, reach, confidence, and correction cost. Present at most three.
+4. **Improvement opportunities.** Rank candidates by user impact, reach, confidence, and correction cost. Present at most three.
 5. **Evidence index.** Link the traces, captures, measurements, source citations, and user evidence kept in the effort.
 
 Report every verified mandatory violation and every open design question. No limit applies to those sections. Keep optional candidates outside the shortlist in the complete evidence.
