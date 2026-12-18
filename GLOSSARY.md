@@ -52,6 +52,18 @@ _Avoid_: size, complexity
 Throwaway code that answers one design question; the question decides its shape, the validated decision folds back into the owning spec or the real code, and the artifact archives out of main. Direct `/prototype` is spec-led by default: it works the question frontier, and the observed answers become the effort's spec.
 _Avoid_: mockup, spike, demo
 
+**Variant**:
+One of several competing design directions for the same question.
+_Avoid_: revision
+
+**Revision**:
+A version of a design presented for review. A new revision can combine choices from earlier revisions.
+_Avoid_: variant
+
+**Design approval**:
+The operator's acceptance of a design choice for a stated scope, such as one feature or an entire product.
+_Avoid_: feedback, comment
+
 **Scenario branch**:
 One branch file under the prototype skill holding the process for one scenario family — LOGIC, VARIANTS, DESIGN-DOC, REDLINE — selected by the routing table.
 _Avoid_: sub-skill, playbook
@@ -63,6 +75,28 @@ _Avoid_: decision tree
 **Completion gate**:
 The four-condition hard gate closing every scenario branch: runnable with one command, verification executed with evidence, capture done into the owning spec or the real code, and an interface a person can operate. Missing any means the prototype is not finished.
 _Avoid_: definition of done
+
+### UI review
+
+**UI observation**:
+A fact about the current interface or its implementation. A difference between two screens is an observation until the reviewer establishes which rule applies.
+_Avoid_: violation
+
+**Verified finding**:
+A defect supported by an applicable rule or a direct contradiction, evidence of its effect on a user journey, and a specific correction.
+_Avoid_: suggestion, preference
+
+**Design question**:
+A choice the operator needs to settle through discussion or a prototype. In a review, the evidence can establish a problem while leaving several valid remedies.
+_Avoid_: required fix
+
+**Improvement opportunity**:
+An optional change whose expected benefit depends on a preference or further user research.
+_Avoid_: verified finding
+
+**Required fix**:
+A correction to a verified violation of a mandatory requirement. Whether it blocks a particular delivery depends on how the change affects the user journey.
+_Avoid_: optional improvement
 
 ### Execution
 
