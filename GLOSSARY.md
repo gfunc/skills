@@ -98,6 +98,32 @@ _Avoid_: verified finding
 A correction to a verified violation of a mandatory requirement. Whether it blocks a particular delivery depends on how the change affects the user journey.
 _Avoid_: optional improvement
 
+**Batch**:
+The ordered list of comments a reviewer sends for one revision with one explicit send action. One batch wakes the agent once and gets one answer.
+_Avoid_: comment stream, feedback
+
+**Review record**:
+The durable record of one review: its identity, source revision, batches, acknowledgment, reply or child revision, and approvals with their scope. The review service owns it; a retry returns the same record.
+_Avoid_: thread, session
+
+**Correction round**:
+One pass fixing observable prototype defects before the operator reviews the result. At most three by default, and it stops when applicable checks pass.
+_Avoid_: polish pass
+
+### Design modeling
+
+**Design guide**:
+The reusable design rules for one product, in the product's `DESIGN.md`. Design modeling owns the guide and its validation; the file is version-controlled with the product it governs.
+_Avoid_: style guide, token file
+
+**Design map**:
+A root record that coordinates several design guides and names which guides govern which products. It exists only when guides need coordination.
+_Avoid_: style system, design index
+
+**Design snapshot**:
+A disposable, read-only view of the rules several reviewers share. Each value names its source and edit owner, and the snapshot carries the revision it represents.
+_Avoid_: export, mirror
+
 ### Execution
 
 **Plan**:

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / "skills"
 FLAG = re.compile(r"^disable-model-invocation:[ \t]*true[ \t]*$", re.M)
 FRONT_DOORS = ("poteto-mode", "wayfinder", "to-spec")
-CROSS_ROUTED = ("grill-with-docs", "statechart", "ketchup", "maintain-verification-skill", "create-verification-skill", "create-formal-verification-skill", "prototype")
+CROSS_ROUTED = ("grill-with-docs", "statechart", "ketchup", "maintain-verification-skill", "create-verification-skill", "create-formal-verification-skill", "prototype", "design-modeling")
 
 
 def frontmatter(name):
