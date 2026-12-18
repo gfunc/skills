@@ -47,6 +47,8 @@ Each file keeps its upstream path under its source's directory, and every filena
 | `ibelick/baseline-ui.upstream.md` | `skills/baseline-ui/SKILL.md` | `fea3322f36d58fdafafce2aef56e4556dd2ac7b20876b7dff7d8be7f25fa597f` |
 | `ibelick/fixing-accessibility.upstream.md` | `skills/fixing-accessibility/SKILL.md` | `549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf` |
 | `ibelick/create-design-md.upstream.md` | `skills/create-design-md/SKILL.md` | `adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed` |
+| `ibelick/create-canvas.upstream.md` | `skills/create-canvas/SKILL.md` | `a2043194d190b49f3aaebdd85de3466d689f87fb6c2b54207635088dba7de5d4` |
+| `ibelick/component-canvas.upstream.md` | `skills/component-canvas/SKILL.md` | `ef2d4b55a2ab83b5e00f0e7f13d7e5efd84a2743dac701d1854fafd9d09418ea` |
 
 ## Modified files
 
