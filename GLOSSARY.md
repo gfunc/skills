@@ -52,6 +52,18 @@ _Avoid_: size, complexity
 Throwaway code that answers one design question; the question decides its shape, the validated decision folds back into the owning spec or the real code, and the artifact archives out of main. Direct `/prototype` is spec-led by default: it works the question frontier, and the observed answers become the effort's spec.
 _Avoid_: mockup, spike, demo
 
+**Variant**:
+One of several competing design directions for the same question.
+_Avoid_: revision
+
+**Revision**:
+A version of a design presented for review. A new revision can combine choices from earlier revisions.
+_Avoid_: variant
+
+**Design approval**:
+The operator's acceptance of a design choice for a stated scope, such as one feature or an entire product.
+_Avoid_: feedback, comment
+
 **Scenario branch**:
 One branch file under the prototype skill holding the process for one scenario family — LOGIC, VARIANTS, DESIGN-DOC, REDLINE — selected by the routing table.
 _Avoid_: sub-skill, playbook
@@ -63,6 +75,54 @@ _Avoid_: decision tree
 **Completion gate**:
 The four-condition hard gate closing every scenario branch: runnable with one command, verification executed with evidence, capture done into the owning spec or the real code, and an interface a person can operate. Missing any means the prototype is not finished.
 _Avoid_: definition of done
+
+### UI review
+
+**UI observation**:
+A fact about the current interface or its implementation. A difference between two screens is an observation until the reviewer establishes which rule applies.
+_Avoid_: violation
+
+**Verified finding**:
+A defect supported by an applicable rule or a direct contradiction, evidence of its effect on a user journey, and a specific correction.
+_Avoid_: suggestion, preference
+
+**Design question**:
+A choice the operator needs to settle through discussion or a prototype. In a review, the evidence can establish a problem while leaving several valid remedies.
+_Avoid_: required fix
+
+**Improvement opportunity**:
+An optional change whose expected benefit depends on a preference or further user research.
+_Avoid_: verified finding
+
+**Required fix**:
+A correction to a verified violation of a mandatory requirement. Whether it blocks a particular delivery depends on how the change affects the user journey.
+_Avoid_: optional improvement
+
+**Batch**:
+The ordered list of comments a reviewer sends for one revision with one explicit send action. One batch wakes the agent once and gets one answer.
+_Avoid_: comment stream, feedback
+
+**Review record**:
+The durable record of one review: its identity, source revision, batches, acknowledgment, reply or child revision, and approvals with their scope. The review service owns it; a retry returns the same record.
+_Avoid_: thread, session
+
+**Correction round**:
+One pass fixing observable prototype defects before the operator reviews the result. At most three by default, and it stops when applicable checks pass.
+_Avoid_: polish pass
+
+### Design modeling
+
+**Design guide**:
+The reusable design rules for one product, in the product's `DESIGN.md`. Design modeling owns the guide and its validation; the file is version-controlled with the product it governs.
+_Avoid_: style guide, token file
+
+**Design map**:
+A root record that coordinates several design guides and names which guides govern which products. It exists only when guides need coordination.
+_Avoid_: style system, design index
+
+**Design snapshot**:
+A disposable, read-only view of the rules several reviewers share. Each value names its source and edit owner, and the snapshot carries the revision it represents.
+_Avoid_: export, mirror
 
 ### Execution
 

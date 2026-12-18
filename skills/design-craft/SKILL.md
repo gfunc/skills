@@ -17,7 +17,9 @@ Read the reference your branch needs. Do not read all of them.
 | [design-laws](references/design-laws.md) | You are citing a law anchor in a finding, a row, or a design argument, or resolving a conflict between sources. |
 | [design-context](references/design-context.md) | An existing product, brand package, or measured reference supplies constraints, and you need their provenance. |
 | [design-system-extraction](references/design-system-extraction.md) | You are deriving a design context from a codebase or a rendered page. |
-| [frontend-craft](references/frontend-craft.md) | A candidate artifact needs the floor cleared before comparison, or you need accessibility evidence from a rendered artifact. |
+| [frontend-craft](references/frontend-craft.md) | A candidate artifact needs the floor cleared before comparison, the baseline defaults applied, or you need accessibility evidence from a rendered artifact. |
+| [motion-performance](references/motion-performance.md) | An animation stutters, an interaction feels slow, or you need trace evidence before attributing rendering delay or claiming a speedup. |
+| [metadata](references/metadata.md) | A page needs title, language, indexing, or sharing-preview checks appropriate to its audience and journey. |
 | [ux-question-inventory](references/ux-question-inventory.md) | You are running a UX interview and need to know which dimensions to cover. |
 | [ux-question-sketching](references/ux-question-sketching.md) | A question is visual and the operator would understand it better by seeing it. |
 | [information-architecture](references/information-architecture.md) | The question is about objects, grouping, naming, or findability. |

@@ -1,15 +1,16 @@
 # Matt Pocock frozen skills: source https://github.com/mattpocock/skills @ 49dd158 (v1.3.1)
-# 25 frozen files: 15 byte-identical, 10 changed.
-# The 10 changed files sit inside eight adapted families that hold 23 frozen files in total;
+# 26 frozen files: 15 byte-identical, 11 changed.
+# The 11 changed files sit inside eight adapted families that hold 24 frozen files in total;
 #   the other 13 files in those families are byte-identical companions:
 #   skills/learn/ 6 files (SKILL.md and agents/openai.yaml changed, adapted from productivity/teach
 #     with teach renamed to learn to avoid pstack's teach; the four *-FORMAT.md files are byte-identical)
 #   skills/to-spec/ 2 files (SKILL.md changed: tracker-doc resolution, spec confirmation, harness
 #     section, the 2026-12-14 prompt-shaping integration, and the 2026-12-15 figure-it-out handoff; agents/openai.yaml byte-identical)
-#   skills/wayfinder/ 2 files (SKILL.md changed: tracker-doc resolution, harness section, the
+#   skills/wayfinder/ 3 files (SKILL.md changed: tracker-doc resolution, harness section, the
 #     2026-11-17 operator-approved reflect adaptations — principle-grounded resolutions, incumbent
 #     surfaces as frontier roots, standing-preference Notes, tracker handle, invoke-a-skill wording,
-#     and the 2026-12-14 prompt-shaping integration; agents/openai.yaml byte-identical)
+#     and the 2026-12-14 prompt-shaping integration; references/product-audit.md added for the
+#     2026-12-18 design workflow; agents/openai.yaml byte-identical)
 #   skills/writing-for-agents/ 3 files (SKILL.md and SKILL-MECHANICS.md changed: source metadata,
 #     harness-profile invocation, and the 2026-11-17 harness-neutrality authoring rule;
 #     agents/openai.yaml byte-identical)
@@ -42,6 +43,9 @@
 # 2026-12-15: operator-approved to-spec handoff. to-spec stops after spec publication and hands
 #   off to /poteto-mode instead of auto-continuing to multi-phase-plan. Hash re-frozen to the
 #   adapted content.
+# 2026-12-18: operator-approved design workflow integration. wayfinder gains the read-only
+#   product-audit invocation and reference; to-spec reuses accepted design decisions from the effort.
+#   Hashes re-frozen to the adapted content.
 # Gfunc addition: skills/playwright-cli is not a Matt Pocock port.
 # Gfunc addition: skills/improve-codebase-architecture and skills/grill-with-docs are adapted from
 #   the same source, not frozen: their SKILL.md files are rewritten for this pack and carry no hash here.
@@ -66,10 +70,11 @@ skills/research/SKILL.md	985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf
 skills/research/agents/openai.yaml	9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
 skills/to-questionnaire/SKILL.md	06c0316bbb0b7bc5122591956be624f3802a3cc221137dad593e8c695d88b17d
 skills/to-questionnaire/agents/openai.yaml	9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2
-skills/to-spec/SKILL.md	01b520c79dca0aff0dec6ed317d959048efb1596c0c77ca5b4200177a967f3ed
+skills/to-spec/SKILL.md	1746f217131fb1d09a852ccbcd9aaa990c98dd6c93604e56d8205eed9f6dd1e7
 skills/to-spec/agents/openai.yaml	1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb
-skills/wayfinder/SKILL.md	33f2807be8cf552545462e1bfd49e248fc18804e846fe093743f818a732aef5e
+skills/wayfinder/SKILL.md	6de10a2ba8dd533b00dcbf62ca0eecaa840e0b827806b4ee1c87adb6d33c24a3
 skills/wayfinder/agents/openai.yaml	88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073
+skills/wayfinder/references/product-audit.md	1d0187f86d1448e8bbe5819f63517eb7425c3bd9c1805d5515657cc487aa0a53
 skills/writing-for-agents/SKILL-MECHANICS.md	2820af2e4a8907cf459a3d9b5734faec314f6d2d17f8b570fc46ff962650736b
 skills/writing-for-agents/SKILL.md	c7f33493d51ef413e47d7fb7afe74bd5f741e8b2ebc48482ec492aa4f6e80e5d
 skills/writing-for-agents/agents/openai.yaml	eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b

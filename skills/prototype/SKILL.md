@@ -52,6 +52,8 @@ On an ambiguous cell, the input decides the default branch: a design doc biases 
 
 Reuse the owning project's design context, or record `.scratch/<effort>/design-context.md`. Derive it through [design-system extraction](../design-craft/references/design-system-extraction.md). Give it the source revision, routes, shell, affected components, measured tokens, audiences, and their source pointers. Record the product areas to preserve and the areas the request changes. Link each baseline capture with its viewport and data state. Use only `measured`, `derived`, or `operator-supplied` binding values. Record an unobserved dimension as unknown. A brief alone does not settle a product choice; a plain file format is not one. A record or capture from a different revision or scope stays incomplete. Keep the missing evidence open and stop this branch before building. A map's Notes and settled journeys are inputs to this record, not a substitute for it. A question that renders no new page, layout, or journey keeps its observed output and skips these captures and design-context records.
 
+Read the product's design rules through [design-modeling](../design-modeling/SKILL.md) before asking about any value a guide governs. Its ownership reference resolves which guide holds each value and which guide an edit belongs in. An operator-approved rule at product scope returns to the owning guide through design-modeling's [guide validation](../design-modeling/references/guide-validation.md). A feature-scoped approval stays in the effort.
+
 Build on the incumbent route and components in a throwaway branch or isolated worktree with read-only or synthetic data. A standalone artifact carries a recorded reason the incumbent shell cannot answer the question; a branch that forbids frameworks is not that reason. Grounding binds the shape, not the runtime. The artifact you hand the reviewer may be a self-contained file reproducing that route's measured tokens, component structure, and terminology with mock data. A hand-written imitation that retypes them from memory is not that.
 
 The named journeys are the coverage baseline, not the decision map. Reproduce the ones the change touches before extending them. For a replacement or migration, widen the baseline to every user-visible workflow, unit, currency, published API, and displayed metric, audited from source broadly enough to discover omitted audiences and dependencies, and reproduce the equivalent workflows within the selected migration scope. Fidelity here means workflow and semantic coverage, not pixel fidelity, and not whole-system construction; the operator may swap in the target UI/UX.
@@ -65,6 +67,8 @@ The branches:
 - [DESIGN-DOC](DESIGN-DOC.md) — ground a brief, prepare a visual plan, and shape the evidence for a direction choice.
 - [REDLINE](REDLINE.md) — audit an existing draft or its variants for polish and record the decision.
 
+**Visual references and component canvases.** Use [extract-taste](../extract-taste/SKILL.md) when the separate candidate is available and the request needs measured visual material. Turn a supplied visual reference into a named reference canvas in the effort. Identify what the reference contributes before borrowing because a navigation example does not replace the product's visual language. Use the [canvas workspace rules](references/visual-synthesis.md) for comparisons. Extracted values stay proposals until the operator accepts them through [design-modeling](../design-modeling/SKILL.md).
+
 ## Rules that apply to every branch
 
 1. **Throwaway from day one, and clearly marked as such.** Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure. A prototype answering a ticket (wayfinder ticket or plan unit) lives in that effort's tree at `.scratch/<effort>/prototype/<slug>/`; a standalone prototype gets its own effort tree with the same shape. When the seat is a worktree inside the effort's own artifact root, place the artifact at the worktree-local effort root once and pass that path by variable; never re-derive a doubled `.scratch/.../.scratch/...` path at each consumer. The artifact and its evidence never live in `/tmp` — `/tmp` holds only disposable process scratch (trunk worktrees, browser profiles), whose evidence files still save into the effort tree.
@@ -76,20 +80,42 @@ The branches:
 
 How a prototype starts, proves itself, and closes is not a rule per branch — it is the [completion gate](#completion-gate) below, the single authority for all four branches. The branch files point at it and repeat none of it.
 
+## Live review
+
+Offer live review automatically for iterative design work. Start it when the first revision is ready. Keep the review available after the agent exits. Before handing a revision to review, correct observable prototype defects for up to three correction rounds by default, stopping when applicable checks pass. Report outstanding failures and return competing design choices to the operator.
+
+Read the [live review contract](references/live-review.md) for records, delivery, recovery, and the agent procedure. Start the service from the pack root.
+
+```bash
+python3 skills/prototype/scripts/review_server.py --db .scratch/<effort>/prototype/<slug>/review.sqlite3 --port 8765
+```
+
+Register each revision, then share `http://127.0.0.1:8765/?review=<review-id>` through [Review access](#review-access).
+
 ## Completion gate
 
 A prototype is done only when all four clauses hold. Every branch closes through this one gate; no branch file restates it.
 
-1. **Runnable with one command.** Playwright's `webServer` starts a server-backed prototype, a static artifact opens as a file, and REDLINE uses the existing app's own start command. No thinking required to start it. The same one-command runnability belongs to the operator's review: hand over the file path or a restart command the operator runs themselves, and offer a served localhost URL proactively at handoff. A live server the agent owns serves only the agent's own verification pass; review availability never depends on the agent's uptime. A browser artifact opens with no login, token, or setup step, proven in a fresh browser context rather than one the run already seeded. A UI/UX delta defaults to one self-contained file with mock data.
+1. **Runnable with one command.** Playwright's `webServer` starts a server-backed prototype, a static artifact opens as a file, and REDLINE uses the existing app's own start command. Give the operator the file path or a restart command they can run independently. For a served prototype, include [all three review access options](#review-access) in the handoff. A live server the agent owns serves only the agent's own verification pass; review availability never depends on the agent's uptime. A browser artifact opens with no login, token, or setup step, proven in a fresh browser context rather than one the run already seeded. A UI/UX delta defaults to one self-contained file with mock data.
 2. **Verified with the branch's evidence.** Drive each planned state and link the observation, including recovery and preserved input where relevant. For each changed journey in an incumbent app, keep the full-page incumbent and prototype captures at the same viewport with comparable data. Record them as a side-by-side pair in the prototype directory, and present that pair at handoff. A replacement or migration keeps a pair for every journey it replaces. Check the affected components against [frontend craft](../design-craft/references/frontend-craft.md). An appearance-only prototype records why state coverage does not apply. An incumbent-grounded HTML artifact runs the token comparison on the artifact the reviewer receives wherever its design context supplies a compatible source, not only inside a REDLINE audit, under the invocation contract in [REDLINE](REDLINE.md) step 1. LOGIC records observed state output or a walkthrough. VARIANTS renders the relevant state on each switch and records screenshots and applied-guide disclosure. DESIGN-DOC records the approved direction and a screenshot. REDLINE records reports and `winner.json`. Add driven evidence when these records alone do not show the relevant behavior.
 
    For a single-file HTML deliverable, open the exact export through `file://`. Verify a non-empty mount, no browser console errors, and the selected journeys. HTTP evidence does not substitute. Distinguish directly verified behavior, operator-approved direction, and representative-user observation. A driven journey does not show that users understand it. If a suitable participant is available, record task completion, assistance, errors, navigation and context switches, and where the participant struggled. Otherwise leave the usability claim unresolved.
 3. **Captured.** Record the question, supported conclusion, and unsupported claims in the owning `spec.md` and `decisions.tsv` when they exist. Otherwise use the existing decision record or keep the decision with the artifact. In the existing rationale and evidence fields, name the alternative or assumption each material choice displaced. Link the observation that supports or limits the choice. Cite a principle, design law, or guide when it actually changed the choice. An observation-led choice needs no invented citation.
 
+   For live review, preserve each presented revision, its parent, its comment batches, and the resulting changes. Record every approval with explicit feature or product scope.
+
    Archive the prototype on a throwaway branch out of main, with a pointer from the spec, issue, or decision record. Keep losing REDLINE variants with their reports. An unresolved or rejected hypothesis is a valid outcome. Applying the winner or starting implementation requires a separate operator invocation.
 4. **Usable as an interface.** An artifact a person operates parses into a few meaningful chunks at one glance ([`#load`](../design-craft/references/design-laws.md#load)), with detail opening on demand instead of every panel stacked. An empty state names the next action and offers it. A walkthrough step acts on the interface rather than only describing it. Prototype harness controls, such as state reset, clock advance, and failure injection, sit apart from the product surface and are labelled as simulation. A script-only run with no page records why this clause does not apply.
 
 Capture is idempotent: re-running it amends the archive commit and updates the pointer in place. REDLINE's later application checks whether the winner is already applied before reapplying it, outside this run.
+
+## Review access
+
+Whenever you start or hand over a review service, include all three entries in the reply. Use the actual scheme, ports, and route, including any query or fragment. Label each route verified, unverified, or unavailable. Keep unavailable entries and explain what is missing.
+
+1. **Local.** Give the clickable `127.0.0.1` URL for a browser on the service host. Check the page over HTTP.
+2. **WAN.** Give the existing external URL. Verify it from outside the host when possible. A private address is a LAN address. If there is no public route, say so. Get permission before exposing the service or changing network settings.
+3. **SSH tunnel.** Give a copyable command to run on the browser machine and the clickable `127.0.0.1` URL to open while it runs. For example, `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5173:127.0.0.1:5173 user@host` pairs with `http://127.0.0.1:5173/`. Substitute the actual SSH destination and ports. Use the local port in the browser URL. Match ports when the service checks the origin.
 
 ## Verify with a browser
 
