@@ -23,6 +23,7 @@
     sending: false,
     storageError: false,
     sendMessages: new Map(),
+    sentBatches: new Map(),
     approvalMessage: "",
   };
 
@@ -157,6 +158,15 @@
       }
     }
     const reconciled = reconcileAcceptedBatches();
+    const sentBatchId = state.sentBatches.get(state.selectedId);
+    if (sentBatchId) {
+      const sent = state.batches.find((batch) => batch.batch_id === sentBatchId);
+      if (sent && sent.state === "received") {
+        state.sendMessages.set(state.selectedId, "Received by the agent.");
+        state.sentBatches.delete(state.selectedId);
+        renderSendControls();
+      }
+    }
     if (!revisionById(state.selectedId)) {
       state.selectedId = state.revisions.length ? state.revisions[state.revisions.length - 1].revision_id : null;
     }
@@ -310,10 +320,11 @@
       target,
       text: "",
       created: Date.now(),
+      revision: state.selectedId,
     };
     const entries = [...currentDrafts(), draft];
     state.drafts.set(state.selectedId, entries);
-    storeValue(draftKey(state.selectedId, draft), { ...draft, revision: state.selectedId });
+    storeValue(draftKey(state.selectedId, draft), draft);
     draftsChanged(state.selectedId);
     renderDrafts();
     const input = elements.draftList.querySelector(`textarea[data-draft-id="${draft.id}"]`);
@@ -440,6 +451,7 @@
       clearPending(revisionId, pending.batchId);
       clearSentDrafts(pending);
       state.connected = true;
+      state.sentBatches.set(revisionId, record.batch_id);
       state.sendMessages.set(revisionId, record.state === "received" ? "Received by the agent." : "Queued by the review service.");
       renderDelivery();
       renderConnection();
