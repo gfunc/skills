@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype live review</title>
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Prototype</p>
+      <h1>Live review</h1>
+      <p id="connection-status" role="status">Enter a review ID to load its record.</p>
+      <p id="storage-note" class="muted"></p>
+    </div>
+    <form id="review-form" class="review-form">
+      <label for="review-id">Review ID</label>
+      <div class="input-row">
+        <input id="review-id" name="review" autocomplete="off" required>
+        <button type="submit">Load review</button>
+      </div>
+    </form>
+  </header>
+
+  <main id="review-app" hidden>
+    <section class="toolbar" aria-label="Review actions">
+      <button id="preview-action" type="button">Preview</button>
+      <button id="comment-action" type="button" aria-pressed="false">Comment</button>
+      <button id="compare-action" type="button" aria-pressed="false">Compare</button>
+      <button id="approve-action" type="button">Approve</button>
+      <button id="listen-action" type="button" aria-pressed="true">Pause updates</button>
+      <div class="revision-picker">
+        <label for="revision-select">Revision</label>
+        <select id="revision-select"></select>
+      </div>
+    </section>
+
+    <p id="action-note" class="action-note" role="status">Select Comment, then select an element in the preview.</p>
+
+    <section id="preview-section" aria-label="Revision preview">
+      <div id="compare-controls" class="compare-controls" hidden aria-label="Compared revision">
+        <button id="show-parent" type="button" aria-pressed="false">Show parent</button>
+        <button id="show-selected" type="button" aria-pressed="true">Show selected</button>
+      </div>
+      <div id="frames" data-compare-view="selected">
+        <figure id="selected-frame">
+          <figcaption id="selected-caption">Selected revision</figcaption>
+          <iframe id="preview-frame" title="Selected revision preview" sandbox="allow-scripts allow-forms"></iframe>
+        </figure>
+        <figure id="parent-frame" hidden>
+          <figcaption id="parent-caption">Parent revision</figcaption>
+          <iframe id="compare-frame" title="Parent revision preview" sandbox="allow-scripts allow-forms"></iframe>
+        </figure>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel comments-panel" aria-labelledby="comments-heading">
+        <h2 id="comments-heading">Comments</h2>
+        <p>Each entry belongs to the selected revision. Repeated targets stay separate.</p>
+        <div id="draft-list"></div>
+        <p id="empty-drafts" class="muted">No drafts on this revision.</p>
+        <div class="button-stack">
+          <button id="send-action" class="primary" type="button">Send 0 comments</button>
+          <button id="retry-action" type="button" hidden>Retry batch</button>
+          <button id="copy-action" type="button">Copy for chat</button>
+          <button id="export-action" type="button">Export offline review</button>
+        </div>
+        <p id="send-status" role="status"></p>
+      </section>
+
+      <section id="approval-panel" class="panel" aria-labelledby="approvals-heading">
+        <h2 id="approvals-heading">Approvals</h2>
+        <p>A feature approval covers this revision. Product adoption records a reusable rule separately.</p>
+        <label for="feature-choice">Feature choice</label>
+        <input id="feature-choice" value="Approve this revision">
+        <button id="feature-approval-action" class="primary" type="button">Record feature approval</button>
+        <label for="product-rule">Reusable product rule</label>
+        <textarea id="product-rule" rows="3"></textarea>
+        <button id="product-approval-action" type="button">Adopt product rule</button>
+        <p id="approval-status" role="status"></p>
+        <h3>Recorded and local choices</h3>
+        <div id="approval-list"></div>
+      </section>
+    </div>
+
+    <section class="panel history-panel" aria-labelledby="history-heading">
+      <h2 id="history-heading">Delivery history</h2>
+      <div id="delivery-list"></div>
+    </section>
+  </main>
+</body>
+</html>

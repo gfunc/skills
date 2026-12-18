@@ -78,6 +78,18 @@ The branches:
 
 How a prototype starts, proves itself, and closes is not a rule per branch — it is the [completion gate](#completion-gate) below, the single authority for all four branches. The branch files point at it and repeat none of it.
 
+## Live review
+
+Offer live review automatically for iterative design work. Start it when the first revision is ready. Keep the review available after the agent exits.
+
+Read the [live review contract](references/live-review.md) for records, delivery, recovery, and the agent procedure. Start the service from the pack root.
+
+```bash
+python3 skills/prototype/scripts/review_server.py --db .scratch/<effort>/prototype/<slug>/review.sqlite3 --port 8765
+```
+
+Register each revision, then share `http://127.0.0.1:8765/?review=<review-id>` through [Review access](#review-access).
+
 ## Completion gate
 
 A prototype is done only when all four clauses hold. Every branch closes through this one gate; no branch file restates it.
@@ -87,6 +99,8 @@ A prototype is done only when all four clauses hold. Every branch closes through
 
    For a single-file HTML deliverable, open the exact export through `file://`. Verify a non-empty mount, no browser console errors, and the selected journeys. HTTP evidence does not substitute. Distinguish directly verified behavior, operator-approved direction, and representative-user observation. A driven journey does not show that users understand it. If a suitable participant is available, record task completion, assistance, errors, navigation and context switches, and where the participant struggled. Otherwise leave the usability claim unresolved.
 3. **Captured.** Record the question, supported conclusion, and unsupported claims in the owning `spec.md` and `decisions.tsv` when they exist. Otherwise use the existing decision record or keep the decision with the artifact. In the existing rationale and evidence fields, name the alternative or assumption each material choice displaced. Link the observation that supports or limits the choice. Cite a principle, design law, or guide when it actually changed the choice. An observation-led choice needs no invented citation.
+
+   For live review, preserve each presented revision, its parent, its comment batches, and the resulting changes. Record every approval with explicit feature or product scope.
 
    Archive the prototype on a throwaway branch out of main, with a pointer from the spec, issue, or decision record. Keep losing REDLINE variants with their reports. An unresolved or rejected hypothesis is a valid outcome. Applying the winner or starting implementation requires a separate operator invocation.
 4. **Usable as an interface.** An artifact a person operates parses into a few meaningful chunks at one glance ([`#load`](../design-craft/references/design-laws.md#load)), with detail opening on demand instead of every panel stacked. An empty state names the next action and offers it. A walkthrough step acts on the interface rather than only describing it. Prototype harness controls, such as state reset, clock advance, and failure injection, sit apart from the product surface and are labelled as simulation. A script-only run with no page records why this clause does not apply.
