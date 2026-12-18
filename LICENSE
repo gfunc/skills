@@ -3,9 +3,9 @@ MIT License
 Copyright (c) 2026 gfunc
 
 Includes portions copyright (c) 2026 Lauren Tan (pstack), copyright (c) 2026 Matt Pocock (the skills pack),
-copyright (c) 2025 Jeffallan (playwright-expert), and copyright (c) 2026 Julien Thibeaut (extract-taste),
-vendored and ported under the MIT License (see vendor-manifest.txt, skills/playwright-expert/PROVENANCE.md,
-and skills/extract-taste/PROVENANCE.md).
+copyright (c) 2025 Jeffallan (playwright-expert), and copyright (c) 2026 Julien Thibeaut (extract-taste and the
+vendored ibelick/skills design studies), vendored and ported under the MIT License (see vendor-manifest.txt,
+skills/playwright-expert/PROVENANCE.md, and skills/extract-taste/PROVENANCE.md).
 
 Includes portions adapted from: the-vibey-project/vibey ui-ux-design-principles (MIT), Owl-Listener/designer-skills (MIT),
 nextlevelbuilder/ui-ux-pro-max-skill (MIT), anthropics/claude-plugins-official frontend-design (Apache-2.0, adapted;
@@ -15,8 +15,12 @@ license text in LICENSE-Apache-2.0.txt; source links in the prototype references
 
 Includes unmodified copies of: google-labs-code/stitch-skills extract-design-md and its per-framework references,
 google-gemini/demolab gemini-frontend-design, ChromeDevTools/chrome-devtools-mcp a11y-debugging and its snippets,
-and google-labs-code/design.md spec and Atmospheric Glass example (all Apache-2.0; license text in LICENSE-Apache-2.0.txt;
-pinned revisions and hashes in skills/prototype/references/vendor/PROVENANCE.md).
+google-labs-code/design.md spec and Atmospheric Glass example, and the-vibey-project/vibey IA reference
+(Apache-2.0; license text in LICENSE-Apache-2.0.txt; pinned revisions and hashes in
+skills/design-craft/references/vendor/PROVENANCE.md), and of ibelick/skills baseline-ui, fixing-accessibility,
+create-design-md, fixing-motion-performance, fixing-metadata, create-canvas, and component-canvas (MIT;
+improve-ui is copied with one plan-template link retargeted to its pinned upstream URL, recorded in the same
+PROVENANCE.md).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
