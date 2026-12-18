@@ -19,6 +19,10 @@ taste/<source-slug>/canvas.js    copied from canvas/ (with annotate.js), never e
 updated in place: keep its ids, names and positions. A folder with `v1.html` has been refined:
 leave it unchanged. The upstream refine-taste skill is not bundled in this pack.
 
+In this pack, work that belongs to an effort writes the canvas to
+`.scratch/<effort>/prototype/taste/<slug>/`. A standalone artifact outside an effort stays at
+`taste/<slug>/`.
+
 `M` = `node <this folder>/measure.mjs`: Node 18+ and any Chromium (Chrome, Edge, Brave, Chromium,
 or `CHROME_PATH`). **Without them, still do the job** (see "Without Chrome") and say which values
 were read by eye.
@@ -195,6 +199,10 @@ Palette, Fonts, Type scale and Signature, the elements the work needs, and the A
 Copy the values block as is, reuse the pieces' CSS directly, and hold every rule and Avoid. Where
 the canvas is silent, choose what the Application piece would. Never bring in the source's name,
 words or pictures. The upstream refine-taste skill is not bundled in this pack.
+
+Extracted values stay proposals in the effort until the operator accepts them as product rules through
+[design-modeling](../design-modeling/SKILL.md). A visual reference contributes only the aspects the
+request names.
 
 ## Without Chrome
 

@@ -50,6 +50,8 @@ Each file keeps its upstream path under its source's directory, and every filena
 | `ibelick/improve-ui.upstream.md` | `skills/improve-ui/SKILL.md` | `8b8301d0c4d76ca3f3038d500c974abb9dbb6f7f936b3214bc1e72fdd34239df` |
 | `ibelick/fixing-motion-performance.upstream.md` | `skills/fixing-motion-performance/SKILL.md` | `0a2d654902bc04263ce68c8c02967ef03f17b482e855360a5463211d99d7baa9` |
 | `ibelick/fixing-metadata.upstream.md` | `skills/fixing-metadata/SKILL.md` | `b8315ff95a92dcfa48c33e2b4838a31d9448bd46252aab45726549ce865d6547` |
+| `ibelick/create-canvas.upstream.md` | `skills/create-canvas/SKILL.md` | `a2043194d190b49f3aaebdd85de3466d689f87fb6c2b54207635088dba7de5d4` |
+| `ibelick/component-canvas.upstream.md` | `skills/component-canvas/SKILL.md` | `ef2d4b55a2ab83b5e00f0e7f13d7e5efd84a2743dac701d1854fafd9d09418ea` |
 
 ## Modified files
 
