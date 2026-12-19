@@ -21,7 +21,7 @@ When comparison is needed, make one card per distinct direction. Name its source
 
 ## 3. Check the plan before coding
 
-Check interaction, layout, and visual choices against [design principles](../design-craft/references/design-principles.md), sections 4–6, and check accessibility against section 9. Check the candidate against the [craft floor](../design-craft/references/frontend-craft.md), which owns type restraint, transition properties, openings, and imagery. If a decision would be the same for a different subject, tie it to this brief or revise it and say why. Treat repeated aesthetic patterns as a cue to look again. The brief's color, typography, and other explicit choices are not violations just because they are common.
+Check interaction, layout, and visual choices against [design principles](../design-craft/references/design-principles.md), sections 4–6, and check accessibility against section 9. Check the candidate against the [craft floor](../design-craft/references/frontend-craft.md), which owns type restraint, transition properties, openings, and imagery. If a decision would be the same for a different subject, tie it to this brief or revise it and say why. Treat repeated aesthetic patterns as a cue to look again: the [slop tells](../design-craft/references/slop-tells.md) list the forms a generated page falls into and what replaces each. The brief's color, typography, and other explicit choices are not violations just because they are common.
 
 The plan is ready when the context, the token plan, and any cards name the reasons for the choices they carry, or record what changed and why.
 

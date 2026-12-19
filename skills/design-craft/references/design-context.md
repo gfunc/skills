@@ -1,8 +1,21 @@
 # Design Context — supplied product constraints and their provenance
 
-This reference owns supplied product constraints and their provenance. [`design-principles.md`](design-principles.md) owns general craft guidance, and [`design-laws.md`](design-laws.md) owns law anchors. The references share no content. Actual design-context and brand files live in the target project or owning effort.
+This reference owns supplied product constraints and their provenance, including which kinds of reference source an operator may name and what each can bind. [`design-principles.md`](design-principles.md) owns general craft guidance, and [`design-laws.md`](design-laws.md) owns law anchors. The references share no content. Actual design-context and brand files live in the target project or owning effort.
 
 Resolve design context when an existing product, brand package, or measured reference supplies constraints. With no supplied context, use the existing [token plan](../../prototype/DESIGN-DOC.md#2-write-the-token-plan) for a new direction.
+
+## Reference sources an operator may name
+
+A brief that points at a live site, a screenshot gallery, or a published `DESIGN.md` is `operator-supplied`. What it can bind depends on what it carries.
+
+| Source | What it supplies | Provenance |
+|---|---|---|
+| The product's own site, app, or brand package, measured through [design-system extraction](design-system-extraction.md) | Tokens, component language, motion vocabulary | `measured`, with the route and revision as the pointer |
+| A published `DESIGN.md` that follows the `google-labs-code/design.md` spec, including the per-brand files on [Refero Styles](https://styles.refero.design/) | Named tokens and prose constraints, ready for the record | `operator-supplied`; confirm the file's revision and that the operator wants this brand's values, which belong to that brand |
+| A curated gallery of live sites or design work: [footer.design](https://www.footer.design/), [cta.gallery](https://cta.gallery/), [Inspora](https://www.inspora.design/), Refero's screenshot library | A direction to study, one element at a time | Not binding. Borrow a relationship or a treatment, then record it as `derived` with the gallery URL |
+| A prompt library or component marketplace with a paid catalogue, such as [Scrolltide](https://www.scrolltide.co/) (MCP, 40 items a day on a plan) | Working code or a rebuild prompt for one section | Not binding and not vendored. Treat output as a candidate that clears the floor like any other |
+
+A gallery entry describes someone else's product. Use it to settle a treatment, a rhythm, or a layout, and tie the choice back to the brief. A brand's `DESIGN.md` from a third party supplies measured values only when the operator says that brand is the direction.
 
 ## Resolution and scope
 
