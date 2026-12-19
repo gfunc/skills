@@ -3,8 +3,7 @@
 
 The parent in a delegated run plans, briefs, reviews, and records; children
 author. This tool reads one agent's wire (protocol 1.5), or every agent's wire
-in a session with --session, and reports the four ways that contract breaks,
-all deterministic:
+in a session with --session, and reports deterministic orchestration breaches:
 
   poll               The parent polls for state with repeated status or wait
                      calls while a background child or Bash task is running.
@@ -13,11 +12,10 @@ all deterministic:
   goal-mode          The parent spawns a background child or adds a cron job
                      while a goal is active. A goal continues the turn as soon
                      as one ends, so the next turn has nothing to do but poll.
-  nested-background  A subagent spawns its own child in the background. On
-                     Kimi that child is registered under the subagent's task
-                     scope, so it never appears in /tasks and the operator
-                     loses the progress panel. Subagents run their children in
-                     the foreground.
+  nested-background  A subagent spawns its own child in the background during
+                     a main-agent goal. Outside a goal, the direct parent owns
+                     the task and waits for its completion notification. Under a
+                     goal, children at every level run in the foreground.
   no-work            The wire parses no tool calls at all. A seat that never
                      ran (invalid alias, refused spawn) looks like this, and it
                      is not a clean agent.
@@ -33,24 +31,27 @@ record. Only these records are consumed, everything else is ignored:
                   "tool.call"; fields event.toolCallId, event.name,
                   event.args, envelope time (ms)
   child spawn     type == "subagent.spawned"; fields subagentId,
-                  runInBackground, callerAgentId
+                  runInBackground, callerAgentId, envelope time (ms)
   child end       type in {"subagent.completed", "subagent.cancelled",
                   "subagent.failed"}; field subagentId
   task start      type == "task.started"; fields info.taskId and
                   info.parentToolCallId
   task end        type == "task.terminated"; field info.taskId
-  goal start      type == "goal.create"
-  goal clear      type == "goal.clear"
-  goal update     type == "goal.update"; field status
+  goal start      type == "goal.create"; envelope time (ms)
+  goal clear      type == "goal.clear"; envelope time (ms)
+  goal update     type == "goal.update"; field status, envelope time (ms)
   cron add        type == "cron.add"
 
-The wire is append-only, so file order is event order. Background children
-are correlated by subagentId: live from a spawned event with
-runInBackground=true until its end event. A poll counts when any background
-child is live, so overlapping children are handled.
+The wire is append-only, so file order is event order within one agent.
+Background children are correlated by subagentId: live from a spawned event
+with runInBackground=true until its end event. A poll counts when any
+background child is live, so overlapping children are handled. TaskOutput,
+TaskList, and WaitFor are poll-shaped in every wire. Nested background findings
+correlate spawn times with active-goal intervals derived only from the main
+wire.
 
-Scope: these four checks only. Plan-gate inference, context metrics, and
-per-turn slicing are deliberately absent; counts cover the whole wire.
+Scope: these checks only. Plan-gate inference, context metrics, and per-turn
+slicing are deliberately absent; counts cover the whole wire.
 """
 
 import sys
@@ -84,6 +85,7 @@ class ToolCall:
 class ChildSpawned:
     subagent_id: str
     background: bool
+    time_ms: int | None
     caller_agent_id: str = ""
 
 
@@ -107,17 +109,24 @@ class TaskEnded:
 
 @dataclass(frozen=True)
 class GoalStarted:
-    pass
+    time_ms: int | None
 
 
 @dataclass(frozen=True)
 class GoalUpdated:
     status: str
+    time_ms: int | None
 
 
 @dataclass(frozen=True)
 class GoalCleared:
-    pass
+    time_ms: int | None
+
+
+@dataclass(frozen=True)
+class GoalWindow:
+    start_ms: int
+    end_ms: int | None
 
 
 @dataclass(frozen=True)
@@ -171,6 +180,7 @@ def parse_wire(
             yield ChildSpawned(
                 subagent_id=str(record.get("subagentId", "")),
                 background=bool(record.get("runInBackground")),
+                time_ms=record.get("time") if isinstance(record.get("time"), int) else None,
                 caller_agent_id=str(
                     record.get("callerAgentId") or record.get("parentAgentId") or ""
                 ),
@@ -197,13 +207,20 @@ def parse_wire(
             info = record.get("info") if isinstance(record.get("info"), dict) else {}
             yield TaskEnded(task_id=str(info.get("taskId", "")))
         elif rtype == "goal.create":
-            yield GoalStarted()
+            yield GoalStarted(
+                time_ms=record.get("time") if isinstance(record.get("time"), int) else None
+            )
         elif rtype == "goal.clear":
-            yield GoalCleared()
+            yield GoalCleared(
+                time_ms=record.get("time") if isinstance(record.get("time"), int) else None
+            )
         elif rtype == "goal.update":
             status = record.get("status")
             if isinstance(status, str) and status:
-                yield GoalUpdated(status=status)
+                yield GoalUpdated(
+                    status=status,
+                    time_ms=record.get("time") if isinstance(record.get("time"), int) else None,
+                )
         elif rtype == "cron.add":
             yield CronAdded()
 
@@ -240,14 +257,24 @@ class Report:
     goal_background_spawns: int
     goal_background_ids: list[str]
     goal_cron_adds: int
+    goal_windows: list[GoalWindow]
     nested_background_spawns: int
     nested_background_ids: list[str]
     no_work: bool
     seat_failures: list[dict]
 
 
+def within_goal_window(time_ms: int | None, windows: Sequence[GoalWindow]) -> bool:
+    return time_ms is not None and any(
+        window.start_ms <= time_ms
+        and (window.end_ms is None or time_ms < window.end_ms)
+        for window in windows
+    )
+
+
 def audit(
     events: Iterator[ToolCall | ChildSpawned | ChildEnded | TaskStarted | TaskEnded | GoalStarted | GoalUpdated | GoalCleared | CronAdded],
+    nested_goal_windows: Sequence[GoalWindow] = (),
 ) -> Report:
     live: set[str] = set()
     background_calls: set[str] = set()
@@ -258,6 +285,8 @@ def audit(
     current_run: list[ToolCall] = []
     authoring: list[ToolCall] = []
     goal_active = False
+    goal_start_ms: int | None = None
+    goal_windows: list[GoalWindow] = []
     goal_background_ids: list[str] = []
     goal_cron_adds = 0
     nested_background_ids: list[str] = []
@@ -269,13 +298,25 @@ def audit(
             runs.append(current_run)
             current_run = []
 
+    def set_goal_active(active: bool, time_ms: int | None) -> None:
+        nonlocal goal_active, goal_start_ms
+        if active:
+            if not goal_active:
+                goal_start_ms = time_ms
+            goal_active = True
+            return
+        if goal_active and goal_start_ms is not None and time_ms is not None:
+            goal_windows.append(GoalWindow(goal_start_ms, time_ms))
+        goal_active = False
+        goal_start_ms = None
+
     for event in events:
         if isinstance(event, GoalStarted):
-            goal_active = True
+            set_goal_active(True, event.time_ms)
         elif isinstance(event, GoalCleared):
-            goal_active = False
+            set_goal_active(False, event.time_ms)
         elif isinstance(event, GoalUpdated):
-            goal_active = event.status == "active"
+            set_goal_active(event.status == "active", event.time_ms)
         elif isinstance(event, CronAdded):
             if goal_active:
                 goal_cron_adds += 1
@@ -285,7 +326,11 @@ def audit(
                 live.add(event.subagent_id)
                 if goal_active:
                     goal_background_ids.append(event.subagent_id)
-                if event.caller_agent_id and event.caller_agent_id != "main":
+                if (
+                    event.caller_agent_id
+                    and event.caller_agent_id != "main"
+                    and within_goal_window(event.time_ms, nested_goal_windows)
+                ):
                     nested_background_ids.append(
                         f"{event.caller_agent_id} -> {event.subagent_id}"
                     )
@@ -318,6 +363,8 @@ def audit(
                 authoring.append(event)
             end_run()
     end_run()
+    if goal_active and goal_start_ms is not None:
+        goal_windows.append(GoalWindow(goal_start_ms, None))
 
     findings = [run for run in runs if len(run) >= 2]
     singles = [run for run in runs if len(run) == 1]
@@ -337,6 +384,7 @@ def audit(
         goal_background_spawns=len(goal_background_ids),
         goal_background_ids=goal_background_ids,
         goal_cron_adds=goal_cron_adds,
+        goal_windows=goal_windows,
         nested_background_spawns=len(nested_background_ids),
         nested_background_ids=nested_background_ids,
         no_work=tool_calls == 0,
@@ -381,7 +429,7 @@ def print_text(report: Report, wire_name: str) -> None:
         print(f"  background child {subagent_id}")
     print(
         f"nested-background: {report.nested_background_spawns} background spawns "
-        f"from callers other than main"
+        f"from callers other than main during main-agent goal windows"
     )
     for label in report.nested_background_ids[:10]:
         print(f"  {label}")
@@ -470,14 +518,34 @@ def run_session(session_dir: Path, fail_on: str, as_json: bool) -> int:
         print(f"wire-audit: {session_dir.name}: no agent wires found", file=sys.stderr)
         return 2
 
-    reports: dict[str, Report] = {}
+    names = {path.parent.name for path in paths}
+    if fail_on == "nested-background" and "main" not in names:
+        print(
+            "wire-audit: --fail-on nested-background requires agents/main/wire.jsonl",
+            file=sys.stderr,
+        )
+        return 2
+
+    parsed = {}
     for path in paths:
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
-            reports[path.parent.name] = audit(parse_wire(lines))
+            parsed[path.parent.name] = list(parse_wire(lines))
         except (OSError, WireError) as error:
             print(f"wire-audit: {path}: {error}", file=sys.stderr)
             return 2
+
+    reports: dict[str, Report] = {}
+    main_report = audit(iter(parsed["main"])) if "main" in parsed else None
+    if main_report is not None:
+        reports["main"] = main_report
+    for name in sorted(parsed):
+        if name == "main":
+            continue
+        reports[name] = audit(
+            iter(parsed[name]),
+            nested_goal_windows=main_report.goal_windows if main_report else (),
+        )
 
     nested = [label for report in reports.values() for label in report.nested_background_ids]
     if as_json:
@@ -506,7 +574,7 @@ def run_session(session_dir: Path, fail_on: str, as_json: bool) -> int:
         print("parent-authoring: evaluated for main only")
         print(
             f"nested-background: {len(nested)} background spawns from callers "
-            f"other than main"
+            f"other than main during main-agent goal windows"
         )
         for label in nested[:20]:
             print(f"  {label}")
@@ -736,6 +804,16 @@ NESTED_WIRE = [
     envelope_spawn("agent-272", True, 100, caller="agent-270"),
     envelope_spawn("agent-273", False, 101, caller="agent-270"),
     envelope_spawn("agent-300", True, 102, caller="main"),
+    envelope_tool("t2", "TaskOutput", {"task_id": "nested-task"}, 103),
+    envelope_tool("t3", "TaskList", {}, 104),
+]
+
+NESTED_BASH_POLL_WIRE = [
+    METADATA,
+    envelope_tool("t1", "Read", {"path": "/repo/README.md"}, 99),
+    envelope_spawn("agent-272", True, 100, caller="agent-270"),
+    envelope_tool("t2", "Bash", {"command": "git status --short"}, 101),
+    envelope_tool("t3", "Bash", {"command": "git status"}, 102),
 ]
 
 MALFORMED_WIRE = [METADATA, '{"type": "subagent.spawned", ']
@@ -806,6 +884,7 @@ def self_test() -> int:
             "background-task-process-poll.jsonl": BACKGROUND_TASK_PROCESS_POLL_WIRE,
             "foreground-task.jsonl": FOREGROUND_TASK_WIRE,
             "nested.jsonl": NESTED_WIRE,
+            "nested-bash-poll.jsonl": NESTED_BASH_POLL_WIRE,
             "malformed.jsonl": MALFORMED_WIRE,
             "seat-failure.jsonl": SEAT_FAILURE_WIRE,
             "no-work.jsonl": NO_WORK_WIRE,
@@ -910,16 +989,14 @@ def self_test() -> int:
         ok &= check("poll_run_count", data["poll_run_count"], 1)
         ok &= check("poll_run_calls", data["poll_run_calls"], 2)
 
-        print("nested.jsonl: background spawns by a subagent, not by main")
+        print("nested.jsonl: single-wire nested enforcement requires main-goal state")
         code, data = scan(root / "nested.jsonl")
         ok &= check("exit --fail-on none", code, 0)
         assert data is not None
-        ok &= check("nested_background_spawns", data["nested_background_spawns"], 1)
-        ok &= check("nested_background_ids", data["nested_background_ids"], ["agent-270 -> agent-272"])
+        ok &= check("nested_background_spawns", data["nested_background_spawns"], 0)
+        ok &= check("nested_background_ids", data["nested_background_ids"], [])
         code, _ = scan(root / "nested.jsonl", "--fail-on", "nested-background")
-        ok &= check("exit --fail-on nested-background", code, 1)
-        code, _ = scan(root / "clean.jsonl", "--fail-on", "nested-background")
-        ok &= check("main background spawns are not findings", code, 0)
+        ok &= check("exit --fail-on nested-background", code, 2)
 
         print("session: every agent wire under agents/*/wire.jsonl")
         session = root / "session"
@@ -942,14 +1019,33 @@ def self_test() -> int:
         ok &= check("no_work_agents", data["no_work_agents"], ["agent-271"])
         code, _ = scan_args("--session", str(session), "--fail-on", "no-work")
         ok &= check("exit --fail-on no-work", code, 1)
-        ok &= check("nested_background_spawns", data["nested_background_spawns"], 1)
+        ok &= check("nested_background_spawns", data["nested_background_spawns"], 0)
+        ok &= check("nested_background_ids", data["nested_background_ids"], [])
+        code, _ = scan_args("--session", str(session), "--fail-on", "nested-background")
+        ok &= check("nested background outside a goal is allowed", code, 0)
+        code, _ = scan_args("--session", str(session), "--fail-on", "poll")
+        ok &= check("nested parent task checks are polling", code, 1)
+        (session / "agents" / "agent-270" / "wire.jsonl").write_text(
+            "\n".join(NESTED_BASH_POLL_WIRE) + "\n", encoding="utf-8"
+        )
+        code, _ = scan_args("--session", str(session), "--fail-on", "poll")
+        ok &= check("nested Bash polling remains a finding", code, 1)
+        (session / "agents" / "agent-270" / "wire.jsonl").write_text(
+            "\n".join(NESTED_WIRE) + "\n", encoding="utf-8"
+        )
+        (session / "agents" / "main" / "wire.jsonl").write_text(
+            "\n".join(GOAL_BACKGROUND_WIRE) + "\n", encoding="utf-8"
+        )
+        code, data = scan_args("--session", str(session), "--json")
+        assert data is not None
+        ok &= check("nested_background_spawns under a main goal", data["nested_background_spawns"], 1)
         ok &= check(
-            "nested_background_ids",
+            "nested_background_ids under a main goal",
             data["nested_background_ids"],
             ["agent-270 -> agent-272"],
         )
         code, _ = scan_args("--session", str(session), "--fail-on", "nested-background")
-        ok &= check("exit --fail-on nested-background", code, 1)
+        ok &= check("nested background under a main goal is a finding", code, 1)
 
         print("seat-failure.jsonl: a provider banner or failed child is a dead seat")
         code, data = scan(root / "seat-failure.jsonl")
@@ -1021,6 +1117,8 @@ def main(argv: list[str]) -> int:
         return self_test()
     if args.session and args.wire:
         parser.error("give one wire path or --session, not both")
+    if args.wire and args.fail_on == "nested-background":
+        parser.error("--fail-on nested-background requires --session for main-wire goal state")
     if args.session:
         return run_session(Path(args.session), args.fail_on, args.json)
     if not args.wire:

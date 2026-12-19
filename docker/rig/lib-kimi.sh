@@ -110,12 +110,14 @@ harness_context() {
   managed="$(kimi_plugin_root_for "$KIMI_CODE_HOME")" \
     || { fail context "installed.json has no enabled managed root"; matrix plugin-direct FAIL "no managed root"; return; }
 
-  # Static contract check on the managed copy's content; it does not prove
-  # runtime behavior.
   assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
     "## Waiting and notifications"
   assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
     "## Goal mode"
+  assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
+    "stays in an ordinary interactive session by default"
+  assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
+    "Nested children run in the background by default"
 
   ensure_mock || { matrix plugin-direct FAIL "mock unavailable"; return; }
 
