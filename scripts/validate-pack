@@ -29,6 +29,7 @@ KIMI_PROFILE_SECTIONS = ("Subagents", "Waiting and notifications", "Goal mode", 
 KIMI_PROFILE_REQUIREMENTS = (
     ("Goal mode", "stays in an ordinary interactive session by default", "interactive default"),
     ("Subagents", "Nested children run in the background by default", "nested background default"),
+    ("Waiting and notifications", "Wait for background children; do not actively check on them", "background wait rule"),
 )
 KIMI_AGENT_RUN_MODE = "Subagents and Goal mode sections"
 

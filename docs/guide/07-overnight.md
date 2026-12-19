@@ -33,7 +33,7 @@ Walk through what each line buys you:
 - "done means..." turns the goal into checks every iteration can run.
 - "fresh worktree off `<base>`" keeps the run from colliding with anything else you have open.
 - "don't ask me before committing" pre-answers the permission the agent would otherwise block on.
-- The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) checks the finish condition after each wake. Cursor and Claude use `/loop`. On Kimi, a background worker's completion wakes the caller. Use `/goal` only when you want goal mode.
+- The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) checks the finish condition after each wake. Cursor and Claude use `/loop`. On Kimi, a background worker's completion wakes the caller; wait for that notification rather than actively checking on the worker. Use `/goal` only when you want goal mode.
 - The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
 
 Because you'll review this work after stepping away, `/poteto-mode` routes it through [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases before any code and wires in the decision log.
@@ -148,6 +148,6 @@ Every loop above still waits for you to start it. A scheduled or event-driven au
 
 pstack ships this as a dormant [automation pack](../../automations/benny/README.md) for Slack issue reports. One automation triages each report. The other reproduces confirmed bugs and may prepare a small draft fix. Point an agent at its [`FOR_AGENTS.md`](../../automations/benny/FOR_AGENTS.md) and name the target repository to set it up.
 
-**Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give the wake mechanism a predicate that can pass or fail (`/loop` on Cursor and Claude, `/goal` on Kimi).
+**Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give the continuation a predicate that can pass or fail (`/loop` on Cursor and Claude; on Kimi, background workers with completion notifications, or `/goal` only when you want goal mode).
 
 Next: [Steer with principle names](./08-principles.md).

@@ -230,12 +230,17 @@ class PackTests(ScratchCase):
         profile.parent.mkdir(parents=True)
         nested = "Nested children run in the background by default."
         goal = "Long work stays in an ordinary interactive session by default."
+        wait = "Wait for background children; do not actively check on them."
         valid = (f"## Subagents\n- **{nested}**\n## Waiting and notifications\n"
-                 f"## Goal mode\n{goal}\n## Plan mode\n## Cost and context\n")
+                 f"- **{wait}**\n## Goal mode\n{goal}\n## Plan mode\n## Cost and context\n")
         profile.write_text(valid)
         result = self.cli("validate-pack")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for marker, diagnostic in ((nested, "nested background default"), (goal, "interactive default")):
+        for marker, diagnostic in (
+            (nested, "nested background default"),
+            (goal, "interactive default"),
+            (wait, "background wait rule"),
+        ):
             for replacement in ("", f"`{marker}`", f"\n```text\n{marker}\n```\n"):
                 with self.subTest(marker=marker, replacement=replacement):
                     profile.write_text(valid.replace(marker, replacement) + marker + "\n")
@@ -246,7 +251,9 @@ class PackTests(ScratchCase):
     def test_kimi_profile_checks_padded_and_empty_final_sections(self):
         profile = self.root / "references/harnesses/kimi.md"
         profile.parent.mkdir(parents=True)
-        other = ("## Waiting and notifications\n## Goal mode\n"
+        other = ("## Waiting and notifications\n"
+                 "- **Wait for background children; do not actively check on them.**\n"
+                 "## Goal mode\n"
                  "Long work stays in an ordinary interactive session by default.\n"
                  "## Plan mode\n## Cost and context\n")
         for heading in ("## Subagents", "  ## Subagents  ", "## Subagents\t"):
@@ -261,7 +268,9 @@ class PackTests(ScratchCase):
         profile.parent.mkdir(parents=True)
         profile.write_text(
             "## Subagents\nNested children run in the background by default.\n"
-            "## Waiting and notifications\n## Goal mode\n"
+            "## Waiting and notifications\n"
+            "- **Wait for background children; do not actively check on them.**\n"
+            "## Goal mode\n"
             "Long work stays in an ordinary interactive session by default.\n"
             "## Plan mode\n## Cost and context\n")
         config = self.root / "harness-agents" / "source" / "harnesses.json"
