@@ -9,7 +9,7 @@
           "frontmatter": {
             "subagents": "coder, explore, plan, comment-sicko"
           },
-          "run_mode": "**Run mode.** On Kimi neither frontmatter background field is recognized; the caller's `run_in_background` governs and defaults to false. Callers pass `true` outside Goal and Tower modes per the Kimi profile."
+          "run_mode": "**Run mode.** Kimi ignores background fields in frontmatter. Before calling `Agent`, choose `run_in_background` using the active Kimi profile's Subagents and Goal mode sections."
         },
         "comment-sicko": {
           "frontmatter": {

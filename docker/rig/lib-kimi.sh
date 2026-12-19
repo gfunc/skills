@@ -116,6 +116,8 @@ harness_context() {
     "## Goal mode"
   assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
     "stays in an ordinary interactive session by default"
+  assert_grep context "kimi profile contract" "$managed/references/harnesses/kimi.md" \
+    "Nested children run in the background by default"
 
   ensure_mock || { matrix plugin-direct FAIL "mock unavailable"; return; }
 

@@ -225,21 +225,63 @@ class PackTests(ScratchCase):
             path.write_text(f"---\nname: fixture\ndescription: {description}\n---\n# Fixture\n")
             self.assertNotEqual(self.cli("validate-pack").returncode, 0)
 
-    def test_kimi_profile_goal_default_is_required_inside_the_section(self):
+    def test_kimi_profile_defaults_are_scoped_to_their_own_sections(self):
+        profile = self.root / "references/harnesses/kimi.md"
+        profile.parent.mkdir(parents=True)
+        nested = "Nested children run in the background by default."
+        goal = "Long work stays in an ordinary interactive session by default."
+        valid = (f"## Subagents\n- **{nested}**\n## Waiting and notifications\n"
+                 f"## Goal mode\n{goal}\n## Plan mode\n## Cost and context\n")
+        profile.write_text(valid)
+        result = self.cli("validate-pack")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for marker, diagnostic in ((nested, "nested background default"), (goal, "interactive default")):
+            for replacement in ("", f"`{marker}`", f"\n```text\n{marker}\n```\n"):
+                with self.subTest(marker=marker, replacement=replacement):
+                    profile.write_text(valid.replace(marker, replacement) + marker + "\n")
+                    result = self.cli("validate-pack")
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(diagnostic, result.stderr)
+
+    def test_kimi_profile_checks_padded_and_empty_final_sections(self):
+        profile = self.root / "references/harnesses/kimi.md"
+        profile.parent.mkdir(parents=True)
+        other = ("## Waiting and notifications\n## Goal mode\n"
+                 "Long work stays in an ordinary interactive session by default.\n"
+                 "## Plan mode\n## Cost and context\n")
+        for heading in ("## Subagents", "  ## Subagents  ", "## Subagents\t"):
+            with self.subTest(heading=heading):
+                profile.write_text(other + heading)
+                result = self.cli("validate-pack")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("nested background default", result.stderr)
+
+    def test_kimi_agent_run_mode_defers_to_profile(self):
         profile = self.root / "references" / "harnesses" / "kimi.md"
         profile.parent.mkdir(parents=True)
-        sections = ("Waiting and notifications", "Goal mode", "Plan mode", "Cost and context")
-        profile.write_text("\n".join(f"## {name}\n" for name in sections))
-        result = self.cli("validate-pack")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("interactive default", result.stderr)
-        profile.write_text("\n".join(f"## {name}\n" for name in sections)
-                           + "\nstays in an ordinary interactive session by default\n")
-        result = self.cli("validate-pack")
-        self.assertNotEqual(result.returncode, 0)
-        profile.write_text("## Waiting and notifications\n## Goal mode\n"
-                           "Long work stays in an ordinary interactive session by default.\n"
-                           "## Plan mode\n## Cost and context\n")
+        profile.write_text(
+            "## Subagents\nNested children run in the background by default.\n"
+            "## Waiting and notifications\n## Goal mode\n"
+            "Long work stays in an ordinary interactive session by default.\n"
+            "## Plan mode\n## Cost and context\n")
+        config = self.root / "harness-agents" / "source" / "harnesses.json"
+        config.parent.mkdir(parents=True)
+
+        def write_mode(value):
+            config.write_text(json.dumps({"harnesses": {"kimi": {"agents": {
+                "poteto-agent": {"run_mode": value}
+            }}}}))
+
+        pointer = "Choose the flag using the active Kimi profile's Subagents and Goal mode sections."
+        old_rule = "Callers pass `true` outside Goal and Tower modes per the Kimi profile."
+        for invalid in (old_rule, pointer + " " + old_rule, None):
+            with self.subTest(invalid=invalid):
+                write_mode(invalid)
+                result = self.cli("validate-pack")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("Kimi poteto-agent run_mode", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+        write_mode(pointer)
         result = self.cli("validate-pack")
         self.assertEqual(result.returncode, 0, result.stderr)
 

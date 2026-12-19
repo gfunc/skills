@@ -71,6 +71,20 @@ class AutopilotStackCase(unittest.TestCase):
         self.assertIn("](../poteto-mode/SKILL.md#concurrency-limits)", swarm)
         self.assertNotIn("Spawn all N workers in one message", swarm)
 
+    def test_kimi_parallel_guide_keeps_ordinary_work_interactive(self):
+        guide = (ROOT / "docs/guide/07-overnight.md").read_text(encoding="utf-8")
+        section = guide.split("## Run many projects in parallel", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("stay in an ordinary interactive session", section)
+        self.assertIn("run independent workers in the background", section)
+        self.assertIn("When you explicitly start a goal", section)
+        self.assertIn("run workers at every level in the foreground", section)
+        self.assertNotIn("start a `/goal` on the coordinator", section)
+        self.assertNotIn("Run those workers in the foreground", section)
+        recipe = (ROOT / "skills/poteto-help/references/recipes.md").read_text(encoding="utf-8")
+        for example in (guide, recipe):
+            self.assertNotIn("/goal on Kimi", example)
+            self.assertIn("completion notifications on Kimi", example)
+
     def test_feature_requires_a_behavioral_failure_before_implementation(self):
         feature = (PLAYBOOKS / "feature.md").read_text(encoding="utf-8")
         self.assertRegex(feature, r"Before (?:any )?production edits[^.]*fail[^.]*intended reason")

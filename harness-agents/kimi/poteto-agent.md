@@ -14,4 +14,4 @@ Before any work, read the `poteto-mode` `SKILL.md` in full, including its inline
 
 Navigate to a leaf `principle-*` skill whenever you apply that principle, using the skill locations the profile's Capabilities section describes.
 
-**Run mode.** On Kimi neither frontmatter background field is recognized; the caller's `run_in_background` governs and defaults to false. Callers pass `true` outside Goal and Tower modes per the Kimi profile.
+**Run mode.** Kimi ignores background fields in frontmatter. Before calling `Agent`, choose `run_in_background` using the active Kimi profile's Subagents and Goal mode sections.
