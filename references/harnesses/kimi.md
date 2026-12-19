@@ -64,7 +64,9 @@ Append-only JSONL, protocol 1.5, first line `metadata`. Correlate across trails 
 - `/goal <objective>` starts a persistent objective the session pursues across automatically continuing turns. State the finish line and the stop condition; the objective runs up to 4000 characters.
 - A goal stops as `complete`, `paused`, or `blocked`. `/goal status`, `pause`, `resume`, `cancel`, `replace`, and `next` manage it.
 - Budgets exist for time, turns, and tokens; `/goal status` reports progress. `SetGoalBudget` is the main-agent tool where it is exposed.
-- Keep ordinary interactive runs in their current mode so the operator can use the conversation between dispatch and completion. Use `/goal` when the operator asks for goal-driven continuation. Use CronCreate for timed audit ticks. There is no `/loop`.
+- Long-running and multi-phase work stays in an ordinary interactive session by default. Spawn background subagents, let each completion notification resume the session, and keep the conversation available to the operator between dispatches. This covers a request to run to completion, drive a plan, or orchestrate a stack.
+- Call `CreateGoal` only when the operator asks for goal mode, or asks for a goal that survives a CLI restart. An operator request to "write a goal" asks for a drafted objective. Draft it and post it for review, call no tool, and continue in the ordinary session unless the operator then asks for goal mode.
+- Use CronCreate for timed audit ticks. There is no `/loop`.
 - Under a goal, spawn every child in the foreground. Foreground calls in one message still run concurrently. A goal continues the turn as soon as one ends, so a background child leaves the next turn with nothing to do but poll.
 - A timed audit tick and a goal are mutually exclusive. The goal is the continuation. Delete an armed tick on pause, completion, or cancel.
 - **Operator gates stop continuation.** Before waiting for an Arena direction choice, a degraded-comparison decision, a spec confirmation, or another operator decision, mark the active goal as blocked or paused and delete any armed tick. End the turn. The operator's reply resumes the same effort and, when still wanted, the goal or schedule. A continuation that answers the gate for the operator is a violation, not progress.
@@ -94,7 +96,7 @@ Append-only JSONL, protocol 1.5, first line `metadata`. Correlate across trails 
 
 - The wire carries `usage.record` and `token_counting.measured` events; there is no model-visible cost API.
 - Switching model or effort invalidates the prompt cache. Each child consumes tokens.
-- `/goal` and `SetGoalBudget` bound a long run; goal continuation checkpoints across turns instead of holding one giant turn open.
+- `/goal` and `SetGoalBudget` bound a run the operator put in goal mode; goal continuation checkpoints across turns instead of holding one giant turn open. A long run alone is not the reason to enter it.
 
 ## Forge
 
@@ -136,7 +138,7 @@ poteto-mode resolves its delegates through this mapping. The chat that receives 
 - **Frontend designer:** the plugin agent `frontend-designer` from `harness-agents/kimi/frontend-designer.md`, which reads `skills/design-craft/SKILL.md` before producing a candidate.
 - **Nested spawn:** yes. Every agent, custom included, gets the `Agent` tool and can spawn its own children. The `subagents` field narrows the allowed child types; with no field the default set is `coder, explore, plan`. The check runs before any child starts and the error names the allowed set, for example `Subagent type "plan" is not allowed for this agent. Allowed subagent types: coder, explore.` Custom agents sit outside the default set, so a plain child cannot spawn another custom agent unless its list names that type. No depth number is documented. Tested on Kimi Code 2.10.0.
 - **Parallel spawn:** yes; independent `Agent` calls in one message run concurrently (background outside an active goal), and `AgentSwarm` fans out a template.
-- **Continuation:** `/goal` is native; CronCreate is the timed tick. There is no `/loop`. Outside a goal, background subagent completions resume the session. Under a goal, spawn children in the foreground and arm no audit tick.
+- **Continuation:** the default for long work is the interactive session with background subagents, per the Goal mode section. `/goal` is native and applies when the operator asks for goal mode; CronCreate is the timed tick. There is no `/loop`. Outside a goal, background subagent completions resume the session. Under a goal, spawn children in the foreground and arm no audit tick.
 - **Frontmatter:** `background` no, `is_background` no, `subagents` yes, `tools` yes, `model` ignored (agent files cannot set a model).
 - **Fallback:** only when a harness reports no spawn at all. Kimi always has `Agent`, so this fallback is unused; if a future build removes spawning, the main agent runs the playbook step itself in sequence, disclosed in the ledger.
 

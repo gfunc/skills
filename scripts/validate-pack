@@ -31,6 +31,7 @@ KIMI_PROFILE_SECTIONS = (
     "## Plan mode",
     "## Cost and context",
 )
+KIMI_GOAL_DEFAULT = "stays in an ordinary interactive session by default"
 
 
 def prose(text: str, *, keep_inline: bool = False) -> str:
@@ -260,9 +261,6 @@ def generated_agents(root: Path) -> list[str]:
 
 
 def profile_contract(root: Path) -> list[str]:
-    # The Kimi profile alone carries the sections the adapter contract depends
-    # on; other harness profiles keep their own shape. A pack with no Kimi
-    # profile at all is the installer's failure to name, not this check's.
     path = root / KIMI_PROFILE
     if not path.is_file():
         return []
@@ -270,10 +268,15 @@ def profile_contract(root: Path) -> list[str]:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         return [f"{KIMI_PROFILE}: {error}"]
-    headings = {line.strip() for line in prose(text).splitlines()
+    body = prose(text)
+    headings = {line.strip() for line in body.splitlines()
                 if re.match(r"#{1,6}\s", line.strip())}
-    return [f"{KIMI_PROFILE}: missing section {section}"
-            for section in KIMI_PROFILE_SECTIONS if section not in headings]
+    problems = [f"{KIMI_PROFILE}: missing section {section}"
+                for section in KIMI_PROFILE_SECTIONS if section not in headings]
+    goal = re.search(r"(?ms)^## Goal mode\n(.*?)(?=^## |\Z)", body)
+    if goal and KIMI_GOAL_DEFAULT not in goal.group(1):
+        problems.append(f"{KIMI_PROFILE}: Goal mode section does not state the interactive default")
+    return problems
 
 
 def check(root: Path) -> tuple[list[str], list[str]]:

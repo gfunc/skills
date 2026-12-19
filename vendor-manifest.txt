@@ -72,6 +72,8 @@
 #   skills/poteto-mode/SKILL.md: 0.11.0 design workflow verification lanes (operator-approved 2026-12-18): block broken journeys, new accessibility failures, critical responsive failures, and binding-requirement violations; hold missing required evidence and separate minor or unrelated defects
 #   skills/poteto-mode/playbooks/multi-phase-plan.md: 0.11.0 design workflow verification lanes (operator-approved 2026-12-18): add accepted audit journeys and applicable UI checks to live verification lanes
 #   skills/poteto-mode/playbooks/feature.md: 0.11.0 design workflow verification lanes (operator-approved 2026-12-18): verify accepted audit journeys on the implemented product and apply the UI audit delivery gates
+#   skills/poteto-mode/SKILL.md — 0.11.1 goal default (operator-approved 2026-12-19): the Autonomous run entry reads a Kimi "/goal" as a continuation example instead of a trigger, so long work takes the Kimi profile's interactive default
+#   skills/poteto-mode/playbooks/autonomous-run.md — 0.11.1 goal default (operator-approved 2026-12-19): step 2 applies the profile's continuation default before arming a goal, and the reply names the mechanism chosen
 BASE d618077ddf2fa8e8f35e0616b18c8692677a4efb
 skills/architect/
 skills/arena/

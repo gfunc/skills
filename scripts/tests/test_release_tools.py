@@ -225,6 +225,24 @@ class PackTests(ScratchCase):
             path.write_text(f"---\nname: fixture\ndescription: {description}\n---\n# Fixture\n")
             self.assertNotEqual(self.cli("validate-pack").returncode, 0)
 
+    def test_kimi_profile_goal_default_is_required_inside_the_section(self):
+        profile = self.root / "references" / "harnesses" / "kimi.md"
+        profile.parent.mkdir(parents=True)
+        sections = ("Waiting and notifications", "Goal mode", "Plan mode", "Cost and context")
+        profile.write_text("\n".join(f"## {name}\n" for name in sections))
+        result = self.cli("validate-pack")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("interactive default", result.stderr)
+        profile.write_text("\n".join(f"## {name}\n" for name in sections)
+                           + "\nstays in an ordinary interactive session by default\n")
+        result = self.cli("validate-pack")
+        self.assertNotEqual(result.returncode, 0)
+        profile.write_text("## Waiting and notifications\n## Goal mode\n"
+                           "Long work stays in an ordinary interactive session by default.\n"
+                           "## Plan mode\n## Cost and context\n")
+        result = self.cli("validate-pack")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_broken_metadata_and_tracked_runtime_state_fail(self):
         (self.root / "skills/fixture/SKILL.md").write_text("---\nname: fixture\n---\n")
         runtime = self.root / ".scratch" / "leak.txt"
