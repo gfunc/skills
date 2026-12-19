@@ -1,6 +1,6 @@
 ---
 name: design-craft
-description: "Design guidance for interfaces: design principles, design laws, design-system extraction, a craft floor for candidates, a UX question inventory, and an information-architecture method. Use when applying design guidance to an interface, checking a UI against design laws, deriving a design system from source, asking which UX questions a prototype interview should cover, or deciding what objects an interface has and how they are grouped."
+description: "Design guidance for interfaces: design principles, design laws, design-system extraction, a craft floor for candidates, a list of generated-UI tells with their replacements, motion decisions, a UX question inventory, and an information-architecture method. Use when applying design guidance to an interface, checking a UI against design laws, deciding whether and how a transition animates, spotting card grids, eyebrow labels, or stock copy a generated page falls into, deriving a design system from source, asking which UX questions a prototype interview should cover, or deciding what objects an interface has and how they are grouped."
 ---
 
 # Design craft
@@ -15,9 +15,11 @@ Read the reference your branch needs. Do not read all of them.
 |---|---|
 | [design-principles](references/design-principles.md) | You need craft guidance: input and interaction, layout, visual design, accessibility, anti-patterns, or a contested question. |
 | [design-laws](references/design-laws.md) | You are citing a law anchor in a finding, a row, or a design argument, or resolving a conflict between sources. |
-| [design-context](references/design-context.md) | An existing product, brand package, or measured reference supplies constraints, and you need their provenance. |
+| [design-context](references/design-context.md) | An existing product, brand package, or measured reference supplies constraints, and you need their provenance, or the brief names a gallery, a published `DESIGN.md`, or a prompt library and you need to know what it can bind. |
 | [design-system-extraction](references/design-system-extraction.md) | You are deriving a design context from a codebase or a rendered page. |
 | [frontend-craft](references/frontend-craft.md) | A candidate artifact needs the floor cleared before comparison, the baseline defaults applied, or you need accessibility evidence from a rendered artifact. |
+| [slop-tells](references/slop-tells.md) | A candidate reads as generated: card grids, eyebrow labels, gradient text, stock copy, the same fade on every section. Each tell carries its replacement. |
+| [motion-craft](references/motion-craft.md) | You are deciding whether a transition runs, its duration and origin, how it behaves when reversed, or how a streaming, waiting, or agent surface shows state. |
 | [motion-performance](references/motion-performance.md) | An animation stutters, an interaction feels slow, or you need trace evidence before attributing rendering delay or claiming a speedup. |
 | [metadata](references/metadata.md) | A page needs title, language, indexing, or sharing-preview checks appropriate to its audience and journey. |
 | [ux-question-inventory](references/ux-question-inventory.md) | You are running a UX interview and need to know which dimensions to cover. |

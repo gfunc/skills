@@ -1,6 +1,6 @@
 # Frontend craft
 
-This reference owns the concrete checks a candidate artifact clears before it is compared, and the method for producing accessibility evidence on a rendered artifact. [`design-principles.md`](design-principles.md) owns the standards and the reasoning behind them. [`design-laws.md`](design-laws.md) owns law anchors. This file owns the checks.
+This reference owns the concrete checks a candidate artifact clears before it is compared, and the method for producing accessibility evidence on a rendered artifact. [`design-principles.md`](design-principles.md) owns the standards and the reasoning behind them. [`design-laws.md`](design-laws.md) owns law anchors. [`slop-tells.md`](slop-tells.md) owns the generated-looks list, [`motion-craft.md`](motion-craft.md) owns transition decisions, and [`motion-performance.md`](motion-performance.md) owns animation performance diagnosis. This file owns the checks.
 
 A comparison spends the operator's attention. Clear the floor before you compare.
 
@@ -44,7 +44,11 @@ These checks are mandatory on every product, including products whose measured t
 
 ## Motion
 
-Name the properties you transition. `transition: all` animates properties you did not choose, including ones that trigger layout. Animate `transform`, `opacity`, or `clip-path`. Honor `prefers-reduced-motion` with a cross-fade or an instant change, never by deleting the feedback. [`design-principles.md`](design-principles.md) §6.5 owns the timing window.
+Name the properties you transition. `transition: all` animates properties you did not choose, including ones that trigger layout. Animate `transform`, `opacity`, or `clip-path`. Honor `prefers-reduced-motion` with a cross-fade or an instant change, never by deleting the feedback. [`design-principles.md`](design-principles.md) §6.5 owns the timing window. [`motion-craft.md`](motion-craft.md) owns whether a transition runs at all, its origin, and its behaviour when reversed.
+
+## Generated looks
+
+A page assembled from defaults reads as generated before it reads as wrong. Check the candidate against [`slop-tells.md`](slop-tells.md): a card grid as the page structure, a label above every heading, gradient text, the same fade-up on every section, stock copy. A cluster is the finding. One tell the brief asked for, or the product's design context already commits to, is a decision and stays.
 
 ## Openings
 
@@ -66,6 +70,6 @@ Standards live in [`design-principles.md`](design-principles.md) §9. This is ho
 
 ## Credits
 
-Type restraint, transition-property discipline, opening selection, and the imagery rules adapt [`gemini-frontend-design`](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) from `google-gemini/demolab` (Apache-2.0). The accessibility evidence method adapts [`a11y-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/main/skills/a11y-debugging) from `ChromeDevTools/chrome-devtools-mcp` (Apache-2.0). The guidance is paraphrased and no upstream text is reproduced.
+Type restraint, transition-property discipline, opening selection, and the imagery rules adapt [`gemini-frontend-design`](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) from `google-gemini/demolab` (Apache-2.0). The accessibility evidence method adapts [`a11y-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/main/skills/a11y-debugging) from `ChromeDevTools/chrome-devtools-mcp` (Apache-2.0). The guidance is paraphrased and no upstream text is reproduced. The generated-looks check points at [`slop-tells.md`](slop-tells.md), which carries its own credits.
 
 The upstream sources are vendored at [`vendor/gemini-frontend-design.upstream.md`](vendor/gemini-frontend-design.upstream.md), [`vendor/a11y-debugging/SKILL.upstream.md`](vendor/a11y-debugging/SKILL.upstream.md), and [`vendor/a11y-debugging/references/a11y-snippets.upstream.md`](vendor/a11y-debugging/references/a11y-snippets.upstream.md), with the pinned revisions in [`vendor/PROVENANCE.md`](vendor/PROVENANCE.md). Read the local copies; do not fetch the upstream URLs.
