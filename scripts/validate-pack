@@ -25,12 +25,13 @@ LIMITS = (
 
 
 KIMI_PROFILE = "references/harnesses/kimi.md"
-KIMI_PROFILE_SECTIONS = (
-    "## Waiting and notifications",
-    "## Goal mode",
-    "## Plan mode",
-    "## Cost and context",
+KIMI_PROFILE_SECTIONS = ("Subagents", "Waiting and notifications", "Goal mode", "Plan mode", "Cost and context")
+KIMI_PROFILE_REQUIREMENTS = (
+    ("Goal mode", "stays in an ordinary interactive session by default", "interactive default"),
+    ("Subagents", "Nested children run in the background by default", "nested background default"),
+    ("Waiting and notifications", "Wait for background children; do not actively check on them", "background wait rule"),
 )
+KIMI_AGENT_RUN_MODE = "Subagents and Goal mode sections"
 
 
 def prose(text: str, *, keep_inline: bool = False) -> str:
@@ -260,9 +261,6 @@ def generated_agents(root: Path) -> list[str]:
 
 
 def profile_contract(root: Path) -> list[str]:
-    # The Kimi profile alone carries the sections the adapter contract depends
-    # on; other harness profiles keep their own shape. A pack with no Kimi
-    # profile at all is the installer's failure to name, not this check's.
     path = root / KIMI_PROFILE
     if not path.is_file():
         return []
@@ -270,10 +268,34 @@ def profile_contract(root: Path) -> list[str]:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         return [f"{KIMI_PROFILE}: {error}"]
-    headings = {line.strip() for line in prose(text).splitlines()
-                if re.match(r"#{1,6}\s", line.strip())}
-    return [f"{KIMI_PROFILE}: missing section {section}"
-            for section in KIMI_PROFILE_SECTIONS if section not in headings]
+    sections = {}
+    lines = []
+    for line in prose(text).splitlines():
+        heading = re.fullmatch(r" {0,3}(#{1,2})[ \t]+(.+?)\s*", line)
+        if heading:
+            lines = []
+            if heading[1] == "##":
+                sections[heading[2]] = lines
+        else:
+            lines.append(line)
+    problems = [f"{KIMI_PROFILE}: missing section ## {section}"
+                for section in KIMI_PROFILE_SECTIONS if section not in sections]
+    for section, required, diagnostic in KIMI_PROFILE_REQUIREMENTS:
+        if section in sections and required not in "\n".join(sections[section]):
+            problems.append(f"{KIMI_PROFILE}: {section} section does not state the {diagnostic}")
+
+    config_path = root / "harness-agents" / "source" / "harnesses.json"
+    if config_path.is_file():
+        try:
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            run_mode = config["harnesses"]["kimi"]["agents"]["poteto-agent"]["run_mode"]
+        except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
+            problems.append(f"harness-agents/source/harnesses.json: invalid Kimi poteto-agent run_mode: {error}")
+        else:
+            if (not isinstance(run_mode, str) or KIMI_AGENT_RUN_MODE not in run_mode
+                    or "Callers pass `true` outside Goal and Tower modes" in run_mode):
+                problems.append("harness-agents/source/harnesses.json: Kimi poteto-agent run_mode must defer to the Kimi profile")
+    return problems
 
 
 def check(root: Path) -> tuple[list[str], list[str]]:

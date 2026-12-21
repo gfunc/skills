@@ -9,7 +9,7 @@ re-test a claim after a harness upgrade.
 
 | harness | native spawn | gate | default child types | depth |
 |---|---|---|---|---|
-| Kimi | yes, `Agent` on every agent | `subagents:` child-type allowlist | `coder, explore, plan` when the field is absent | undocumented; custom agents sit outside the default set |
+| Kimi | `Agent` on a custom parent that may delegate | caller tools and `subagents:` child-type allowlist | `coder, explore, plan` when the field is absent | In Kimi Code 2.10.1, built-in `coder`, `explore`, and `plan` do not receive `Agent` in their tool lists. Custom agents can delegate to allowed types. |
 | Claude | yes, `Task` | the child definition needs the spawn tool in its `tools` | harness defaults | three layers below main by default |
 | Codex | yes, `spawn_agent` | `agents.enabled = false` removes the multi-agent tools | harness defaults | undocumented |
 | Pi | no stock tool | none | none; delegation is a child `pi` process | extension-defined |
@@ -66,6 +66,18 @@ Tested 2026-10-28.
   `disallowedTools: Agent, AgentSwarm` and `subagents: ""`, so it reads and
   reviews without spawning another reviewer. One live run returned a report in
   88 seconds. Spawn, tool restrictions, and that report are verified.
+- **Kimi Code 2.10.1, 2026-12-19.** In an isolated TUI with a scripted model,
+  a background custom agent launched `coder` once in each mode. In both runs,
+  the main `/tasks` list showed only the custom agent. Its preview showed the
+  `Agent` call. In the background run, the custom agent's `TaskList` showed
+  `coder`, and `coder` saw its own background Bash task. Each completion
+  reached its direct parent before that parent reported completion.
+  The local 2.10.1 source confirms the tool boundary. `CODER_TOOLS` and
+  `EXPLORE_TOOLS` omit `Agent` in
+  `packages/agent-core-v2/src/session/agentLifecycle/profile/profiles.ts:44-76`.
+  `PLAN_TOOLS` omits it in
+  `packages/agent-core-v2/src/features/plan/profile/plan.ts:8-16`.
+  `apps/kimi-code/package.json:3` scopes that source checkout to version 2.10.1.
 - **Claude Code 2.1.307.** main to `general-purpose` to grandchild, which
   returned `DEEP-OK`. Three layers reachable.
 - **Codex CLI 0.163.0.** Not exercised here because the machine is not logged
