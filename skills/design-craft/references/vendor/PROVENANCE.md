@@ -63,6 +63,20 @@ Three files differ from the upstream bytes. The only changes retarget internal r
 
 The other eighteen files are byte-identical to upstream at the pinned revision.
 
+## Paraphrased sources
+
+Two references adapt upstream documents by paraphrase rather than by copying a file. No upstream text is reproduced, so no bytes are vendored and no hash applies. The revision column is the upstream commit the paraphrase was written against; a refresh means re-reading the upstream file at a newer revision and revising the reference.
+
+| Source | License | Reference | Revision |
+|---|---|---|---|
+| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) `.agents/skills/impeccable/reference/craft-floor.md`, `animate.md` | Apache-2.0 | [`slop-tells.md`](../slop-tells.md), [`motion-craft.md`](../motion-craft.md) | `2fd0fea3667c` |
+| [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) `skills/taste-skill/library/generic.json`, `references/craft.md`, `references/copy-tells.md` | MIT | [`slop-tells.md`](../slop-tells.md) | `bada7b70eb0c` |
+| [`emilkowalski/skills`](https://github.com/emilkowalski/skills) `skills/emil-design-eng/SKILL.md` | MIT | [`motion-craft.md`](../motion-craft.md) | `82d613b20ae1` |
+| [`jakubkrehel/make-interfaces-feel-better`](https://github.com/jakubkrehel/make-interfaces-feel-better) `skills/make-interfaces-feel-better/SKILL.md`, `animations.md` | MIT | [`motion-craft.md`](../motion-craft.md) | `2a1d3affe5ba` |
+| [`flohoeller/affectui`](https://github.com/flohoeller/affectui) `skills/affectui/SKILL.md` | MIT | [`motion-craft.md`](../motion-craft.md) | `8a4ce11b8a6c` |
+
+Sources surveyed and left out: `vercel-labs/web-interface-guidelines` (no LICENSE file; its rules overlap [`design-principles.md`](../design-principles.md) §9 and [`frontend-craft.md`](../frontend-craft.md)); the commercial MCP products ThinkUI, Uizze, and Scrolltide (no public text or licence); and the galleries footer.design, cta.gallery, Inspora, and Refero Styles (screenshots and third-party brands, which belong to their owners). [`design-context.md`](../design-context.md) names the last three as sources an operator may cite, with what each can bind.
+
 ## Updating
 
 The upstream revisions are pinned, so a refresh is deliberate. Fetch the new file, replace the copy, retarget its internal links if it has any, recompute its hash, and update both tables. A file that differs from its upstream revision beyond a retargeted link is a bug, not a local edit.
