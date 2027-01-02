@@ -26,7 +26,7 @@ _Avoid_: task, story
 The open, unblocked, unclaimed tickets of a map — the decisions takeable right now. Never shortened to "frontier" (see Seam).
 
 **Surface**:
-A unit's execution surface (ui, cli, library, backend), inferred at plan-authoring time; it keys the lane profile the plan's PR section carries.
+The surface a **PR**'s change drives for verification (ui, cli, library, backend), inferred at plan time.
 
 ### Code design
 
@@ -127,34 +127,26 @@ _Avoid_: export, mirror
 ### Execution
 
 **Plan**:
-The approved scope, acceptance criteria, dependencies, and delivery decisions for a run. It groups units into PRs separately from the order in which the units can start.
+The approved scope, acceptance criteria, dependencies, and delivery decisions for a run. It lists the PRs in landing order and their dependency graph.
 _Avoid_: spec, design doc
 
-**Unit**:
-The smallest execution work item: one file lane, its own worktree and its own scoped tests, merged only when those tests pass.
-_Avoid_: box, task
-
 **Run**:
-The execution of one plan: its ready sets, unit gates, final verify, review and landing, recorded in the progress log and the run ledger. A run's artifacts (plan, briefs, reports, shots, decisions) live in its effort tree; the spec's parent is that tree.
+The execution of one plan: its dependency graph, PR checks, independent verdicts, and landing, recorded in the progress log. A run's artifacts (plan, briefs, reports, shots, decisions) live in its effort tree; the spec's parent is that tree.
 
 **Progress log**:
 The run's append-only execution record at `.scratch/<spec>/progress.md`, one line per state a resume needs. `show-me-your-work` owns its format and resume rule.
-_Avoid_: ledger, changelog
+_Avoid_: changelog
 
 **PR**:
-A group of units in one repository that the operator reviews and lands together or authorizes an owner to land.
+One change with its own verification evidence. Lands under the chosen Autopilot playbook.
 _Avoid_: branch, changeset
 
 **Owner**:
-The agent responsible for one PR's implementation, verification, and handoff. The owner is the sole writer of that PR's branch.
+The agent responsible for one PR's implementation and handoff. Independent reviewers or the swarm verify it. The owner is the sole writer of that PR's branch.
 
 **Lane**:
 One final-gate verification scenario, one per changed sub-feature plus the regression journey. There is no fixed count.
 _Avoid_: gates lane, ten lanes
-
-**File lane**:
-A disjoint file glob assigned to a unit for parallel execution. Always qualified; bare "lane" is a verification scenario.
-_Avoid_: lane
 
 **Drive**:
 The act of exercising the running app through its surface driver along one journey, capturing evidence. A final-gate lane is driven; it is not itself a drive.
@@ -179,13 +171,6 @@ The fan-out of lanes at a PR head whose reports aggregate into a verdict.
 The swarm's judgment on one patch: clean only when every lane passes, voided by a new head unless the patch itself is unchanged.
 _Avoid_: CI green, approval
 
-**Ledger**:
-The run's verification record in `run.md`: one row per gate and unit merge, with its evidence.
-_Avoid_: progress log
-
-**Standing orders**:
-The numbered constraint register — model policy, verification bar, forbidden paths, escalation — pasted verbatim into every plan, spawn, and resume.
-
 **Store**:
 The repo-local artifact root for all stack activity in one repository: its `.scratch/` directory, with each effort under `.scratch/<effort>/`. The local stand-in for Cursor's injected per-agent store.
 
@@ -200,10 +185,10 @@ _Avoid_: user
 
 Where planning and execution meet.
 
-- A plan divides a spec into **units** and groups those units into **PRs** by repository. **Work tickets** track the work independently of PR grouping.
+- A plan divides a spec into **PRs**, one change each, with a dependency graph. **Work tickets** track the work independently of the PR list.
 - A **decision ticket** has no execution counterpart; it is resolved before any plan exists.
-- The **ticket frontier** lists available decisions. The execution ready set contains units whose prerequisites have passed their checks.
-- **Standing orders** and **operator** name the same concept on both sides; the stack keeps its own standing-orders register and pastes it into every plan it emits.
+- The **ticket frontier** lists available decisions. A **PR** starts when its dependencies have passed their checks.
+
 ### Distribution
 
 **Harness**:

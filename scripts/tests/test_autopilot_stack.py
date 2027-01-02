@@ -11,7 +11,7 @@ STACK = PLAYBOOKS / "autopilot-stack.md"
 
 class AutopilotStackCase(unittest.TestCase):
     def test_entry_points_link_to_the_stack_rules(self):
-        for path in (MODE / "SKILL.md", PLAYBOOKS / "multi-phase-plan.md", ROOT / "docs/guide/07-overnight.md"):
+        for path in (MODE / "SKILL.md", ROOT / "docs/guide/07-overnight.md"):
             with self.subTest(path=path.relative_to(ROOT)):
                 links = {
                     (path.parent / target).resolve()
@@ -58,11 +58,20 @@ class AutopilotStackCase(unittest.TestCase):
     def test_plan_survives_a_change_of_playbook_or_goal(self):
         plan = (PLAYBOOKS / "multi-phase-plan.md").read_text(encoding="utf-8")
         mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
-        for field in ("acceptance criteria", "build prerequisites", "PR grouping", "concurrency limits",
-                      "verification policy", "merge authority"):
-            with self.subTest(field=field):
-                self.assertIn(field, plan)
+        for phrase in ("landing order", "dependency graph", "One PR is one change with its own evidence",
+                       "the one change it builds"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, plan)
+        for phrase in ("group them into units", "PR grouping", "integration PR per repository"):
+            self.assertNotIn(phrase, plan)
         self.assertRegex(mode, r"switching playbooks[^.]*replacing a goal[^.]*resuming[^.]*approved plan")
+        self.assertIn("](playbooks/multi-phase-plan.md)", mode)
+
+    def test_glossary_matches_the_pr_model(self):
+        glossary = (ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
+        for removed in ("**Unit**:", "**Ledger**:", "**Standing orders**:", "**File lane**:", "`run.md`"):
+            with self.subTest(removed=removed):
+                self.assertNotIn(removed, glossary)
 
     def test_swarm_uses_the_shared_limit(self):
         mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
