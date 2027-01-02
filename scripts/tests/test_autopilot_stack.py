@@ -101,6 +101,14 @@ class AutopilotStackCase(unittest.TestCase):
                 self.assertNotIn("to the plan checker", text)
                 self.assertNotIn("ten-lane", text)
 
+    def test_babysit_and_shipping_state_their_cross_file_rules(self):
+        mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
+        babysit = (PLAYBOOKS / "babysit.md").read_text(encoding="utf-8")
+        shipping = (PLAYBOOKS / "shipping.md").read_text(encoding="utf-8")
+        self.assertIn("opening mode bullet", mode)
+        self.assertIn("Map the request to the mode", babysit)
+        self.assertIn("`glab mr merge", shipping)
+
     def test_feature_requires_a_behavioral_failure_before_implementation(self):
         feature = (PLAYBOOKS / "feature.md").read_text(encoding="utf-8")
         self.assertRegex(feature, r"Before (?:any )?production edits[^.]*fail[^.]*intended reason")

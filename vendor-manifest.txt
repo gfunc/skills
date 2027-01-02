@@ -37,7 +37,7 @@
 #   skills/poteto-mode/scripts/worktree-audit.sh — takes a repeatable `--transcripts <dir>` instead of the Cursor transcript root (harness-adapter hunk)
 #   skills/poteto-help/SKILL.md — retains current Autopilot trigger wording and carries gfunc installation guidance
 #   skills/poteto-mode/playbooks/bug-fix.md — poteto-kimi-ready: profile-named continuation on the fix gate
-#   skills/poteto-mode/playbooks/babysit.md — poteto-kimi-ready: forge-CLI watchers, glab MR branch, and api reply path
+#   skills/poteto-mode/playbooks/babysit.md — poteto-kimi-ready: forge-CLI watchers, glab MR branch, api reply path, and the request-to-mode mapping
 #   skills/poteto-mode/playbooks/shipping.md — poteto-kimi-ready: forge-CLI merge watching, glab merge/readback branches
 #   skills/poteto-mode/playbooks/autopilot-full.md — poteto-kimi-ready: profile-named tick, glab forge, and the current blocking policy (operator-confirmed); upstream supplies the owner recovery, stuck-after, and rebase rules
 #   skills/poteto-mode/playbooks/autopilot-stack.md: 0.10.3 operator-approved dependency bases, explicit per-repository chains, checked joins, owner updates, and STACK-READY handoff; work items read as PRs
@@ -48,8 +48,10 @@
 #   docs/guide/07-overnight.md: 0.10.3 operator-approved branch target examples and large-spec planning, execution, and resume prompts
 #   skills/poteto-mode/playbooks/autonomous-run.md — retains the current mid-run discovery scope (operator-confirmed)
 #   skills/poteto-mode/playbooks/opening-a-pr.md — poteto-kimi-ready: GitLab create/retarget/ready/view branches, the interrogate step, and STACK-READY reporting
-#   skills/poteto-mode/references/glab-forge.md — poteto-kimi-ready: GitLab forge verb reference
+#   skills/poteto-mode/references/glab-forge.md — poteto-kimi-ready: GitLab forge verb reference (watch, view, threads, merge/retarget)
+#   skills/poteto-mode/playbooks/pause-safely.md, session-pickup.md — resume note lives in the effort store (.scratch/<feature-slug>/resume.md) and Session pickup step 1 reads it
 #   harness-agents/source/poteto-agent.md — resolves the plugin root from its own definition when a brief omits the skill and profile paths, and reports the omission (harness-adapter hunk)
+#   docs/ — deletion/addition detail inside this directory row: docs/harness/claude-code.md is deleted (superseded by references/harnesses/claude.md); docs/harness/nesting.md and docs/harness/wire-audit.md are gfunc-owned additions inside docs/
 #   docs/ — retains current Autopilot guide text and the harness wake wording while following the merged Sharpen, Interrogate, Arena, statechart, and ketchup-video contracts; the Orchestrate section follows upstream's removal
 #   .cursor-plugin/plugin.json — keeps the gfunc pack version synchronized with the other release manifests instead of upstream's version
 #   skills/poteto-mode/SKILL.md — principle hit-rate (operator-confirmed 2026-11-17 reflect): literal leaf-path example and one-call Glob recovery in the Principles intro, read-accounting citation checkpoint in Non-negotiables, per-principle todolist lines with skip evidence, closing reply names the matched playbook and the routed skills that fired
