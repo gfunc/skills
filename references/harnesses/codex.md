@@ -11,7 +11,7 @@ Codex CLI: plugin-native through the portable root manifest, subagents as standa
 
 Custom agents are standalone TOML files, one per file, at `$CODEX_HOME/agents/*.toml` (user) or `.codex/agents/*.toml` (project), and require `name`, `description`, and `developer_instructions`. The pack does not plugin-package agents; the installer copies `codex-agents/*.toml` into `$CODEX_HOME/agents/`.
 
-- **Spawn bound:** no wall-clock spawn bound is documented for `spawn_agent`. Pass `unlimited` to the plan checker.
+- **Spawn bound:** no wall-clock spawn bound is documented for `spawn_agent`.
 
 ## Waiting and notifications
 

@@ -10,7 +10,7 @@ Claude Code: plugin-native install with namespaced skills, Markdown subagents wi
 
 Plugin `agents/` at the plugin root loads and is namespaced under the plugin name at the lowest precedence; project `.claude/agents/` and user `~/.claude/agents/` override it. Claude Code recursively discovers every `.md` under the plugin's `agents/` directory, so the pack keeps the generated Claude copies in root `agents/*.md` (with `background: true`) and all non-Claude outputs under `harness-agents/`, outside that discovery.
 
-- **Spawn bound:** no wall-clock spawn bound is documented for `Agent`; a child runs to completion or its own failure. Pass `unlimited` to the plan checker.
+- **Spawn bound:** no wall-clock spawn bound is documented for `Agent`; a child runs to completion or its own failure.
 
 ## Models
 

@@ -11,7 +11,7 @@ STACK = PLAYBOOKS / "autopilot-stack.md"
 
 class AutopilotStackCase(unittest.TestCase):
     def test_entry_points_link_to_the_stack_rules(self):
-        for path in (MODE / "SKILL.md", PLAYBOOKS / "multi-phase-plan.md", ROOT / "docs/guide/07-overnight.md"):
+        for path in (MODE / "SKILL.md", ROOT / "docs/guide/07-overnight.md"):
             with self.subTest(path=path.relative_to(ROOT)):
                 links = {
                     (path.parent / target).resolve()
@@ -58,11 +58,20 @@ class AutopilotStackCase(unittest.TestCase):
     def test_plan_survives_a_change_of_playbook_or_goal(self):
         plan = (PLAYBOOKS / "multi-phase-plan.md").read_text(encoding="utf-8")
         mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
-        for field in ("acceptance criteria", "build prerequisites", "PR grouping", "concurrency limits",
-                      "verification policy", "merge authority"):
-            with self.subTest(field=field):
-                self.assertIn(field, plan)
+        for phrase in ("landing order", "dependency graph", "One PR is one change with its own evidence",
+                       "the one change it builds"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, plan)
+        for phrase in ("group them into units", "PR grouping", "integration PR per repository"):
+            self.assertNotIn(phrase, plan)
         self.assertRegex(mode, r"switching playbooks[^.]*replacing a goal[^.]*resuming[^.]*approved plan")
+        self.assertIn("](playbooks/multi-phase-plan.md)", mode)
+
+    def test_glossary_matches_the_pr_model(self):
+        glossary = (ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
+        for removed in ("**Unit**:", "**Ledger**:", "**Standing orders**:", "**File lane**:", "**Lane**:", "final-gate", "`run.md`"):
+            with self.subTest(removed=removed):
+                self.assertNotIn(removed, glossary)
 
     def test_swarm_uses_the_shared_limit(self):
         mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
@@ -84,6 +93,21 @@ class AutopilotStackCase(unittest.TestCase):
         for example in (guide, recipe):
             self.assertNotIn("/goal on Kimi", example)
             self.assertIn("completion notifications on Kimi", example)
+
+    def test_profiles_have_no_deleted_plan_checker_references(self):
+        for profile in sorted((ROOT / "references/harnesses").glob("*.md")):
+            text = profile.read_text(encoding="utf-8")
+            with self.subTest(profile=profile.name):
+                self.assertNotIn("to the plan checker", text)
+                self.assertNotIn("ten-lane", text)
+
+    def test_babysit_and_shipping_state_their_cross_file_rules(self):
+        mode = (MODE / "SKILL.md").read_text(encoding="utf-8")
+        babysit = (PLAYBOOKS / "babysit.md").read_text(encoding="utf-8")
+        shipping = (PLAYBOOKS / "shipping.md").read_text(encoding="utf-8")
+        self.assertIn("opening mode bullet", mode)
+        self.assertIn("Map the request to the mode", babysit)
+        self.assertIn("`glab mr merge", shipping)
 
     def test_feature_requires_a_behavioral_failure_before_implementation(self):
         feature = (PLAYBOOKS / "feature.md").read_text(encoding="utf-8")

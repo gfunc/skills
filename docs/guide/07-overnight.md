@@ -93,21 +93,21 @@ D can start on a checked combination of B and C. In the default example, D's own
 
 ## Run a large spec across repositories
 
-Give the coordinator the spec and the acceptance criteria. [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) designs the work. The [Multi-phase plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md) records which units can start together and how to deliver them.
+Give the coordinator the spec and the acceptance criteria. [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) designs the work. The [Multi-phase plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md) records the PRs, their dependency graph, and which PRs can start together.
 
 **Plan first.**
 
 ```text
 /poteto-mode Read <spec> and inspect the repositories. Plan the full program.
 Show which checked interface versions unlock independent work, how to run the verification baseline, and who integrates each repository.
-Use one integration PR per repository targeting <base>. I will land them.
+Each PR is one change with its own verification and targets <base>. I will land them.
 Limit the whole run to two concurrent subagents. Save the plan and stop for approval.
 ```
 
 **After approval.**
 
 ```text
-/poteto-mode Execute the approved plan at <plan>. Start each unit when its inputs are ready.
+/poteto-mode Execute the approved plan at <plan>. Start each PR when its inputs are ready.
 Require a failing behavioral test before each implementation change and a pass afterward.
 Run the acceptance matrix on the combined system. Hand me the evidence and PRs for review.
 ```
@@ -116,7 +116,7 @@ Run the acceptance matrix on the combined system. Hand me the evidence and PRs f
 
 ```text
 /poteto-mode Resume <plan> from <handoff>. Check the repository heads and evidence.
-Preserve the approved parallel work, PR grouping, limits, and verification policy.
+Preserve the approved parallel work, the PR list, limits, and verification policy.
 Continue ready work and report any blocked acceptance criteria.
 ```
 
