@@ -10,7 +10,7 @@ pi-coding-agent: package-native install with no manifest required, no stock suba
 
 Agents are not package resources — a package cannot declare `agents/` — so distributing role agents needs a second install step into `~/.pi/agent/agents/` or a custom extension. The pack ships `harness-agents/pi/*.md` as generated copies of the canonical agent bodies (see `scripts/generate-agents` and `harness-agents/source/`) for exactly that manual install step; they carry only the Pi-valid `name` and `description` frontmatter fields.
 
-- **Spawn bound:** no stock spawn bound; the first-party subagent extension enforces its own timeout where it sets one. Pass `unlimited` to the plan checker.
+- **Spawn bound:** no stock spawn bound; the first-party subagent extension enforces its own timeout where it sets one.
 
 ## Models
 

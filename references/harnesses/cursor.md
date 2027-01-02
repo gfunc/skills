@@ -10,7 +10,7 @@ Cursor: cloud and local agents through the `Task` tool, the `/loop` scheduler, a
 
 The dashboard and Origin are the liveness surface for cloud agents. The pack's generated copies in `harness-agents/cursor/*.md` register as named subagent types where the pack's agents directory is installed; elsewhere spawn a general subagent whose prompt starts by reading the persona file. Custom subagent frontmatter also supports `readonly` and `is_background`.
 
-- **Spawn bound:** no wall-clock spawn bound is documented for `Task`; cloud agents carry their own session limits. Pass `unlimited` to the plan checker.
+- **Spawn bound:** no wall-clock spawn bound is documented for `Task`; cloud agents carry their own session limits.
 
 ## Models
 

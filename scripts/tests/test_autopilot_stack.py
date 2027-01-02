@@ -94,6 +94,13 @@ class AutopilotStackCase(unittest.TestCase):
             self.assertNotIn("/goal on Kimi", example)
             self.assertIn("completion notifications on Kimi", example)
 
+    def test_profiles_have_no_deleted_plan_checker_references(self):
+        for profile in sorted((ROOT / "references/harnesses").glob("*.md")):
+            text = profile.read_text(encoding="utf-8")
+            with self.subTest(profile=profile.name):
+                self.assertNotIn("to the plan checker", text)
+                self.assertNotIn("ten-lane", text)
+
     def test_feature_requires_a_behavioral_failure_before_implementation(self):
         feature = (PLAYBOOKS / "feature.md").read_text(encoding="utf-8")
         self.assertRegex(feature, r"Before (?:any )?production edits[^.]*fail[^.]*intended reason")
