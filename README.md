@@ -99,7 +99,7 @@ The pack has two upstream projects.
 
 | Upstream | Checkout | Pin | Version |
 |---|---|---|---|
-| pstack, sparse from `cursor/plugins` | `~/projects/cursor-plugins` | `d618077` | 0.15.51 |
+| pstack, sparse from `cursor/plugins` | `~/projects/cursor-plugins` | `21a2ea8` | 0.15.51 |
 | Matt Pocock skills | `~/projects/mattpocock/skills` | `49dd158` | 1.3.1 + 46 commits |
 
 `vendor-manifest.txt` inventories the pstack paths only, and its `BASE` line pins the upstream commit they were synced from. Fetch upstream before comparing.
