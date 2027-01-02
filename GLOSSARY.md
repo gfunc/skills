@@ -144,13 +144,8 @@ _Avoid_: branch, changeset
 **Owner**:
 The agent responsible for one PR's implementation and handoff. Independent reviewers or the swarm verify it. The owner is the sole writer of that PR's branch.
 
-**Lane**:
-One final-gate verification scenario, one per changed sub-feature plus the regression journey. There is no fixed count.
-_Avoid_: gates lane, ten lanes
-
 **Drive**:
-The act of exercising the running app through its surface driver along one journey, capturing evidence. A final-gate lane is driven; it is not itself a drive.
-_Avoid_: lane
+The act of exercising the running app through its surface driver along one journey, capturing evidence.
 
 **Feature map**:
 The verify skill's `features/` directory: the maintained source of user journeys for live verification.
@@ -161,7 +156,7 @@ One feature file in a feature map, holding the sub-features, user entry points, 
 _Avoid_: map entry, test file
 
 **Journey**:
-One user path within a feature entry; a final-gate lane drives one journey under one condition.
+One user path within a feature entry, driven through a verification recipe under stated conditions.
 _Avoid_: flow, scenario
 
 **Swarm**:

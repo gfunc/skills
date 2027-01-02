@@ -69,7 +69,7 @@ class AutopilotStackCase(unittest.TestCase):
 
     def test_glossary_matches_the_pr_model(self):
         glossary = (ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
-        for removed in ("**Unit**:", "**Ledger**:", "**Standing orders**:", "**File lane**:", "`run.md`"):
+        for removed in ("**Unit**:", "**Ledger**:", "**Standing orders**:", "**File lane**:", "**Lane**:", "final-gate", "`run.md`"):
             with self.subTest(removed=removed):
                 self.assertNotIn(removed, glossary)
 
